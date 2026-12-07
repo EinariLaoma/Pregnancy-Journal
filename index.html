@@ -706,6 +706,8 @@ input,textarea,select{font-size:16px!important}
 .mm-fs .seg{display:flex;width:100%}
 .mm-fs .seg button{flex:1;padding:5px 0;font-size:12.5px;white-space:nowrap}
 #moreMenu{width:240px!important}
+html:fullscreen{background:var(--bg)}
+::backdrop{background:var(--bg)}
 
 /* 吃喝 */
 .tb-pills{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
@@ -1939,8 +1941,9 @@ window._day=fmtYMD(bjToday());
    App 外壳 v1.0.1：分页视图 / 今日概览与记录 / 医生小冰 / 小冰推荐菜 / 我的统计 / PWA
    发布新版本：改 APP_VERSION + CHANGELOG 顶部加一行 + sw.js 的 VERSION 改成同一个号
    ══════════════════════════════════════════════════════════ */
-const APP_VERSION="1.0.3";
+const APP_VERSION="1.0.4";
 const CHANGELOG=[
+  ["1.0.4","2026-12-07","安卓/鸿蒙手机在浏览器里打开时，点一下屏幕自动全屏，隐藏地址栏和工具栏；可在「…→ 全屏显示」关闭。"],
   ["1.0.3","2026-12-07","修复：屏幕较矮的手机（如华为 Pura 70、部分 iPhone）首页箭头过大挤乱文字；安卓/鸿蒙选到 HEIF 照片时给出明确提示。"],
   ["1.0.2","2026-12-07","医生小冰：重写提示词，直接给判断、不再保守，也不再拿打卡记录当已知条件；可以发图片、PDF、Word 和文本（检查单拍照即可）；右上角图标一键开新对话，历史对话在头像侧栏；禁止误触放大，「…」里新增文字大小；编辑文字时底部栏不再被顶起。"],
   ["1.0.1","2026-12-07","改成分页 App：底部「今天 / 护航 / 医生小冰 / 吃喝 / 我」各自一页；首页一屏看孕周、产检和今日概览；新增饮食、运动、睡姿记录与统计；AI 改名「医生小冰」，会记住你说过的情况；吃喝里可以让小冰按忌口推荐菜、一步步教做；设置收进左上角头像。"],
@@ -2028,10 +2031,13 @@ function drawMenu(){
   $("moreMenu").innerHTML=[["clock","孕周与产检时间轴","i-clock"],["week","本周重点","i-veg"],["kb","孕期知识库","i-book"],["quiz","身体自评问卷","i-mix"]]
     .map(([k,t,i])=>`<button data-mv="${k}">${ico(i)}${t}</button>`).join("")+
     `<hr><div class="mm-fs"><span>${ico("i-book")}文字大小</span><span class="seg">${FS.map(([l,v])=>`<button data-fz="${v}" aria-pressed="${+getComputedStyle(root).getPropertyValue("--fz")===v}" class="${+getComputedStyle(root).getPropertyValue("--fz")===v?"on-pink":""}">${l}</button>`).join("")}</span></div>`+
+    (fsSupported()||document.fullscreenElement?`<button data-mact="fs">${ico("i-home")}全屏显示<span class="mm-r">${fsAuto()?"开":"关"}</span></button>`:"")+
     `<button data-mact="anim">${ico("i-fire")}动画效果<span class="mm-r">${anim?"开":"关"}</span></button>`+
     `<button data-mact="upd">${ico("i-refresh")}检查更新<span class="mm-r">v${APP_VERSION}</span></button>`+
     `<button data-mact="set">${ico("i-gear")}设置与备份</button>`;
   $("moreMenu").querySelectorAll("[data-mv]").forEach(b=>b.onclick=()=>show(b.dataset.mv,true));
+  const fsb=$("moreMenu").querySelector('[data-mact="fs"]');
+  if(fsb)fsb.onclick=()=>{const on=!fsAuto();ls.set("fs_auto",on);if(on)enterFs();else if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});drawMenu();toast(on?"已开启：点屏幕任意处即全屏":"已关闭全屏")};
   $("moreMenu").querySelector('[data-mact="anim"]').onclick=()=>{$("animBtn").click();$("animSw").checked=root.dataset.anim!=="off";drawMenu()};
   $("moreMenu").querySelectorAll("[data-fz]").forEach(b=>b.onclick=()=>{applyFs(+b.dataset.fz);drawMenu()});
   $("moreMenu").querySelector('[data-mact="upd"]').onclick=()=>{closeMenu();checkUpdate()};
@@ -2679,6 +2685,14 @@ document.addEventListener("touchmove",e=>{if(e.touches.length>1||(e.scale&&e.sca
 const FS=[["小",.9],["标准",1],["大",1.1],["特大",1.2]];
 function applyFs(v){if(!FS.some(f=>f[1]===v))v=1;root.style.setProperty("--fz",v);ls.set("fz",v)}
 applyFs(ls.get("fz",1));
+
+/* ═════════ 安卓/鸿蒙浏览器：点一下自动全屏，藏起地址栏和工具栏（iPhone 主屏幕本来就是全屏，不处理） ═════════ */
+const isStandalone=()=>matchMedia("(display-mode: standalone)").matches||matchMedia("(display-mode: fullscreen)").matches||navigator.standalone===true;
+const fsSupported=()=>!!(document.documentElement.requestFullscreen&&document.fullscreenEnabled)&&!/iPhone|iPad|iPod/i.test(navigator.userAgent)&&matchMedia("(pointer:coarse)").matches&&!isStandalone();
+const fsAuto=()=>ls.get("fs_auto",true)!==false;
+function enterFs(){if(!fsSupported()||document.fullscreenElement)return;document.documentElement.requestFullscreen({navigationUI:"hide"}).catch(()=>{})}
+document.addEventListener("click",e=>{if(fsAuto()&&!(e.target.closest&&e.target.closest("[data-mact='fs']")))enterFs()},{capture:true});
+document.addEventListener("fullscreenchange",()=>{root.classList.toggle("is-fs",!!document.fullscreenElement);vvSync()});
 
 /* 左侧栏：小冰设置 / 记忆 / 历史对话 / 备份 / 版本 */
 function drawMem(){
