@@ -1,0 +1,2111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFF6FA">
+<meta name="description" content="孕期日记：精准孕周时钟、产检时间轴、睡姿与脐带绕颈指南、胎盘低置护航、免葱食谱与离线食材库。">
+<title>孕期日记</title>
+<meta name="robots" content="noindex,nofollow">
+<!-- PWA：iOS 主屏幕 App -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="孕期日记">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<style>
+:root{color-scheme:light}
+html,body{margin:0;padding:0}
+</style>
+<style>
+/* ══════════════════════════════════════════════════════════
+   无烟孕期厨房 · 设计系统
+   布局：小屏＝单列＋底部单行玻璃控制栏；大屏＝左侧1/6编号目录＋顶部控制栏
+   配色：奶油粉底 + 薄荷/鹅黄/藕紫/天蓝 五色糖果盘，半透明贴纸漂浮
+   字体：微软雅黑统一（含数字，不用等宽避免带点的 0）
+   ══════════════════════════════════════════════════════════ */
+:root{
+  --pink:#FF8FB8; --pink-s:#FFE3EE;
+  --mint:#3FC3A8; --mint-s:#D6F5EC;
+  --butter:#F2B33D; --butter-s:#FDEFD2;
+  --lav:#9B86E8; --lav-s:#E8E2FB;
+  --sky:#53AEE8; --sky-s:#DCEEFA;
+  --coral:#EE7A6B; --coral-s:#FCE2DE;
+
+  --bg:#FFF6FA; --bg2:#F2FBF8; --bg3:#FBF4FF;
+  --surface:#ffffff; --surface-t:rgba(255,255,255,.72);
+  --glass:rgba(255,255,255,.62); --pop:rgba(255,255,255,.985);
+  --sunken:#FBF4F8;
+  --ink:#4B3A54; --ink2:#7E6C89; --ink3:#A99BB3;
+  --line:#F0DFEA; --line2:#E2CEDC;
+  --shadow:0 1px 2px rgba(96,60,110,.05),0 8px 24px rgba(96,60,110,.07);
+  --shadow-l:0 2px 6px rgba(96,60,110,.07),0 18px 44px rgba(96,60,110,.12);
+  --r:18px; --r-s:12px; --r-xs:9px;
+  --f:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC","HarmonyOS Sans SC","MiSans","Source Han Sans SC","Noto Sans CJK SC","Heiti SC",sans-serif;
+  --sat:env(safe-area-inset-top,0px); --sab:env(safe-area-inset-bottom,0px);
+  --bar:54px; --side:clamp(190px,16vw,250px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --pink:#FF9FC4; --pink-s:#3D2330;
+  --mint:#5FD6BC; --mint-s:#17352E;
+  --butter:#EFC266; --butter-s:#3A2E16;
+  --lav:#B3A2F5; --lav-s:#2A2342;
+  --sky:#76C2EF; --sky-s:#16293A;
+  --coral:#F2978A; --coral-s:#3D211D;
+  --bg:#1A1420; --bg2:#141D1C; --bg3:#1B1726;
+  --surface:#241C2D; --surface-t:rgba(44,34,55,.72);
+  --glass:rgba(40,31,50,.66); --pop:rgba(37,29,46,.985);
+  --sunken:#1F1828;
+  --ink:#F2E9F6; --ink2:#B6A5C1; --ink3:#8A7A95;
+  --line:#352A40; --line2:#453750;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.28);
+  --shadow-l:0 2px 6px rgba(0,0,0,.35),0 18px 44px rgba(0,0,0,.4);
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --pink:#FF9FC4; --pink-s:#3D2330;
+  --mint:#5FD6BC; --mint-s:#17352E;
+  --butter:#EFC266; --butter-s:#3A2E16;
+  --lav:#B3A2F5; --lav-s:#2A2342;
+  --sky:#76C2EF; --sky-s:#16293A;
+  --coral:#F2978A; --coral-s:#3D211D;
+  --bg:#1A1420; --bg2:#141D1C; --bg3:#1B1726;
+  --surface:#241C2D; --surface-t:rgba(44,34,55,.72);
+  --glass:rgba(40,31,50,.66); --pop:rgba(37,29,46,.985);
+  --sunken:#1F1828;
+  --ink:#F2E9F6; --ink2:#B6A5C1; --ink3:#8A7A95;
+  --line:#352A40; --line2:#453750;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.28);
+  --shadow-l:0 2px 6px rgba(0,0,0,.35),0 18px 44px rgba(0,0,0,.4);
+  color-scheme:dark;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+  margin:0;font-family:var(--f);color:var(--ink);font-size:14px;line-height:1.7;
+  background:var(--bg);
+  background-image:
+    radial-gradient(900px 620px at 12% -8%, var(--pink-s) 0%, transparent 62%),
+    radial-gradient(760px 540px at 92% 6%, var(--mint-s) 0%, transparent 60%),
+    radial-gradient(820px 600px at 50% 104%, var(--lav-s) 0%, transparent 62%);
+  background-attachment:fixed;
+  font-variant-numeric:tabular-nums;
+  -webkit-text-size-adjust:100%;
+}
+h1,h2,h3,h4{margin:0;font-weight:700;line-height:1.35;text-wrap:balance}
+p{margin:0}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;font-variant-numeric:tabular-nums}
+input,select,textarea{font:inherit;color:inherit;font-variant-numeric:tabular-nums}
+img,svg{max-width:100%}
+[hidden]{display:none!important}
+:focus-visible{outline:2.5px solid var(--pink);outline-offset:2px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+/* 全局动画开关 */
+:root[data-anim="off"] *,:root[data-anim="off"] *::before,:root[data-anim="off"] *::after{animation-play-state:paused!important}
+
+/* ───────── 背景贴纸 ───────── */
+#stickers{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#stickers .stk{position:absolute;opacity:.1;animation:drift 22s ease-in-out infinite}
+:root[data-theme="dark"] #stickers .stk,
+:root:not([data-theme="light"]) #stickers .stk{opacity:.14}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) #stickers .stk{opacity:.1}}
+@keyframes drift{0%,100%{transform:translate3d(0,0,0) rotate(0deg)}33%{transform:translate3d(10px,-16px,0) rotate(5deg)}66%{transform:translate3d(-8px,10px,0) rotate(-4deg)}}
+
+/* ───────── 外框 ───────── */
+#app{position:relative;z-index:1;min-height:100%}
+.wrap{max-width:820px;margin:0 auto;padding-inline:16px}
+
+/* ───────── 控制栏（共用胶囊标题样式） ───────── */
+.ctlbar{position:fixed;left:0;right:0;z-index:60;display:flex;align-items:center;gap:9px;
+  background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(165%);backdrop-filter:blur(18px) saturate(165%)}
+.ctl-cap{display:inline-flex;align-items:center;gap:5px;flex:none;
+  background:#fff;color:#4B3A54;border-radius:999px;padding:6px 11px;font-size:12.5px;font-weight:700;
+  box-shadow:0 1px 3px rgba(96,60,110,.16)}
+.ctl-cap .cv{font-size:9px;transition:transform .22s}
+.ctl-cap[aria-expanded="true"] .cv{transform:rotate(180deg)}
+.ctl-title{flex:1;min-width:0;display:flex;align-items:baseline;gap:6px;overflow:hidden}
+.ctl-title b{font-size:13.5px;font-weight:700;white-space:nowrap}
+.ctl-title .dot{color:var(--ink3);flex:none}
+.ctl-title .cur{font-size:12.5px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.ctl-scr{flex:none;display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line2);
+  border-radius:999px;padding:5px 10px;font-size:12px;font-weight:600;color:var(--ink2);background:var(--surface-t)}
+
+/* 小屏：底部单行，不随滚动 */
+:root[data-mode="sm"] .ctlbar{bottom:0;border-top:1px solid var(--line);
+  padding:7px 12px calc(7px + var(--sab));height:calc(var(--bar) + var(--sab))}
+:root[data-mode="sm"] #topbar{display:none}
+:root[data-mode="sm"] #sidebar{display:none}
+:root[data-mode="sm"] #app{padding-top:var(--sat);padding-bottom:calc(var(--bar) + var(--sab) + 10px)}
+
+/* 大屏：顶部控制栏 + 左侧目录 */
+:root[data-mode="lg"] #bottombar{display:none}
+:root[data-mode="lg"] .ctlbar{top:0;border-bottom:1px solid var(--line);
+  padding:9px 18px;padding-top:calc(9px + var(--sat));height:calc(58px + var(--sat))}
+:root[data-mode="lg"] #app{padding-top:calc(58px + var(--sat));padding-left:var(--side)}
+:root[data-mode="lg"] .wrap{max-width:1040px;padding-inline:30px}
+:root[data-mode="lg"][data-side="off"] #app{padding-left:62px}
+
+/* 大屏左侧目录 */
+#sidebar{position:fixed;left:0;top:0;bottom:0;width:var(--side);z-index:55;
+  padding-top:calc(58px + var(--sat) + 10px);padding-bottom:16px;overflow-y:auto;
+  background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(165%);backdrop-filter:blur(18px) saturate(165%);
+  border-right:1px solid var(--line);transition:width .24s ease}
+:root[data-mode="lg"][data-side="off"] #sidebar{width:62px}
+.sd-item{display:flex;align-items:center;gap:9px;width:100%;text-align:left;padding:8px 12px;
+  color:var(--ink2);font-size:13px;border-radius:0 999px 999px 0;margin-right:10px}
+.sd-item:hover{background:var(--surface-t)}
+.sd-item[aria-current="true"]{background:var(--pink-s);color:var(--ink);font-weight:700}
+.sd-no{flex:none;width:30px;font-size:11.5px;color:var(--ink3);font-weight:700}
+.sd-item[aria-current="true"] .sd-no{color:var(--pink)}
+.sd-ico{flex:none;width:26px;height:26px;display:none;place-items:center;border-radius:8px;background:var(--surface-t)}
+.sd-tx{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sd-sub{padding-left:18px;font-size:12.5px}
+.sd-sub .sd-no{width:34px;font-size:11px}
+:root[data-side="off"] .sd-tx,:root[data-side="off"] .sd-no{display:none}
+:root[data-side="off"] .sd-ico{display:grid}
+:root[data-side="off"] .sd-item{justify-content:center;padding:7px 0;margin-right:0;border-radius:10px;margin-inline:9px}
+:root[data-side="off"] .sd-sub{display:none}
+.sd-head{padding:4px 14px 8px;font-size:10.5px;letter-spacing:.14em;color:var(--ink3);font-weight:700}
+:root[data-side="off"] .sd-head{display:none}
+
+/* ───────── 弹出层（近乎不透明） ───────── */
+.pop{position:fixed;z-index:80;background:var(--pop);border:1px solid var(--line2);
+  border-radius:16px;box-shadow:var(--shadow-l);overflow:hidden;max-height:70vh;overflow-y:auto}
+.pop button{display:flex;align-items:center;gap:9px;width:100%;text-align:left;padding:11px 15px;
+  font-size:13.5px;border-bottom:1px solid var(--line)}
+.pop button:last-child{border-bottom:0}
+.pop button:hover,.pop button.on{background:var(--pink-s)}
+.pop .pno{flex:none;width:30px;font-size:11.5px;color:var(--ink3);font-weight:700}
+#scrim{position:fixed;inset:0;z-index:70;background:rgba(60,35,70,.22)}
+:root[data-mode="sm"] #tocPop{left:12px;right:12px;bottom:calc(var(--bar) + var(--sab) + 8px)}
+:root[data-mode="sm"] #scrPop{right:12px;bottom:calc(var(--bar) + var(--sab) + 8px);width:150px}
+:root[data-mode="lg"] #tocPop{left:18px;top:calc(62px + var(--sat));width:290px}
+:root[data-mode="lg"] #scrPop{right:18px;top:calc(62px + var(--sat));width:150px}
+
+/* ───────── 卡片 ───────── */
+.card{background:var(--surface-t);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border:1px solid var(--line);border-radius:var(--r);padding:15px;box-shadow:var(--shadow)}
+.stack{display:flex;flex-direction:column;gap:13px}
+section{scroll-margin-top:80px;padding-top:10px}
+.rec{scroll-margin-top:80px}
+:root[data-mode="sm"] section{scroll-margin-top:12px}
+:root[data-mode="sm"] .rec{scroll-margin-top:12px}
+.sec-h{display:flex;align-items:center;gap:9px;margin:16px 0 11px}
+.sec-no{flex:none;width:28px;height:28px;display:grid;place-items:center;border-radius:10px;
+  background:var(--pink);color:#fff;font-size:12.5px;font-weight:700}
+:root[data-theme="dark"] .sec-no,:root:not([data-theme="light"]) .sec-no{color:#2A1B2E}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .sec-no{color:#fff}}
+.sec-h h2{font-size:17px}
+:root[data-mode="lg"] .sec-h h2{font-size:19px}
+.eyebrow{font-size:10.5px;letter-spacing:.13em;color:var(--ink3);font-weight:700}
+.muted{color:var(--ink2);font-size:12.5px}
+.tiny{font-size:11.5px;color:var(--ink3);line-height:1.65}
+.hr{height:1px;background:var(--line);margin:12px -15px}
+
+.pill{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;
+  padding:2.5px 8px;border-radius:999px;white-space:nowrap}
+.p-pink{background:var(--pink-s);color:var(--pink)}
+.p-mint{background:var(--mint-s);color:var(--mint)}
+.p-butter{background:var(--butter-s);color:var(--butter)}
+.p-lav{background:var(--lav-s);color:var(--lav)}
+.p-sky{background:var(--sky-s);color:var(--sky)}
+.p-coral{background:var(--coral-s);color:var(--coral)}
+.pills{display:flex;flex-wrap:wrap;gap:5px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 14px;
+  border-radius:999px;background:var(--pink);color:#fff;font-size:12.5px;font-weight:700;border:1px solid transparent}
+:root[data-theme="dark"] .btn,:root:not([data-theme="light"]) .btn{color:#2A1B2E}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .btn{color:#fff}}
+.btn.ghost{background:var(--surface-t);color:var(--ink);border-color:var(--line2)}
+.btn.sm{padding:5px 11px;font-size:11.5px}
+.chip{padding:5px 11px;border-radius:999px;border:1px solid var(--line2);background:var(--surface-t);
+  font-size:12px;font-weight:600;color:var(--ink2)}
+.chip[aria-pressed="true"]{background:var(--pink-s);border-color:var(--pink);color:var(--pink)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+
+/* 播放/暂停小按钮 */
+.playbtn{position:absolute;right:9px;top:9px;z-index:3;width:30px;height:30px;border-radius:50%;
+  background:var(--pop);border:1px solid var(--line2);display:grid;place-items:center;box-shadow:var(--shadow)}
+.playbtn svg{width:13px;height:13px;fill:var(--ink2)}
+.figwrap{position:relative}
+
+/* ───────── 孕周时钟 ───────── */
+.clock{display:grid;place-items:center;gap:2px;padding:6px 0 2px}
+.clock svg{display:block;width:min(260px,72vw);height:auto}
+:root[data-mode="lg"] .clock svg{width:300px}
+.ring-rot{transform-origin:150px 150px;animation:spin 48s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bob{animation:bob 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.blink{animation:blink 4.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.12)}}
+.pulse{animation:pulse 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.14);opacity:.45}}
+.wkbig{display:flex;align-items:baseline;gap:5px;justify-content:center}
+.wkbig .n{font-size:34px;font-weight:700;color:var(--pink);letter-spacing:-.5px}
+:root[data-mode="lg"] .wkbig .n{font-size:40px}
+.wkbig .d{font-size:14px;color:var(--ink2);font-weight:700}
+.kvs{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px;margin-top:12px}
+.kv{background:var(--sunken);border-radius:var(--r-s);padding:9px 10px;text-align:center}
+.kv .k{font-size:10.5px;color:var(--ink3);font-weight:700}
+.kv .v{font-size:15px;font-weight:700;margin-top:1px}
+
+/* ───────── 时间轴 ───────── */
+.tl{position:relative;padding-left:22px;margin-top:10px}
+.tl::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;
+  background:linear-gradient(var(--pink),var(--lav),var(--mint));border-radius:2px}
+.tl-i{position:relative;padding:7px 0}
+.tl-i::before{content:"";position:absolute;left:-19px;top:13px;width:9px;height:9px;border-radius:50%;
+  background:var(--surface);border:2.5px solid var(--line2)}
+.tl-i.done::before{background:var(--line2);border-color:var(--line2)}
+.tl-i.now::before{background:var(--pink);border-color:var(--pink);animation:pulse 2s ease-in-out infinite}
+.tl-i.next::before{border-color:var(--pink)}
+.tl-top{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+.tl-wk{font-size:11px;font-weight:700;color:var(--pink)}
+.tl-i.done .tl-wk{color:var(--ink3)}
+.tl-dt{font-size:11px;color:var(--ink3)}
+.tl-tx{font-size:13px;font-weight:600}
+.tl-i.done .tl-tx{color:var(--ink3);font-weight:400}
+
+/* ───────── 食谱 ───────── */
+.rec{background:var(--surface-t);border:1px solid var(--line);border-radius:var(--r);
+  box-shadow:var(--shadow);overflow:hidden}
+.rec-h{display:flex;gap:11px;align-items:center;padding:12px 14px;width:100%;text-align:left}
+.rec-h:hover{background:var(--surface)}
+.rec-ico{flex:none;width:38px;height:38px;border-radius:12px;background:var(--mint-s);display:grid;place-items:center}
+.rec-ico svg{width:21px;height:21px}
+.rec-n{font-size:14.5px;font-weight:700}
+.rec-m{display:flex;gap:8px;flex-wrap:wrap;margin-top:3px;font-size:11px;color:var(--ink3)}
+.caret{flex:none;width:16px;height:16px;color:var(--ink3);transition:transform .22s}
+.rec[data-open="true"] .caret{transform:rotate(90deg)}
+.rec-b{padding:0 14px 14px;border-top:1px solid var(--line)}
+.why{background:var(--mint-s);color:var(--ink);border-radius:var(--r-s);padding:9px 11px;font-size:12.5px;margin-top:12px;line-height:1.65}
+
+/* 流程示意图 */
+.flow{display:flex;align-items:center;gap:3px;overflow-x:auto;padding:12px 0 6px;scrollbar-width:none}
+.flow::-webkit-scrollbar{display:none}
+.flow-n{flex:none;display:grid;place-items:center;gap:4px;min-width:56px}
+.flow-n .fb{width:40px;height:40px;border-radius:14px;background:var(--butter-s);display:grid;place-items:center;
+  border:2px solid transparent;transition:.25s}
+.flow-n.on .fb{background:var(--pink-s);border-color:var(--pink);animation:pulse 2s ease-in-out infinite}
+.flow-n .ft{font-size:10.5px;color:var(--ink2);text-align:center;line-height:1.3}
+.flow-a{flex:none;width:14px;height:2px;background:var(--line2);border-radius:2px;position:relative}
+.flow-a::after{content:"";position:absolute;right:-1px;top:-2.5px;border-left:5px solid var(--line2);
+  border-top:3.5px solid transparent;border-bottom:3.5px solid transparent}
+
+/* 分步 */
+.steps{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-direction:column;gap:9px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;
+  background:var(--sunken);border-radius:var(--r-s);padding:9px 11px}
+.st-ic{position:relative;width:34px;height:34px;border-radius:11px;background:var(--surface);display:grid;place-items:center;
+  box-shadow:0 1px 2px rgba(96,60,110,.08)}
+.st-ic svg{width:19px;height:19px}
+.st-ic::after{content:counter(s);position:absolute;right:-3px;bottom:-3px;width:15px;height:15px;border-radius:50%;
+  background:var(--pink);color:#fff;font-size:9.5px;font-weight:700;display:grid;place-items:center}
+:root[data-theme="dark"] .st-ic::after,:root:not([data-theme="light"]) .st-ic::after{color:#2A1B2E}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .st-ic::after{color:#fff}}
+.st-t{font-size:13px;font-weight:700;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.st-min{font-size:10.5px;color:var(--ink3);font-weight:600}
+.st-x{font-size:12.5px;color:var(--ink2);margin-top:2px;line-height:1.6}
+.st-w{font-size:11.5px;color:var(--mint);margin-top:3px;line-height:1.55;border-left:2px solid var(--mint);padding-left:7px}
+.tip{margin-top:11px;font-size:12px;color:var(--ink2);border-left:2px solid var(--butter);padding-left:9px;line-height:1.6}
+
+/* 食材清单 */
+.ingl{display:flex;flex-direction:column;gap:5px;margin-top:9px}
+.ingr{display:flex;align-items:center;gap:8px;background:var(--sunken);border-radius:var(--r-xs);padding:6px 10px;font-size:12.5px}
+.ingr .inm{flex:1;min-width:0;font-weight:600}
+.ingr .ipr{font-size:11.5px;color:var(--ink3);flex:none}
+.tdot{flex:none;width:8px;height:8px;border-radius:50%}
+.t1{background:var(--mint)} .t2{background:var(--butter)} .t3{background:var(--coral)}
+.leadtag{font-size:10.5px;color:var(--lav);background:var(--lav-s);border-radius:999px;padding:1.5px 7px;flex:none;font-weight:700}
+
+/* ───────── 食材库 ───────── */
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(146px,1fr));gap:9px;margin-top:11px}
+:root[data-mode="lg"] .fgrid{grid-template-columns:repeat(auto-fill,minmax(178px,1fr))}
+.fc{background:var(--surface-t);border:1px solid var(--line);border-radius:var(--r-s);padding:10px;position:relative;overflow:hidden}
+.fc .fn{font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px}
+.fc .fm{font-size:10.5px;color:var(--ink3);margin-top:3px;line-height:1.5}
+.fc .fp{font-size:12px;font-weight:700;color:var(--ink2);margin-top:5px}
+.fc .flead{font-size:10.5px;color:var(--lav);margin-top:4px;line-height:1.45}
+.fbars{display:flex;gap:2px;margin-top:7px;height:4px}
+.fbars i{flex:1;border-radius:2px;background:var(--line)}
+.fbars i.on{background:var(--mint)}
+
+/* ───────── 图表 ───────── */
+.chart{width:100%;height:auto;display:block}
+.bars{display:flex;flex-direction:column;gap:9px}
+.bar-r{display:grid;grid-template-columns:1fr auto;gap:2px 9px;align-items:baseline}
+.bar-n{font-size:12.5px;font-weight:600}
+.bar-v{font-size:11.5px;color:var(--ink2)}
+.bar-t{grid-column:1/-1;height:7px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar-f{height:100%;border-radius:4px;background:var(--mint);transition:width .5s ease}
+.bar-f.warn{background:var(--butter)} .bar-f.crit{background:var(--coral)} .bar-f.pink{background:var(--pink)}
+
+/* ───────── 提示块 ───────── */
+.flag{display:flex;gap:9px;padding:10px 11px;border-radius:var(--r-s);font-size:12.5px;line-height:1.65}
+.flag.ok{background:var(--mint-s);color:var(--mint)}
+.flag.info{background:var(--sky-s);color:var(--sky)}
+.flag.warn{background:var(--butter-s);color:var(--butter)}
+.flag.crit{background:var(--coral-s);color:var(--coral)}
+.flag b{display:block;font-size:13px;margin-bottom:1px}
+.flag strong{font-weight:700}
+.flag .src{display:inline-block;margin-top:4px;font-size:10.5px;opacity:.85;letter-spacing:.03em}
+.flaglist{display:flex;flex-direction:column;gap:7px;margin-top:10px}
+
+/* 笔记式折叠（小屏少文字） */
+.note{border:1px solid var(--line);border-radius:var(--r-s);overflow:hidden;background:var(--surface-t)}
+.note>summary{cursor:pointer;list-style:none;padding:10px 12px;font-size:13px;font-weight:700;
+  display:flex;align-items:center;gap:8px}
+.note>summary::-webkit-details-marker{display:none}
+.note>summary::after{content:"＋";margin-left:auto;color:var(--ink3);font-size:14px;flex:none}
+.note[open]>summary::after{content:"－"}
+.note .nb{padding:0 12px 12px;font-size:12.5px;color:var(--ink2);line-height:1.7}
+.notes{display:flex;flex-direction:column;gap:7px;margin-top:10px}
+
+/* ───────── 问卷 ───────── */
+.q{background:var(--surface-t);border:1px solid var(--line);border-radius:var(--r-s);padding:11px 12px}
+.q .qt{font-size:13px;font-weight:700;display:flex;gap:7px}
+.q .qn{flex:none;width:20px;height:20px;border-radius:7px;background:var(--lav-s);color:var(--lav);
+  font-size:11px;font-weight:700;display:grid;place-items:center}
+.opts{display:flex;flex-direction:column;gap:5px;margin-top:8px}
+.opt{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:var(--r-xs);
+  border:1.5px solid var(--line);background:var(--surface);font-size:12.5px;text-align:left;width:100%}
+.opt[aria-pressed="true"]{border-color:var(--pink);background:var(--pink-s);font-weight:700}
+.opt .ob{flex:none;width:14px;height:14px;border-radius:50%;border:1.5px solid var(--line2)}
+.opt[aria-pressed="true"] .ob{border-color:var(--pink);background:var(--pink);box-shadow:inset 0 0 0 2.5px var(--pink-s)}
+.qprog{display:flex;align-items:center;gap:9px;margin-top:4px}
+.qprog .qpt{flex:1;height:7px;border-radius:4px;background:var(--line);overflow:hidden}
+.qprog .qpf{height:100%;background:linear-gradient(90deg,var(--pink),var(--lav));border-radius:4px;transition:width .4s}
+
+/* 杂项 */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:10px}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-size:11.5px;font-weight:700;color:var(--ink2)}
+input[type=text],input[type=number],input[type=date],select,textarea{width:100%;background:var(--sunken);
+  border:1px solid var(--line2);border-radius:var(--r-xs);padding:8px 10px;font-size:13px;min-width:0}
+.empty{text-align:center;padding:22px 14px;color:var(--ink3);font-size:12.5px;line-height:1.7}
+.empty b{display:block;font-size:14px;color:var(--ink2);margin-bottom:4px}
+.scrollx{overflow-x:auto}
+.foot{text-align:center;font-size:11px;color:var(--ink3);padding:22px 0 8px;line-height:1.8}
+
+/* 单个图形的播放/暂停 */
+.figwrap[data-p="off"] *,.figwrap[data-p="off"] *::before,.figwrap[data-p="off"] *::after{animation-play-state:paused!important}
+
+
+/* ───────── 新增组件：折叠区块、睡姿切换、动作红绿灯、胎盘追踪 ───────── */
+.sec-fold{margin-top:11px;border-color:var(--line2)}
+.sec-fold>summary{padding:11px 14px;font-size:13.5px;background:var(--surface-t)}
+.sec-fold>summary .sf-sub{font-size:11.5px;font-weight:400;color:var(--ink3);margin-left:6px}
+.sec-fold .sf-body{padding:12px 14px 14px;border-top:1px solid var(--line)}
+.tl-past{margin-top:10px;margin-bottom:8px;background:var(--sunken)}
+.tl-past>summary{padding:8px 12px;font-size:12.5px;color:var(--ink2)}
+.tl-past .nb{padding:4px 12px 10px}
+.tl-sub{font-size:11.5px;color:var(--ink2);margin-top:2px;line-height:1.55}
+.tl-i.done .tl-sub{color:var(--ink3)}
+
+.belly-wrap{display:grid;grid-template-columns:136px 1fr;gap:13px;align-items:center;margin-top:10px}
+@media (max-width:460px){.belly-wrap{grid-template-columns:1fr}}
+.belly-svg{width:136px;max-width:100%;margin:0 auto;display:block}
+.stage-bar{display:flex;gap:4px;margin-top:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.stage-bar::-webkit-scrollbar{display:none}
+.stage-pill{flex:1;min-width:56px;text-align:center;padding:5px 6px;border-radius:10px;font-size:11px;
+  background:var(--sunken);color:var(--ink3);border:1px solid var(--line)}
+.stage-pill.on{background:var(--pink-s);color:var(--pink);border-color:var(--pink);font-weight:700}
+
+.pose-panel{margin-top:10px;background:var(--sunken);border-radius:var(--r-s);padding:12px;border:1px solid var(--line)}
+.pose-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.pose-grid{display:grid;grid-template-columns:168px 1fr;gap:12px;align-items:center}
+@media (max-width:520px){.pose-grid{grid-template-columns:1fr}}
+.pose-svg{width:168px;max-width:100%;margin:0 auto;display:block}
+.pose-pts{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
+.pose-pts li{font-size:12.5px;color:var(--ink2);line-height:1.6;padding-left:14px;position:relative}
+.pose-pts li::before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px;border-radius:50%;background:var(--pink)}
+.pose-pts b{color:var(--ink)}
+
+.act-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:9px;margin-top:10px}
+.act-item{background:var(--sunken);border-radius:var(--r-s);padding:10px 11px;border-left:3px solid var(--mint)}
+.act-item.no{border-left-color:var(--coral)}
+.act-item.warn{border-left-color:var(--butter)}
+.act-item.lav{border-left-color:var(--lav)}
+.act-t{font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px;color:var(--ink)}
+.act-d{font-size:12px;color:var(--ink2);margin-top:4px;line-height:1.6}
+.act-alt{font-size:11.5px;color:var(--mint);margin-top:4px;line-height:1.5}
+
+.pl-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-top:10px;align-items:end}
+.pl-row{display:flex;align-items:center;gap:8px;background:var(--sunken);border-radius:var(--r-xs);padding:7px 10px;font-size:12.5px;flex-wrap:wrap}
+.pl-row .pl-m{flex:1;min-width:120px}
+.pl-bar{height:7px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:6px}
+.pl-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--coral),var(--butter),var(--mint));transition:width .4s}
+
+/* 修复：主题规则 :root… .btn{color} 优先级高于 .btn.ghost，导致浅色模式下幽灵按钮白字白底 */
+:root .btn.ghost{color:var(--ink)}
+.btn:disabled{opacity:.45}
+
+/* ══════════════ App 外壳（小屏）：顶部栏 + 底部标签栏 + 更多面板 ══════════════ */
+#bottombar{display:none!important}
+#apptop,#tabbar{display:none}
+:root[data-mode="sm"] #apptop{display:flex}
+:root[data-mode="sm"] #tabbar{display:grid}
+:root[data-mode="sm"] #app{padding-top:calc(var(--sat) + 56px);padding-bottom:calc(66px + var(--sab) + 14px)}
+[id^="s"]{scroll-margin-top:calc(var(--sat) + 72px)}
+:root[data-mode="sm"] section,:root[data-mode="sm"] .rec,:root[data-mode="sm"] [id^="s"]{scroll-margin-top:calc(var(--sat) + 64px)}
+input[type=password],input[type=url]{width:100%;background:var(--sunken);border:1px solid var(--line2);border-radius:var(--r-xs);padding:8px 10px;font-size:13px;min-width:0}
+@media (pointer:coarse){input[type=text],input[type=number],input[type=password],input[type=url],select,textarea{font-size:16px}}
+
+#apptop{position:fixed;top:0;left:0;right:0;z-index:60;align-items:center;gap:9px;
+  padding:calc(7px + var(--sat)) 12px 7px;height:calc(52px + var(--sat));
+  background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(165%);backdrop-filter:blur(18px) saturate(165%);
+  border-bottom:1px solid var(--line)}
+.ap-wk{flex:none;display:inline-flex;align-items:baseline;gap:1px;background:var(--pink);color:#fff;border-radius:999px;
+  padding:6px 12px;font-weight:700;font-size:14px;box-shadow:0 3px 10px rgba(255,143,184,.38)}
+.ap-wk small{font-size:10.5px;font-weight:600;opacity:.92;margin:0 1px}
+.ap-mid{flex:1;min-width:0;line-height:1.3}
+.ap-mid b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ap-mid span{display:block;font-size:11px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ap-btn{flex:none;height:36px;min-width:36px;padding:0 11px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  background:var(--surface-t);border:1px solid var(--line2);font-size:13px;font-weight:700;color:var(--sky)}
+.ap-btn svg{width:18px;height:18px}
+.ap-btn.bump{animation:bump .45s ease}
+@keyframes bump{30%{transform:scale(1.14)}60%{transform:scale(.95)}}
+:root[data-theme="dark"] .ap-wk,:root:not([data-theme="light"]) .ap-wk{color:#2A1B2E}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .ap-wk{color:#fff}}
+
+#tabbar{position:fixed;left:0;right:0;bottom:0;z-index:60;grid-template-columns:repeat(5,1fr);align-items:end;
+  padding:4px 6px calc(4px + var(--sab));height:calc(62px + var(--sab));
+  background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(165%);backdrop-filter:blur(18px) saturate(165%);
+  border-top:1px solid var(--line)}
+.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:54px;
+  font-size:10.5px;font-weight:600;color:var(--ink3)}
+.tab-ic{width:46px;height:29px;border-radius:999px;display:grid;place-items:center;transition:background .2s,transform .15s}
+.tab svg{width:22px;height:22px}
+.tab:active .tab-ic{transform:scale(.88)}
+.tab[aria-current="true"]{color:var(--pink)}
+.tab[aria-current="true"] .tab-ic{background:var(--pink-s)}
+.tab-ai .tab-ic,.tab-ai[aria-current="true"] .tab-ic{width:54px;height:54px;margin-top:-24px;border-radius:50%;color:#fff;
+  background:linear-gradient(135deg,#FFB3CF,#FF8FB8 55%,#B9A4F0);box-shadow:0 6px 16px rgba(255,143,184,.45);border:3px solid var(--bg)}
+.tab-ai svg{width:25px;height:25px}
+
+#sheetScrim{position:fixed;inset:0;z-index:90;background:rgba(60,35,70,.3)}
+#moreSheet{position:fixed;left:0;right:0;bottom:0;z-index:91;background:var(--surface);border-radius:22px 22px 0 0;
+  padding:8px 14px calc(16px + var(--sab));max-height:84vh;overflow-y:auto;box-shadow:var(--shadow-l);border-top:1px solid var(--line2);
+  transform:translateY(105%);visibility:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s .28s}
+#moreSheet.on{transform:none;visibility:visible;transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+:root[data-mode="lg"] #moreSheet{left:50%;right:auto;width:440px;margin-left:-220px}
+.sh-grab{width:40px;height:5px;border-radius:3px;background:var(--line2);margin:2px auto 8px}
+.sh-h{font-size:11px;font-weight:700;color:var(--ink3);letter-spacing:.12em;margin:12px 2px 8px}
+.sh-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.sh-it{display:flex;flex-direction:column;align-items:center;gap:6px;padding:11px 2px 9px;border-radius:14px;background:var(--sunken);
+  font-size:11.5px;font-weight:600;color:var(--ink);text-align:center;line-height:1.25}
+.sh-it:active{transform:scale(.95)}
+.sh-ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--surface)}
+.sh-ic svg{width:20px;height:20px}
+.sh-rows{background:var(--sunken);border-radius:14px;padding:0 12px}
+.sh-row{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.sh-row:last-child{border-bottom:0}
+.sh-row .sp{flex:1;min-width:0}
+.sh-row .sp small{display:block;font-size:11px;color:var(--ink3)}
+.seg{display:inline-flex;background:var(--surface);border-radius:999px;padding:3px;border:1px solid var(--line)}
+.seg button{padding:4px 12px;border-radius:999px;font-size:12px;font-weight:700;color:var(--ink2)}
+.seg button[aria-pressed="true"]{background:var(--pink);color:#fff}
+
+#waterPop{position:fixed;z-index:80;right:12px;top:calc(var(--sat) + 58px);width:min(310px,calc(100vw - 24px));padding:13px;
+  background:var(--pop);border:1px solid var(--line2);border-radius:16px;box-shadow:var(--shadow-l)}
+.wp-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.wp-h b{font-size:14px}.wp-h span{font-size:12px;color:var(--ink2);font-weight:700}
+.wp-f{display:flex;justify-content:space-between;gap:8px;margin-top:11px}
+
+/* ══════════════ AI 助手 ══════════════ */
+.ai-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ai-log{display:flex;flex-direction:column;gap:9px;max-height:min(58vh,560px);min-height:120px;overflow-y:auto;margin:11px -4px 0;padding:2px 4px;
+  overscroll-behavior:contain}
+.msg{max-width:90%;padding:9px 12px;border-radius:15px;font-size:13.5px;line-height:1.68;word-break:break-word}
+.msg.u{align-self:flex-end;background:var(--pink);color:#fff;border-bottom-right-radius:5px;white-space:pre-wrap}
+:root[data-theme="dark"] .msg.u,:root:not([data-theme="light"]) .msg.u{color:#2A1B2E}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .msg.u{color:#fff}}
+.msg.a{align-self:flex-start;background:var(--surface);border:1px solid var(--line);border-bottom-left-radius:5px}
+.msg.a p+p,.msg.a p+ul,.msg.a p+ol,.msg.a ul+p,.msg.a ol+p{margin-top:6px}
+.msg.a ul,.msg.a ol{margin:4px 0;padding-left:19px}
+.msg.a li+li{margin-top:2px}
+.msg.a h4{font-size:13.5px;margin:6px 0 2px}
+.msg.a code{background:var(--sunken);border-radius:5px;padding:0 4px;font-size:12.5px}
+.msg.err{align-self:stretch;max-width:100%;background:var(--coral-s);color:var(--coral);font-size:12.5px}
+.msg .meta{display:block;font-size:10.5px;color:var(--ink3);margin-top:4px}
+.ai-hello{background:var(--sunken);border-radius:var(--r-s);padding:11px 12px;font-size:12.5px;color:var(--ink2);line-height:1.7}
+.ai-hello b{color:var(--ink)}
+.dots{display:inline-flex;gap:4px;padding:4px 0}
+.dots i{width:6px;height:6px;border-radius:50%;background:var(--ink3);animation:dot 1.2s infinite}
+.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
+@keyframes dot{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+.ai-quick{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-top:10px;padding-bottom:2px}
+.ai-quick::-webkit-scrollbar{display:none}
+.ai-quick .chip{flex:none}
+.ai-input{display:flex;gap:8px;align-items:flex-end;margin-top:9px;background:var(--sunken);border:1px solid var(--line2);border-radius:20px;padding:5px 5px 5px 12px}
+.ai-input textarea{flex:1;resize:none;border:0;background:none;padding:6px 0;max-height:132px;line-height:1.5;outline:none}
+.ai-send{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--pink);color:#fff}
+.ai-send svg{width:18px;height:18px}
+.ai-send:disabled{opacity:.4}
+.ai-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;flex-wrap:wrap}
+.ai-sw{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ink2)}
+.ai-sw input{width:16px;height:16px;accent-color:var(--pink)}
+.ai-form{display:grid;grid-template-columns:1fr;gap:9px;margin-top:6px}
+.key-row{display:flex;gap:6px}
+.key-row .btn{flex:none;white-space:nowrap}
+/* AI 是最后一节：留足高度，保证点「AI 助手」能滚到顶部 */
+#s11{min-height:calc(100vh - 70px)}
+:root[data-mode="sm"] #s11{min-height:calc(100vh - var(--sat) - var(--sab) - 128px)}
+.ai-test{margin-top:9px;font-size:12.5px;line-height:1.6}
+.ver-list{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.ver-list div{font-size:12px;color:var(--ink2);background:var(--sunken);border-radius:var(--r-xs);padding:7px 10px;line-height:1.6}
+.ver-list b{color:var(--ink)}
+
+#toast{position:fixed;left:50%;z-index:95;transform:translateX(-50%);bottom:calc(76px + var(--sab));width:max-content;max-width:calc(100vw - 32px);
+  background:var(--ink);color:var(--bg);font-size:12.5px;line-height:1.55;padding:10px 14px;border-radius:13px;box-shadow:var(--shadow-l);
+  display:flex;gap:12px;align-items:center}
+#toast[hidden]{display:none}
+#toast button{flex:none;color:var(--pink);font-weight:700}
+:root[data-mode="lg"] #toast{bottom:24px}
+
+</style>
+</head>
+<body>
+<svg id="sprite" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+<defs>
+<g id="_s" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></g>
+</defs>
+<symbol id="i-pot" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V9Z"/><path d="M4 11H2.5M20 11h1.5"/><path d="M9 6c0-1 1-1 1-2M14 6c0-1 1-1 1-2"/></g></symbol>
+<symbol id="i-steam" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16v5a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-5Z"/><path d="M3 12h18"/><path d="M8 8c0-1.5 1.5-1.5 1.5-3M12 8c0-1.5 1.5-1.5 1.5-3M16 8c0-1.5 1.5-1.5 1.5-3"/></g></symbol>
+<symbol id="i-bowl" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18a9 9 0 0 1-9 9 9 9 0 0 1-9-9Z"/><path d="M8 7.5c0-1 1-1.2 1-2.2M12 7c0-1 1-1.2 1-2.2M16 7.5c0-1 1-1.2 1-2.2"/></g></symbol>
+<symbol id="i-plate" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="13" rx="9" ry="6"/><ellipse cx="12" cy="13" rx="4.5" ry="3"/></g></symbol>
+<symbol id="i-knife" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14 14 4c2 2 2.5 5 1 7l-6 6-5-3Z"/><path d="m8 17-4 3"/></g></symbol>
+<symbol id="i-fire" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4 6 5.5 6 9.5A6 6 0 0 1 6 12.5C6 9 8 7.5 9 5c1 1.5 1.5 2.5 1.5 4C11.5 7.5 12 5 12 3Z"/></g></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 3.5 7 5M15 3.5 17 5"/></g></symbol>
+<symbol id="i-fridge" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="3"/><path d="M5 10h14M8 6v2M8 13.5v2.5"/></g></symbol>
+<symbol id="i-micro" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><rect x="5.5" y="8" width="9" height="8" rx="2"/><path d="M18 9v1M18 13v2"/></g></symbol>
+<symbol id="i-cooker" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-6Z"/><path d="M6 10a6 6 0 0 1 12 0"/><circle cx="12" cy="15.5" r="1.6"/><path d="M12 4v1.5"/></g></symbol>
+<symbol id="i-water" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3.5 4.5 6 7.2 6 10a6 6 0 0 1-12 0c0-2.8 2.5-5.5 6-10Z"/><path d="M9.5 13.5a2.6 2.6 0 0 0 2.5 2.6"/></g></symbol>
+<symbol id="i-wash" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h7a4 4 0 0 1 4 4v1"/><path d="M14 9h4"/><path d="M12 13v1.5M16 13.5V15M9 14v1.5M13.5 17v1.5M10.5 18v1.5"/></g></symbol>
+<symbol id="i-cool" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5 4.2 16.5"/><path d="M9.5 4.6 12 7l2.5-2.4M9.5 19.4 12 17l2.5 2.4"/></g></symbol>
+<symbol id="i-egg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3.6 0 6.5 5 6.5 9.2A6.5 6.5 0 0 1 12 21a6.5 6.5 0 0 1-6.5-8.8C5.5 8 8.4 3 12 3Z"/><path d="M9 13a3 3 0 0 0 2.2 3"/></g></symbol>
+<symbol id="i-milk" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l-1 3.5v13a1.5 1.5 0 0 1-1.5 1.5h-4A1.5 1.5 0 0 1 8 19.5v-13Z"/><path d="M8 11h7"/></g></symbol>
+<symbol id="i-fish" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c3-4.5 7-6 10.5-6 3 0 5.5 2.5 7.5 6-2 3.5-4.5 6-7.5 6C10 18 6 16.5 3 12Z"/><circle cx="16.5" cy="10.5" r=".9" fill="currentColor" stroke="none"/><path d="M3 12 1 8.5M3 12l-2 3.5"/></g></symbol>
+<symbol id="i-veg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4c0 8-5 13-11 13-2 0-3.5-.6-5-1.5C5 8.5 11 4 20 4Z"/><path d="M4 20c2-4 5-7 9-9"/></g></symbol>
+<symbol id="i-fruit" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7c4 0 7 3 7 7s-3 7-7 7-7-3-7-7 3-7 7-7Z"/><path d="M12 7c0-2 .5-3 2-4M12.5 4.5c1.5-1 3-1 4 0-.5 1.5-2 2.2-3.5 1.8"/></g></symbol>
+<symbol id="i-lemon" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17M3.5 12h17M6 6l12 12M18 6 6 18"/></g></symbol>
+<symbol id="i-mix" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16a8 8 0 0 1-8 8 8 8 0 0 1-8-8Z"/><path d="M14 11 17 3"/><path d="M16.2 3.6a1.6 1.6 0 1 1 2.6 1"/></g></symbol>
+<!-- 贴纸 -->
+<symbol id="k-cloud" viewBox="0 0 48 32"><path d="M12 28a8 8 0 0 1 0-16 10 10 0 0 1 19-2 7 7 0 0 1 2 18Z" fill="currentColor"/></symbol>
+<symbol id="k-heart" viewBox="0 0 32 30"><path d="M16 28S2 19 2 10.5A7.5 7.5 0 0 1 16 7a7.5 7.5 0 0 1 14 3.5C30 19 16 28 16 28Z" fill="currentColor"/></symbol>
+<symbol id="k-star" viewBox="0 0 32 32"><path d="M16 2l4 9 10 1-7.5 6.5L25 29l-9-5-9 5 2.5-10.5L2 12l10-1Z" fill="currentColor"/></symbol>
+<symbol id="k-bottle" viewBox="0 0 24 40"><path d="M9 2h6v4l2 4v26a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V10l2-4Z" fill="currentColor"/></symbol>
+<symbol id="k-carrot" viewBox="0 0 28 40"><path d="M14 14 7 36c-1 3 2 5 4 3l10-19Z" fill="currentColor"/><path d="M14 14c0-6 3-9 7-10-1 4-2 6-4 8 3-2 6-1 8 1-3 3-7 3-11 1Z" fill="currentColor"/></symbol>
+<symbol id="k-berry" viewBox="0 0 30 34"><path d="M15 32C7 27 3 21 3 15c0-4 3-7 12-7s12 3 12 7c0 6-4 12-12 17Z" fill="currentColor"/><path d="M10 6h10l-5 4Z" fill="currentColor"/></symbol>
+<symbol id="k-bear" viewBox="0 0 40 36"><circle cx="9" cy="9" r="6" fill="currentColor"/><circle cx="31" cy="9" r="6" fill="currentColor"/><ellipse cx="20" cy="21" rx="14" ry="12" fill="currentColor"/></symbol>
+<symbol id="k-moon" viewBox="0 0 32 32"><path d="M24 2a14 14 0 1 0 6 20A15 15 0 0 1 24 2Z" fill="currentColor"/></symbol>
+<symbol id="k-leaf" viewBox="0 0 34 34"><path d="M31 3C13 3 3 12 3 24c0 3 1 5 2 7 2-9 9-16 20-20-8 5-13 11-15 20 13 2 21-8 21-28Z" fill="currentColor"/></symbol>
+<symbol id="k-egg" viewBox="0 0 28 36"><path d="M14 2c6 0 11 9 11 17a11 11 0 0 1-22 0C3 11 8 2 14 2Z" fill="currentColor"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5Z"/></g></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V19a1.5 1.5 0 0 0 1.5 1.5h10a1.5 1.5 0 0 0 1.5-1.5V9.5"/><path d="M12 17.2s-3-1.8-3-3.7a1.6 1.6 0 0 1 3-.8 1.6 1.6 0 0 1 3 .8c0 1.9-3 3.7-3 3.7Z"/></g></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4h0A2.5 2.5 0 0 1 4 13.5Z"/><path d="M12 6.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9Z" fill="currentColor"/></g></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></g></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></g></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M4.5 16.5V19a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5v-2.5"/></g></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v4.2h-4.2"/></g></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2Z"/><path d="M4 20a2 2 0 0 0 2 2h13v-4"/><path d="M8.5 7.5h6M8.5 11h4"/></g></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></g></symbol>
+<symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2.5" fill="currentColor"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v6c0 4.5 3 7.8 7 9 4-1.2 7-4.5 7-9V6l-7-3Z"/><path d="M9.5 12.2 11.2 14 15 10"/></g></symbol>
+</svg>
+<div id="stickers" aria-hidden="true">
+<svg class="stk" style="left:4%;top:3%;width:70px;color:var(--sky);animation-delay:0s"><use href="#k-cloud"/></svg>
+<svg class="stk" style="right:6%;top:9%;width:34px;color:var(--pink);animation-delay:-3s"><use href="#k-heart"/></svg>
+<svg class="stk" style="left:10%;top:24%;width:28px;color:var(--butter);animation-delay:-6s"><use href="#k-star"/></svg>
+<svg class="stk" style="right:9%;top:30%;width:40px;color:var(--mint);animation-delay:-9s"><use href="#k-leaf"/></svg>
+<svg class="stk" style="left:5%;top:46%;width:30px;color:var(--coral);animation-delay:-12s"><use href="#k-carrot"/></svg>
+<svg class="stk" style="right:5%;top:53%;width:34px;color:var(--pink);animation-delay:-2s"><use href="#k-berry"/></svg>
+<svg class="stk" style="left:12%;top:66%;width:48px;color:var(--lav);animation-delay:-15s"><use href="#k-bear"/></svg>
+<svg class="stk" style="right:11%;top:72%;width:28px;color:var(--butter);animation-delay:-5s"><use href="#k-moon"/></svg>
+<svg class="stk" style="left:7%;top:86%;width:30px;color:var(--mint);animation-delay:-8s"><use href="#k-egg"/></svg>
+<svg class="stk" style="right:7%;top:91%;width:64px;color:var(--sky);animation-delay:-11s"><use href="#k-cloud"/></svg>
+<svg class="stk" style="left:46%;top:38%;width:26px;color:var(--lav);animation-delay:-14s"><use href="#k-star"/></svg>
+<svg class="stk" style="left:52%;top:79%;width:30px;color:var(--pink);animation-delay:-17s"><use href="#k-heart"/></svg>
+</div>
+
+<!-- ══ 控制栏：大屏顶部 ══ -->
+<header class="ctlbar" id="topbar">
+  <button class="ctl-cap" id="tocBtnL" aria-expanded="false">目录 <span class="cv">▼</span></button>
+  <div class="ctl-title"><b>孕期日记</b><span class="dot">·</span><span class="cur" id="curL">孕周时钟</span></div>
+  <button class="ctl-scr" id="scrBtnL" aria-expanded="false">大屏 <span class="cv">▼</span></button>
+</header>
+
+<!-- ══ 控制栏：小屏底部 ══ -->
+<nav class="ctlbar" id="bottombar">
+  <button class="ctl-cap" id="tocBtnS" aria-expanded="false">目录 <span class="cv">▼</span></button>
+  <div class="ctl-title"><b>孕期日记</b><span class="dot">·</span><span class="cur" id="curS">孕周时钟</span></div>
+  <button class="ctl-scr" id="scrBtnS" aria-expanded="false">小屏 <span class="cv">▼</span></button>
+</nav>
+
+<!-- ══ App 模式（小屏）：顶部栏 ══ -->
+<header id="apptop">
+  <button class="ap-wk" id="apWk" aria-label="回到孕周时钟">—</button>
+  <div class="ap-mid"><b id="apCur">孕周时钟</b><span id="apSub">孕期日记</span></div>
+  <button class="ap-btn" id="apWater" aria-label="喝水快记" aria-expanded="false"></button>
+</header>
+
+<!-- ══ App 模式（小屏）：底部标签栏 ══ -->
+<nav id="tabbar" aria-label="主导航"></nav>
+
+<!-- ══ 更多面板 ══ -->
+<div id="sheetScrim" hidden></div>
+<div id="moreSheet" role="dialog" aria-label="更多功能"></div>
+
+<!-- ══ 喝水快记弹层 ══ -->
+<div id="waterPop" hidden></div>
+
+<!-- ══ 提示条 ══ -->
+<div id="toast" role="status" hidden></div>
+
+<!-- ══ 大屏左侧目录 ══ -->
+<aside id="sidebar"><div class="sd-head">目录</div><div id="sdList"></div></aside>
+
+<!-- ══ 弹出层 ══ -->
+<div id="scrim" hidden></div>
+<div class="pop" id="tocPop" hidden></div>
+<div class="pop" id="scrPop" hidden>
+  <button data-m="lg">大屏</button>
+  <button data-m="sm">小屏</button>
+</div>
+
+<div id="app"><div class="wrap">
+
+<!-- 1 孕周时钟 -->
+<section id="s1">
+  <div class="sec-h"><span class="sec-no">1</span><h2>孕周时钟</h2></div>
+  <div class="card figwrap">
+    <button class="playbtn" id="animBtn" aria-label="暂停动画" title="暂停/播放动画"><svg viewBox="0 0 12 12"><rect x="2" y="1.5" width="3" height="9" rx="1"/><rect x="7" y="1.5" width="3" height="9" rx="1"/></svg></button>
+    <div class="clock">
+      <svg viewBox="0 0 300 300" id="clockSvg" role="img" aria-label="孕周进度环"></svg>
+      <div class="wkbig"><span class="n" id="wkN">—</span><span class="d" id="wkD"></span></div>
+      <div class="muted" id="wkSub" style="text-align:center"></div>
+    </div>
+    <div class="kvs" id="wkKv"></div>
+  </div>
+  <div class="card" style="margin-top:13px">
+    <div class="eyebrow">产检与阶段时间轴 · 依据中华医学会《孕前和孕期保健指南》优化</div>
+    <div id="tlPastWrap"></div>
+    <div class="tl" id="tl"></div>
+  </div>
+</section>
+
+<!-- 2 本周重点 -->
+<section id="s2">
+  <div class="sec-h"><span class="sec-no">2</span><h2>本周重点</h2></div>
+  <div class="card figwrap">
+    <button class="playbtn" data-fig="growth" aria-label="暂停动画"><svg viewBox="0 0 12 12"><rect x="2" y="1.5" width="3" height="9" rx="1"/><rect x="7" y="1.5" width="3" height="9" rx="1"/></svg></button>
+    <div class="eyebrow">能量与蛋白质的附加量（2023版 DRIs）</div>
+    <svg class="chart" id="curveSvg" viewBox="0 0 320 150" role="img" aria-label="孕期能量与蛋白质附加量曲线"></svg>
+  </div>
+  <div class="notes" id="kbNow"></div>
+</section>
+
+<!-- 3 睡姿与绕颈 -->
+<section id="s3">
+  <div class="sec-h"><span class="sec-no">3</span><h2>睡姿与宝宝舒适 · 脐带绕颈应对</h2></div>
+  <div class="card">
+    <div class="eyebrow">3.1 按当前孕周推演肚子大小与紧绷原因</div>
+    <div id="bellyBox"></div>
+  </div>
+
+  <div class="card" id="s3b" style="margin-top:13px">
+    <div class="eyebrow">3.2 破解「侧躺不舒服」：5 种可落地睡姿方案</div>
+    <p class="muted" style="margin-top:4px">平躺不适多因增大的子宫压迫脊柱右侧下腔静脉，而纯 90° 侧躺又常压麻肩膀和胯骨。点选下面方案找到最贴合你的支撑组合：</p>
+    <div class="chips" id="poseTabs" style="margin-top:10px"></div>
+    <div class="pose-panel" id="poseView"></div>
+    <div class="flaglist">
+      <div class="flag ok"><div><b>肚子发紧·生理性常见</b>不规律、无痛或仅轻微拉扯感，多在下午/晚间、活动后或憋尿缺水时出现；<strong>喝温水 + 排空膀胱 + 换 30° 斜侧卧休息 20 分钟</strong>多可明显缓解。<span class="src">来源：Mayo Clinic / ACOG</span></div></div>
+      <div class="flag crit"><div><b>肚子发紧·立即就医信号</b>若 <strong>1 小时内规律发紧 ≥4 次</strong>（或每 10 分钟一次）、持续发硬不放松、或伴下腹痛、腰骶酸坠、阴道流血/流水，请立即就医（尤其当前合并胎盘低置）。<span class="src">来源：ACOG 早产警示</span></div></div>
+    </div>
+  </div>
+
+  <div class="card" id="s3c" style="margin-top:13px">
+    <div class="eyebrow">3.3 脐带绕颈一周：科学认知与护宝行动清单</div>
+    <div class="flag info" style="margin-top:9px"><div><b>先放宽心：孕中期单周绕颈很常见，大概率会自己绕回来</b>超声检出率约 <strong>20%–30%</strong>，此时宝宝体积小、羊水空间大，很多只是脐带松松搭在颈部。脐带内有果冻状<strong>华顿胶（Wharton's jelly）</strong>缓冲保护血管，单周绕颈极少引起缺氧，也<strong>不是剖宫产指征</strong>。<span class="src">来源：产科超声临床共识 / 顺义妇儿医院 / 茂盛医院</span></div></div>
+    <div class="act-grid" id="cordList"></div>
+  </div>
+</section>
+
+<!-- 4 胎盘低置护航 -->
+<section id="s4">
+  <div class="sec-h"><span class="sec-no">4</span><h2>胎盘低置护航 · 动作红绿灯</h2></div>
+  <div class="card">
+    <div class="eyebrow">4.1 医学定位与「长回去」时间线</div>
+    <div class="flag ok" style="margin-top:9px"><div><b>孕 28 周前叫「胎盘低置状态」，约 90% 会随子宫长大向上移行</b>当胎盘下缘距宫颈内口 <strong>&lt;20 mm</strong> 时称为低置状态（前壁移行通常快于后壁）。关键复查节点：<strong>20–24 周大排畸</strong>顺带测距 → <strong>32 周经阴道超声（TVS，安全且为金标准）</strong>正式评估；若 32 周仍低置则 36 周终评。<span class="src">来源：中华医学会《前置胎盘的诊断与处理指南（2020）》/ RCOG 27a</span></div></div>
+    <div class="flag warn" style="margin-top:8px"><div><b>核心原则：不必绝对卧床，但要严控「向下腹压」与「宫颈刺激」</b>无出血、无规律宫缩时，绝对卧床反而显著增加下肢血栓与便秘风险（便秘用力屏气比散步更危险）。下面按实操场景列出明确禁忌与推荐动作，供结合主治医生意见执行。</div></div>
+  </div>
+
+  <div class="card" id="s4b" style="margin-top:13px">
+    <div class="eyebrow">4.2 动作红绿灯（暂未长回前执行）</div>
+    <div class="chips" id="plTabs" style="margin-top:9px"></div>
+    <div id="plView"></div>
+  </div>
+
+  <div class="card" id="s4c" style="margin-top:13px">
+    <div class="eyebrow">4.3 产检胎盘距宫颈口追踪器（安全线 ≥20 mm）</div>
+    <p class="muted" style="margin-top:4px">记录每次 B 超报告上的「胎盘下缘距宫颈内口距离」，直观看到它向上移行的进度（仅存本机）。</p>
+    <div class="pl-form">
+      <div class="field"><label for="plWk">孕周</label><input type="text" id="plWk" placeholder="如 16周+4天"></div>
+      <div class="field"><label for="plMm">距宫颈口 (mm)</label><input type="number" id="plMm" min="0" max="80" step="1" placeholder="如 12"></div>
+      <div class="field"><label for="plNote">位置/备注</label><input type="text" id="plNote" placeholder="如 前壁/达边缘"></div>
+      <button class="btn" id="plAdd" style="height:36px">记录一次</button>
+    </div>
+    <div id="plList" class="stack" style="margin-top:10px;gap:7px"></div>
+  </div>
+</section>
+
+<!-- 5 今日推荐 -->
+<section id="s5">
+  <div class="sec-h"><span class="sec-no">5</span><h2>今日推荐</h2></div>
+  <div class="card">
+    <div class="eyebrow">清淡免葱 · 营养均衡 · 点击直达做法</div>
+    <div class="stack" id="todayRecs" style="margin-top:10px;gap:9px"></div>
+    <button class="btn ghost sm" id="shuffle" style="margin-top:11px">换一组</button>
+  </div>
+</section>
+
+<!-- 6 孕期食谱（默认折叠） -->
+<section id="s6">
+  <div class="sec-h"><span class="sec-no">6</span><h2>孕期食谱</h2></div>
+  <details class="note sec-fold" id="recFold">
+    <summary><span class="pill p-mint">免葱 · 零油烟</span> 展开全部食谱 <span class="sf-sub" id="recFoldSub">共 16 道 · 点击展开筛选与分步图解</span></summary>
+    <div class="sf-body">
+      <p class="muted">现在已基本适应日常油烟，以下 16 道保留为省心免葱基础菜（蒸/煮/焯拌/电饭煲/微波），也可结合下方扩充食材库做家常清炒与炖菜。</p>
+      <div class="chips" id="recFilters" style="margin-top:10px"></div>
+      <div id="s6b" class="stack" style="margin-top:12px"></div>
+    </div>
+  </details>
+</section>
+
+<!-- 7 食材库（明细默认折叠） -->
+<section id="s7">
+  <div class="sec-h"><span class="sec-no">7</span><h2>食材库</h2></div>
+  <div class="card figwrap">
+    <button class="playbtn" data-fig="donut" aria-label="暂停动画"><svg viewBox="0 0 12 12"><rect x="2" y="1.5" width="3" height="9" rx="1"/><rect x="7" y="1.5" width="3" height="9" rx="1"/></svg></button>
+    <div class="eyebrow">7.1 分级与价格 · 已适应日常炒炖 · 已剔除葱敏感项</div>
+    <svg class="chart" id="donutSvg" viewBox="0 0 320 160" role="img" aria-label="食材稀有度分级占比"></svg>
+    <div class="flaglist" id="tierNote"></div>
+  </div>
+  <details class="note sec-fold" id="foodFold" style="margin-top:13px">
+    <summary id="s7b"><span class="pill p-lav">离线扩充</span> 展开全部食材库 <span class="sf-sub" id="foodFoldSub">点击展开搜索与分类筛选</span></summary>
+    <div class="sf-body">
+      <p class="muted">已移除小葱与洋葱，新增鸭血、猪血、牛腩、花蛤、油麦菜、空心菜、荷兰豆、口蘑、杏鲍菇、大蒜、菜籽油等家常炒炖食材，离线可查。</p>
+      <div class="chips" id="fFilters" style="margin-top:9px"></div>
+      <input type="text" id="fSearch" placeholder="搜索食材名称或别名…" style="margin-top:9px">
+      <div class="fgrid" id="fGrid"></div>
+    </div>
+  </details>
+</section>
+
+<!-- 8 喝水花样 -->
+<section id="s8">
+  <div class="sec-h"><span class="sec-no">8</span><h2>喝水花样</h2></div>
+  <div class="card figwrap">
+    <button class="playbtn" data-fig="water" aria-label="暂停动画"><svg viewBox="0 0 12 12"><rect x="2" y="1.5" width="3" height="9" rx="1"/><rect x="7" y="1.5" width="3" height="9" rx="1"/></svg></button>
+    <div class="eyebrow">今日饮水</div>
+    <div style="display:flex;align-items:center;gap:14px;margin-top:8px;flex-wrap:wrap">
+      <svg id="waterSvg" viewBox="0 0 110 110" style="width:104px;flex:none" role="img" aria-label="今日饮水进度"></svg>
+      <div style="flex:1;min-width:140px">
+        <div class="wkbig" style="justify-content:flex-start"><span class="n" id="wNow" style="font-size:26px">0</span><span class="d">/ <span id="wTgt">1700</span> mL</span></div>
+        <div class="chips" id="wQuick" style="margin-top:8px"></div>
+      </div>
+    </div>
+    <div class="pills" id="wLog" style="margin-top:9px"></div>
+  </div>
+  <div class="stack" id="wList" style="margin-top:13px"></div>
+</section>
+
+<!-- 9 问卷 -->
+<section id="s9">
+  <div class="sec-h"><span class="sec-no">9</span><h2>孕期问卷</h2></div>
+  <div class="card">
+    <div class="eyebrow">9.1 填写问卷</div>
+    <p class="muted" style="margin-top:4px">按这几天的真实感受选，答完下面会按知识库给出针对性建议。</p>
+    <div class="qprog"><div class="qpt"><div class="qpf" id="qpf" style="width:0%"></div></div><span class="muted" id="qpn">0 / 14</span></div>
+    <div class="stack" id="qList" style="margin-top:11px;gap:9px"></div>
+    <div style="display:flex;gap:8px;margin-top:11px"><button class="btn" id="qReset">重新填写</button></div>
+  </div>
+  <div class="card" id="s9b" style="margin-top:13px">
+    <div class="eyebrow">9.2 给你的建议</div>
+    <div id="advOut"></div>
+  </div>
+</section>
+
+<!-- 10 知识库 -->
+<section id="s10">
+  <div class="sec-h"><span class="sec-no">10</span><h2>孕期知识库</h2></div>
+  <div class="card">
+    <p class="muted">离线内置，无需联网。来源标在每条右下角。</p>
+    <div class="chips" id="kbFilters" style="margin-top:10px"></div>
+  </div>
+  <div class="notes" id="kbList" style="margin-top:13px"></div>
+  <p class="foot">营养数值为公开食物成分表近似值，价格为一线城市超市参考量级，均用于判断量级而非精确计算。<br>医学参考：中华医学会妇产科学分会指南、RCOG、ACOG、Mayo Clinic 与默沙东诊疗手册；所有建议需结合产科医师个体化指导执行。</p>
+</section>
+
+<!-- 11 AI 孕期助手 -->
+<section id="s11">
+  <div class="sec-h"><span class="sec-no">11</span><h2>AI 孕期助手</h2></div>
+  <div class="card">
+    <div class="ai-top">
+      <div class="eyebrow">11.1 随时问 · 会结合你的孕周与记录</div>
+      <span class="pill p-butter" id="aiState">未设置</span>
+    </div>
+    <div class="ai-log" id="aiLog" aria-live="polite"></div>
+    <div class="ai-quick" id="aiQuick"></div>
+    <div class="ai-input">
+      <textarea id="aiText" rows="1" placeholder="想问什么都可以…" aria-label="输入问题"></textarea>
+      <button class="ai-send" id="aiSend" aria-label="发送"><svg><use href="#i-send"/></svg></button>
+    </div>
+    <div class="ai-foot">
+      <label class="ai-sw"><input type="checkbox" id="aiCtx" checked> 附带我的孕周与记录</label>
+      <button class="btn ghost sm" id="aiClear">清空对话</button>
+    </div>
+    <p class="tiny" style="margin-top:8px">AI 回答仅供参考，不能代替产科医生。出血、规律发紧、破水、剧烈头痛或胎动异常请直接就医。</p>
+  </div>
+
+  <details class="note sec-fold" id="s11b">
+    <summary><span class="pill p-lav">设置</span> 11.2 AI 接口设置 <span class="sf-sub" id="aiCfgSub">首次使用需填写</span></summary>
+    <div class="sf-body">
+      <div class="ai-form">
+        <div class="field"><label for="aiMode">接入方式</label>
+          <select id="aiMode">
+            <option value="deepseek">DeepSeek 官方（网页可直连）</option>
+            <option value="proxy">自建中转（Cloudflare Worker 等）</option>
+            <option value="custom">其他 OpenAI 兼容接口</option>
+          </select></div>
+        <div class="field"><label for="aiBase">接口地址（Base URL）</label><input type="url" id="aiBase" placeholder="https://api.deepseek.com" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+        <div class="field"><label for="aiModel">模型名称</label><input type="text" id="aiModel" list="aiModels" placeholder="deepseek-flash" autocomplete="off" autocapitalize="off" spellcheck="false"><datalist id="aiModels"></datalist></div>
+        <div class="field"><label for="aiKey" id="aiKeyLbl">API Key</label>
+          <div class="key-row"><input type="password" id="aiKey" placeholder="sk-…" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn ghost sm" id="aiEye" type="button">显示</button></div></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="aiSave">保存</button><button class="btn ghost" id="aiTest">测试连接</button></div>
+        <div class="ai-test" id="aiTestOut"></div>
+      </div>
+      <div class="notes">
+        <details class="note"><summary>密钥存在哪里？安全吗？</summary><div class="nb">密钥只保存在<b>这台手机的这个 App 里</b>（本地存储），不会上传到 GitHub，也不会出现在网页源码里。建议在服务商后台只充少量余额或设置用量上限；手机丢失或想换 Key，到服务商后台删除旧 Key 即可。</div></details>
+        <details class="note"><summary>为什么推荐 DeepSeek 直连？</summary><div class="nb">DeepSeek 官方接口允许网页直接调用，填 Key 就能用，国内网络可直接访问。通义千问（百炼）等接口不允许网页直连，需要「自建中转」：在 Cloudflare Worker 里保存真正的 Key，App 里只填中转地址和访问口令（部署方法见仓库 worker 文件夹说明）。</div></details>
+        <details class="note"><summary>提问会发送哪些内容？</summary><div class="nb">发送：你的问题、最近 12 条对话；勾选「附带我的孕周与记录」时，还会带上孕周、预产期、下方「我的情况」、胎盘距离记录、今日饮水和问卷答案。这些内容会发送给你选择的大模型服务商处理。</div></details>
+      </div>
+    </div>
+  </details>
+
+  <details class="note sec-fold" id="s11c">
+    <summary><span class="pill p-mint">数据</span> 11.3 我的情况、备份与版本</summary>
+    <div class="sf-body">
+      <div class="field"><label for="aiProfile">我的情况（AI 会参考；情况有变化随时改）</label>
+        <textarea id="aiProfile" rows="4"></textarea></div>
+      <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn ghost sm" id="profSave">保存我的情况</button><button class="btn ghost sm" id="profReset">恢复默认</button></div>
+      <div class="hr"></div>
+      <div class="eyebrow">数据备份（换手机或从 Safari 搬到主屏幕 App 时用）</div>
+      <p class="muted" style="margin-top:4px">喝水、问卷、胎盘记录、AI 对话都只存在本机。导出的备份不含 API Key。</p>
+      <div style="display:flex;gap:8px;margin-top:9px;flex-wrap:wrap">
+        <button class="btn" id="bkExport">导出备份</button>
+        <button class="btn ghost" id="bkImport">导入备份</button>
+        <input type="file" id="bkFile" accept="application/json,.json" hidden>
+      </div>
+      <div class="hr"></div>
+      <div class="eyebrow">版本</div>
+      <div style="display:flex;align-items:center;gap:10px;margin-top:6px;flex-wrap:wrap"><b id="verNow"></b><button class="btn ghost sm" id="verCheck">检查更新</button></div>
+      <div class="ver-list" id="verList"></div>
+    </div>
+  </details>
+</section>
+
+</div></div>
+
+<script>window.DATA={"foods":[{"n":"米饭","a":"白米饭|大米","cat":"主食","t":1,"pr":1.0,"std":150,"u":"碗","lead":0,"ld":"现煮即可，电饭煲约30分钟","kcal":116,"c":25.9,"p":2.6,"f":0.3,"fb":0.3,"gi":83,"vc":0,"fol":0,"fe":0,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"糙米饭","a":"杂粮饭|全谷饭","cat":"主食","t":1,"pr":2.0,"std":150,"u":"碗","lead":60,"ld":"冷水浸泡1小时以上再煮，否则夹生","kcal":112,"c":23.0,"p":2.6,"f":0.9,"fb":1.6,"gi":68,"vc":0,"fol":0,"fe":0.5,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"小米粥","a":"小米","cat":"主食","t":1,"pr":1.5,"std":250,"u":"碗","lead":0,"ld":"直接下锅煮20分钟","kcal":46,"c":9.8,"p":1.4,"f":0.4,"fb":0.2,"gi":61,"vc":0,"fol":0,"fe":0.6,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"白粥","a":"大米粥|稀饭","cat":"主食","t":1,"pr":0.8,"std":250,"u":"碗","lead":0,"ld":"直接煮，约25分钟","kcal":46,"c":9.9,"p":1.1,"f":0.3,"fb":0.1,"gi":88,"vc":0,"fol":0,"fe":0,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"馒头","a":"","cat":"主食","t":1,"pr":1.5,"std":80,"u":"个","lead":0,"ld":"买现成的，蒸5分钟","kcal":223,"c":47.0,"p":7.0,"f":1.1,"fb":1.3,"gi":88,"vc":0,"fol":0,"fe":0,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"面条","a":"挂面|煮面","cat":"主食","t":1,"pr":1.5,"std":200,"u":"碗","lead":0,"ld":"水开下锅3-5分钟","kcal":110,"c":24.3,"p":3.8,"f":0.5,"fb":0.8,"gi":60,"vc":0,"fol":0,"fe":0,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"米线","a":"米粉","cat":"主食","t":1,"pr":2.5,"std":200,"u":"碗","lead":30,"ld":"干米线温水泡30分钟","kcal":99,"c":23.0,"p":1.5,"f":0.2,"fb":0.4,"gi":65,"vc":0,"fol":0,"fe":0,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"全麦面包","a":"面包|吐司","cat":"主食","t":1,"pr":2.0,"std":60,"u":"片","lead":0,"ld":"开袋即食","kcal":246,"c":43.0,"p":10.0,"f":4.2,"fb":6.0,"gi":54,"vc":0,"fol":0,"fe":2.0,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"苏打饼干","a":"咸饼干","cat":"主食","t":1,"pr":1.5,"std":25,"u":"小包","lead":0,"ld":"开袋即食，床头常备","kcal":408,"c":76.0,"p":8.0,"f":7.7,"fb":2.0,"gi":74,"vc":0,"fol":0,"fe":0,"ca":0,"na":700,"dha":0,"caf":0,"va":0,"risk":""},{"n":"燕麦片","a":"燕麦|即食燕麦","cat":"主食","t":1,"pr":2.0,"std":40,"u":"份","lead":0,"ld":"即食型冲泡即可；钢切燕麦需隔夜泡","kcal":377,"c":66.0,"p":15.0,"f":6.7,"fb":10.0,"gi":55,"vc":0,"fol":0,"fe":3.9,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"红薯","a":"地瓜|番薯","cat":"主食","t":1,"pr":2.0,"std":150,"u":"个","lead":0,"ld":"洗净直接蒸或微波","kcal":90,"c":20.7,"p":1.1,"f":0.2,"fb":1.6,"gi":77,"vc":24,"fol":0,"fe":0,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"紫薯","a":"","cat":"主食","t":1,"pr":3.0,"std":150,"u":"个","lead":0,"ld":"洗净直接蒸","kcal":82,"c":19.0,"p":1.2,"f":0.2,"fb":1.7,"gi":77,"vc":18,"fol":0,"fe":0,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"南瓜","a":"","cat":"主食","t":1,"pr":2.0,"std":200,"u":"份","lead":0,"ld":"去瓤切块即蒸","kcal":23,"c":5.3,"p":0.7,"f":0.1,"fb":0.8,"gi":75,"vc":8,"fol":0,"fe":0,"ca":0,"na":0,"dha":0,"caf":0,"va":148,"risk":""},{"n":"土豆","a":"马铃薯|洋芋","cat":"主食","t":1,"pr":1.5,"std":150,"u":"个","lead":0,"ld":"洗净去皮即可","kcal":81,"c":17.8,"p":2.0,"f":0.2,"fb":1.2,"gi":82,"vc":14,"fol":0,"fe":0,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"玉米","a":"甜玉米|玉米棒","cat":"主食","t":1,"pr":2.5,"std":150,"u":"根","lead":0,"ld":"剥皮直接煮20分钟","kcal":112,"c":22.8,"p":4.0,"f":1.2,"fb":2.9,"gi":55,"vc":0,"fol":0,"fe":0,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"山药","a":"","cat":"主食","t":1,"pr":3.5,"std":150,"u":"份","lead":0,"ld":"去皮即用，手套防痒","kcal":57,"c":12.4,"p":1.9,"f":0.2,"fb":0.8,"gi":51,"vc":0,"fol":0,"fe":0,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"芋头","a":"","cat":"主食","t":1,"pr":3.0,"std":150,"u":"份","lead":0,"ld":"去皮即蒸，手套防痒","kcal":56,"c":12.7,"p":2.2,"f":0.2,"fb":1.0,"gi":53,"vc":0,"fol":0,"fe":0,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"荞麦面","a":"","cat":"主食","t":2,"pr":4.0,"std":200,"u":"碗","lead":0,"ld":"水开下锅4分钟","kcal":113,"c":25.0,"p":4.5,"f":0.6,"fb":1.6,"gi":54,"vc":0,"fol":0,"fe":0,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"藜麦","a":"","cat":"主食","t":2,"pr":6.0,"std":50,"u":"份","lead":30,"ld":"冲洗后泡30分钟去皂苷再煮","kcal":368,"c":64.0,"p":14.0,"f":6.1,"fb":7.0,"gi":53,"vc":0,"fol":0,"fe":4.6,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"黑米","a":"","cat":"主食","t":2,"pr":3.0,"std":50,"u":"份","lead":480,"ld":"至少提前半天冷水浸泡","kcal":341,"c":72.0,"p":9.4,"f":2.5,"fb":3.9,"gi":55,"vc":0,"fol":0,"fe":1.6,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"鸡蛋","a":"蛋|水煮蛋|蒸蛋","cat":"蛋奶豆","t":1,"pr":1.2,"std":50,"u":"个","lead":0,"ld":"冰箱取出即用","kcal":144,"c":1.3,"p":13.3,"f":8.8,"fb":0,"gi":0,"vc":0,"fol":70,"fe":2.0,"ca":56,"na":0,"dha":0,"caf":0,"va":234,"risk":""},{"n":"牛奶","a":"纯牛奶","cat":"蛋奶豆","t":1,"pr":3.0,"std":250,"u":"盒","lead":0,"ld":"开盒即饮，可微波40秒","kcal":54,"c":3.4,"p":3.0,"f":3.2,"fb":0,"gi":27,"vc":0,"fol":0,"fe":0,"ca":104,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"无糖酸奶","a":"酸奶","cat":"蛋奶豆","t":1,"pr":4.0,"std":150,"u":"杯","lead":0,"ld":"冷藏取出即食","kcal":72,"c":9.3,"p":3.2,"f":2.7,"fb":0,"gi":36,"vc":0,"fol":0,"fe":0,"ca":118,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"无糖豆浆","a":"豆浆","cat":"蛋奶豆","t":1,"pr":2.0,"std":250,"u":"杯","lead":480,"ld":"现磨需提前泡豆半天；成品即饮","kcal":31,"c":1.8,"p":3.0,"f":1.6,"fb":0.8,"gi":34,"vc":0,"fol":17,"fe":0,"ca":10,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"北豆腐","a":"老豆腐|豆腐","cat":"蛋奶豆","t":1,"pr":2.5,"std":150,"u":"份","lead":0,"ld":"开盒即用","kcal":116,"c":2.9,"p":12.2,"f":4.8,"fb":0.5,"gi":0,"vc":0,"fol":0,"fe":1.5,"ca":138,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"嫩豆腐","a":"内酯豆腐","cat":"蛋奶豆","t":1,"pr":2.0,"std":150,"u":"盒","lead":0,"ld":"开盒即用，易碎","kcal":57,"c":2.2,"p":5.7,"f":2.6,"fb":0.4,"gi":0,"vc":0,"fol":0,"fe":0,"ca":17,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"豆腐干","a":"香干","cat":"蛋奶豆","t":1,"pr":3.0,"std":80,"u":"份","lead":0,"ld":"开袋焯水即用","kcal":140,"c":11.5,"p":16.2,"f":3.6,"fb":0.8,"gi":0,"vc":0,"fol":0,"fe":4.9,"ca":308,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"腐竹","a":"","cat":"蛋奶豆","t":1,"pr":3.5,"std":30,"u":"份","lead":120,"ld":"冷水泡发2小时，热水泡会外烂内硬","kcal":459,"c":22.3,"p":44.6,"f":21.7,"fb":1.0,"gi":0,"vc":0,"fol":0,"fe":16.5,"ca":77,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"毛豆","a":"青豆","cat":"蛋奶豆","t":1,"pr":3.0,"std":100,"u":"份","lead":0,"ld":"洗净直接煮10分钟","kcal":123,"c":10.5,"p":13.1,"f":5.0,"fb":4.0,"gi":18,"vc":0,"fol":260,"fe":3.5,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"鹌鹑蛋","a":"","cat":"蛋奶豆","t":1,"pr":3.0,"std":50,"u":"份","lead":0,"ld":"直接煮5分钟","kcal":160,"c":2.1,"p":12.8,"f":11.1,"fb":0,"gi":0,"vc":0,"fol":0,"fe":3.2,"ca":0,"na":0,"dha":0,"caf":0,"va":337,"risk":""},{"n":"奶酪","a":"芝士|车达","cat":"蛋奶豆","t":2,"pr":4.0,"std":20,"u":"片","lead":0,"ld":"开袋即食，选巴氏杀菌硬质","kcal":328,"c":3.5,"p":25.7,"f":23.5,"fb":0,"gi":0,"vc":0,"fol":0,"fe":0,"ca":799,"na":584,"dha":0,"caf":0,"va":0,"risk":""},{"n":"鹰嘴豆","a":"","cat":"蛋奶豆","t":2,"pr":3.0,"std":50,"u":"份","lead":720,"ld":"干豆需隔夜泡；罐头即用","kcal":364,"c":61.0,"p":19.0,"f":6.0,"fb":17.0,"gi":28,"vc":0,"fol":557,"fe":6.2,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"红芸豆","a":"红豆","cat":"蛋奶豆","t":1,"pr":2.0,"std":40,"u":"份","lead":720,"ld":"隔夜冷水泡，否则煮不烂","kcal":333,"c":63.0,"p":21.0,"f":1.3,"fb":12.7,"gi":29,"vc":0,"fol":0,"fe":7.4,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"鸡胸肉","a":"鸡肉","cat":"禽畜肉","t":1,"pr":6.0,"std":100,"u":"份","lead":30,"ld":"冷冻需提前冷藏解冻；冷鲜即用","kcal":133,"c":2.5,"p":19.4,"f":5.0,"fb":0,"gi":0,"vc":0,"fol":0,"fe":0.6,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"鸡腿肉","a":"鸡腿","cat":"禽畜肉","t":1,"pr":7.0,"std":100,"u":"份","lead":30,"ld":"冷冻提前冷藏解冻","kcal":181,"c":0,"p":16.0,"f":13.0,"fb":0,"gi":0,"vc":0,"fol":0,"fe":1.5,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"鸡翅","a":"","cat":"禽畜肉","t":1,"pr":8.0,"std":100,"u":"份","lead":30,"ld":"冷冻提前冷藏解冻","kcal":194,"c":0,"p":17.4,"f":13.0,"fb":0,"gi":0,"vc":0,"fol":0,"fe":1.3,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"猪瘦肉","a":"瘦肉|里脊|猪肉","cat":"禽畜肉","t":1,"pr":9.0,"std":100,"u":"份","lead":30,"ld":"冷冻提前冷藏解冻","kcal":143,"c":1.5,"p":20.3,"f":6.2,"fb":0,"gi":0,"vc":0,"fol":0,"fe":3.0,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"猪肉馅","a":"肉末","cat":"禽畜肉","t":1,"pr":8.0,"std":100,"u":"份","lead":30,"ld":"冷冻提前解冻，当天用完","kcal":190,"c":0,"p":17.0,"f":14.0,"fb":0,"gi":0,"vc":0,"fol":0,"fe":1.6,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"鸡肉丸","a":"","cat":"禽畜肉","t":1,"pr":5.0,"std":80,"u":"份","lead":0,"ld":"冷冻直接下锅煮","kcal":160,"c":8.0,"p":12.0,"f":8.0,"fb":0,"gi":0,"vc":0,"fol":0,"fe":0,"ca":0,"na":600,"dha":0,"caf":0,"va":0,"risk":""},{"n":"鸭肉","a":"","cat":"禽畜肉","t":2,"pr":10.0,"std":100,"u":"份","lead":30,"ld":"冷冻提前冷藏解冻","kcal":240,"c":0.2,"p":15.5,"f":19.7,"fb":0,"gi":0,"vc":0,"fol":0,"fe":2.2,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"牛肉","a":"牛腱|瘦牛肉","cat":"禽畜肉","t":2,"pr":18.0,"std":100,"u":"份","lead":480,"ld":"冷冻需提前半天冷藏解冻","kcal":106,"c":1.2,"p":20.2,"f":2.3,"fb":0,"gi":0,"vc":0,"fol":0,"fe":2.8,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"羊肉","a":"","cat":"禽畜肉","t":2,"pr":20.0,"std":100,"u":"份","lead":480,"ld":"冷冻提前半天冷藏解冻","kcal":203,"c":0,"p":19.0,"f":14.1,"fb":0,"gi":0,"vc":0,"fol":0,"fe":2.3,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"排骨","a":"猪排骨","cat":"禽畜肉","t":2,"pr":15.0,"std":100,"u":"份","lead":480,"ld":"冷冻提前半天解冻，焯水去血沫","kcal":278,"c":0,"p":16.7,"f":23.0,"fb":0,"gi":0,"vc":0,"fol":0,"fe":1.4,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"猪肝","a":"肝脏|鸡肝|鸭肝","cat":"禽畜肉","t":3,"pr":4.0,"std":50,"u":"份","lead":60,"ld":"清水泡1小时去血水，每周限一次","kcal":129,"c":5.0,"p":19.3,"f":3.5,"fb":0,"gi":0,"vc":0,"fol":425,"fe":22.6,"ca":0,"na":0,"dha":0,"caf":0,"va":4972,"risk":"liver"},{"n":"牛排","a":"菲力|西冷|眼肉","cat":"禽畜肉","t":3,"pr":45.0,"std":150,"u":"块","lead":720,"ld":"冷冻需隔夜冷藏解冻；孕期必须全熟","kcal":250,"c":0,"p":26.0,"f":15.0,"fb":0,"gi":0,"vc":0,"fol":0,"fe":2.6,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":"rare_meat"},{"n":"培根香肠","a":"腊肉|腊肠|火腿肠","cat":"禽畜肉","t":3,"pr":8.0,"std":50,"u":"份","lead":0,"ld":"开袋即用，高钠高脂建议少吃","kcal":498,"c":2.0,"p":16.0,"f":48.0,"fb":0,"gi":0,"vc":0,"fol":0,"fe":0,"ca":0,"na":1500,"dha":0,"caf":0,"va":0,"risk":"cured"},{"n":"熟食卤味","a":"冷切肉|即食鸡胸","cat":"禽畜肉","t":3,"pr":15.0,"std":80,"u":"份","lead":0,"ld":"孕期须彻底复热到冒热气再吃","kcal":180,"c":2.0,"p":20.0,"f":10.0,"fb":0,"gi":0,"vc":0,"fol":0,"fe":0,"ca":0,"na":900,"dha":0,"caf":0,"va":0,"risk":"listeria"},{"n":"鲈鱼","a":"海鲈|清蒸鱼","cat":"水产","t":1,"pr":25.0,"std":150,"u":"条","lead":30,"ld":"买时请鱼摊处理；冷冻提前解冻","kcal":105,"c":0,"p":18.6,"f":3.4,"fb":0,"gi":0,"vc":0,"fol":0,"fe":0,"ca":138,"na":0,"dha":550,"caf":0,"va":0,"risk":""},{"n":"龙利鱼","a":"巴沙鱼|无刺鱼","cat":"水产","t":1,"pr":12.0,"std":150,"u":"份","lead":480,"ld":"冷冻提前半天冷藏解冻，勿用热水","kcal":84,"c":0,"p":13.8,"f":2.9,"fb":0,"gi":0,"vc":0,"fol":0,"fe":0,"ca":0,"na":0,"dha":300,"caf":0,"va":0,"risk":""},{"n":"鲫鱼","a":"","cat":"水产","t":1,"pr":15.0,"std":150,"u":"条","lead":30,"ld":"请鱼摊处理干净","kcal":108,"c":3.8,"p":17.1,"f":2.7,"fb":0,"gi":0,"vc":0,"fol":0,"fe":0,"ca":79,"na":0,"dha":180,"caf":0,"va":0,"risk":""},{"n":"草鱼","a":"","cat":"水产","t":1,"pr":14.0,"std":150,"u":"份","lead":30,"ld":"请鱼摊处理干净","kcal":113,"c":0,"p":16.6,"f":5.2,"fb":0,"gi":0,"vc":0,"fol":0,"fe":0,"ca":38,"na":0,"dha":200,"caf":0,"va":0,"risk":""},{"n":"虾仁","a":"虾|基围虾","cat":"水产","t":1,"pr":20.0,"std":100,"u":"份","lead":30,"ld":"冷冻提前冷藏解冻，挑虾线","kcal":93,"c":1.1,"p":18.6,"f":0.8,"fb":0,"gi":0,"vc":0,"fol":0,"fe":0,"ca":62,"na":0,"dha":60,"caf":0,"va":0,"risk":""},{"n":"带鱼","a":"","cat":"水产","t":1,"pr":18.0,"std":100,"u":"份","lead":30,"ld":"冷冻提前解冻","kcal":127,"c":3.1,"p":17.7,"f":4.9,"fb":0,"gi":0,"vc":0,"fol":0,"fe":0,"ca":28,"na":0,"dha":600,"caf":0,"va":0,"risk":""},{"n":"鳕鱼","a":"","cat":"水产","t":2,"pr":30.0,"std":120,"u":"份","lead":480,"ld":"冷冻提前半天冷藏解冻","kcal":88,"c":0,"p":20.4,"f":0.5,"fb":0,"gi":0,"vc":0,"fol":0,"fe":0,"ca":0,"na":0,"dha":200,"caf":0,"va":0,"risk":""},{"n":"三文鱼","a":"大西洋鲑","cat":"水产","t":2,"pr":40.0,"std":100,"u":"份","lead":480,"ld":"冷冻提前半天解冻；孕期务必煮熟","kcal":139,"c":0,"p":17.2,"f":7.8,"fb":0,"gi":0,"vc":0,"fol":0,"fe":0,"ca":0,"na":0,"dha":1100,"caf":0,"va":0,"risk":""},{"n":"黄花鱼","a":"","cat":"水产","t":2,"pr":22.0,"std":150,"u":"条","lead":30,"ld":"请鱼摊处理干净","kcal":99,"c":0.8,"p":17.9,"f":2.5,"fb":0,"gi":0,"vc":0,"fol":0,"fe":0,"ca":53,"na":0,"dha":250,"caf":0,"va":0,"risk":""},{"n":"牡蛎","a":"生蚝","cat":"水产","t":2,"pr":20.0,"std":80,"u":"份","lead":0,"ld":"须彻底加热，绝不可生食","kcal":73,"c":4.6,"p":5.3,"f":2.1,"fb":0,"gi":0,"vc":0,"fol":0,"fe":7.1,"ca":131,"na":0,"dha":0,"caf":0,"va":0,"risk":"shell"},{"n":"扇贝","a":"","cat":"水产","t":2,"pr":18.0,"std":80,"u":"份","lead":0,"ld":"须彻底加热","kcal":60,"c":2.4,"p":11.1,"f":0.6,"fb":0,"gi":0,"vc":0,"fol":0,"fe":0,"ca":142,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"金枪鱼罐头","a":"吞拿鱼","cat":"水产","t":3,"pr":12.0,"std":80,"u":"份","lead":0,"ld":"开罐即食，每周不超过1-2份","kcal":116,"c":0,"p":25.0,"f":1.0,"fb":0,"gi":0,"vc":0,"fol":0,"fe":0,"ca":0,"na":350,"dha":200,"caf":0,"va":0,"risk":"hg_mod"},{"n":"帝王蟹","a":"大闸蟹|螃蟹","cat":"水产","t":3,"pr":120.0,"std":150,"u":"份","lead":0,"ld":"须彻底蒸熟，价格高且需控量","kcal":84,"c":0,"p":19.0,"f":0.6,"fb":0,"gi":0,"vc":0,"fol":0,"fe":0,"ca":59,"na":0,"dha":0,"caf":0,"va":0,"risk":"shell"},{"n":"海参","a":"","cat":"水产","t":3,"pr":60.0,"std":50,"u":"只","lead":2880,"ld":"干海参需提前2-3天反复泡发换水","kcal":78,"c":2.5,"p":16.5,"f":0.2,"fb":0,"gi":0,"vc":0,"fol":0,"fe":0,"ca":285,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"生鱼片","a":"刺身|寿司|生腌","cat":"水产","t":3,"pr":50.0,"std":100,"u":"份","lead":0,"ld":"孕期禁止食用，李斯特菌与寄生虫风险","kcal":139,"c":0,"p":20.0,"f":6.0,"fb":0,"gi":0,"vc":0,"fol":0,"fe":0,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":"raw"},{"n":"旗鱼","a":"鲨鱼|方头鱼|蓝鳍金枪鱼","cat":"水产","t":3,"pr":60.0,"std":100,"u":"份","lead":480,"ld":"孕期应避免，甲基汞生物放大显著","kcal":144,"c":0,"p":20.0,"f":6.7,"fb":0,"gi":0,"vc":0,"fol":0,"fe":0,"ca":0,"na":0,"dha":700,"caf":0,"va":0,"risk":"hg_high"},{"n":"番茄","a":"西红柿|圣女果","cat":"蔬菜","t":1,"pr":2.0,"std":150,"u":"个","lead":0,"ld":"洗净即用；去皮用热水烫1分钟","kcal":20,"c":4.0,"p":0.9,"f":0.2,"fb":1.2,"gi":30,"vc":19,"fol":15,"fe":0,"ca":10,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"菠菜","a":"","cat":"蔬菜","t":1,"pr":3.0,"std":150,"u":"份","lead":0,"ld":"洗净焯水30秒去草酸","kcal":24,"c":4.5,"p":2.6,"f":0.3,"fb":1.7,"gi":15,"vc":32,"fol":194,"fe":2.9,"ca":66,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"西兰花","a":"绿花菜","cat":"蔬菜","t":1,"pr":4.0,"std":150,"u":"份","lead":10,"ld":"切小朵后盐水泡10分钟再洗","kcal":36,"c":7.0,"p":4.1,"f":0.6,"fb":2.6,"gi":15,"vc":51,"fol":111,"fe":0,"ca":67,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"黄瓜","a":"青瓜","cat":"蔬菜","t":1,"pr":2.0,"std":150,"u":"根","lead":0,"ld":"洗净即用","kcal":16,"c":2.9,"p":0.8,"f":0.2,"fb":0.5,"gi":15,"vc":9,"fol":0,"fe":0,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"冬瓜","a":"","cat":"蔬菜","t":1,"pr":1.5,"std":200,"u":"份","lead":0,"ld":"削皮去瓤即用","kcal":12,"c":2.6,"p":0.4,"f":0.2,"fb":0.7,"gi":15,"vc":18,"fol":0,"fe":0,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"娃娃菜","a":"白菜|小白菜","cat":"蔬菜","t":1,"pr":2.5,"std":150,"u":"份","lead":0,"ld":"掰开冲洗根部泥沙","kcal":17,"c":3.2,"p":1.5,"f":0.1,"fb":0.8,"gi":15,"vc":31,"fol":40,"fe":0,"ca":50,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"生菜","a":"油麦菜","cat":"蔬菜","t":1,"pr":2.5,"std":100,"u":"份","lead":0,"ld":"洗净即用，熟食更安全","kcal":16,"c":2.1,"p":1.4,"f":0.4,"fb":0.7,"gi":15,"vc":13,"fol":73,"fe":0,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"胡萝卜","a":"","cat":"蔬菜","t":1,"pr":1.5,"std":100,"u":"根","lead":0,"ld":"洗净去皮即用","kcal":39,"c":8.8,"p":1.0,"f":0.2,"fb":2.8,"gi":47,"vc":13,"fol":0,"fe":0,"ca":0,"na":0,"dha":0,"caf":0,"va":688,"risk":""},{"n":"西葫芦","a":"","cat":"蔬菜","t":1,"pr":2.0,"std":150,"u":"份","lead":0,"ld":"洗净切片即用","kcal":19,"c":3.8,"p":0.8,"f":0.2,"fb":0.6,"gi":15,"vc":6,"fol":0,"fe":0,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"茄子","a":"","cat":"蔬菜","t":1,"pr":2.5,"std":150,"u":"份","lead":0,"ld":"切后泡水防氧化变黑","kcal":21,"c":4.9,"p":1.1,"f":0.2,"fb":1.3,"gi":15,"vc":5,"fol":0,"fe":0,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"青椒","a":"柿子椒|彩椒","cat":"蔬菜","t":1,"pr":3.0,"std":100,"u":"个","lead":0,"ld":"洗净去籽即用","kcal":22,"c":5.4,"p":1.0,"f":0.2,"fb":1.4,"gi":15,"vc":72,"fol":46,"fe":0,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"豆角","a":"四季豆|芸豆","cat":"蔬菜","t":1,"pr":3.0,"std":150,"u":"份","lead":0,"ld":"必须彻底煮熟，夹生有毒","kcal":30,"c":5.7,"p":2.0,"f":0.4,"fb":1.5,"gi":30,"vc":6,"fol":33,"fe":0,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"芦笋","a":"","cat":"蔬菜","t":2,"pr":8.0,"std":100,"u":"份","lead":0,"ld":"削去根部老皮","kcal":22,"c":4.9,"p":1.4,"f":0.1,"fb":1.9,"gi":15,"vc":45,"fol":149,"fe":0,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"莴笋","a":"","cat":"蔬菜","t":1,"pr":2.5,"std":150,"u":"份","lead":0,"ld":"去皮切片即用","kcal":14,"c":2.8,"p":1.0,"f":0.1,"fb":0.6,"gi":15,"vc":4,"fol":0,"fe":0,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"白萝卜","a":"","cat":"蔬菜","t":1,"pr":1.5,"std":200,"u":"份","lead":0,"ld":"洗净去皮即用","kcal":16,"c":4.0,"p":0.9,"f":0.1,"fb":1.0,"gi":25,"vc":21,"fol":0,"fe":0,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"芹菜","a":"","cat":"蔬菜","t":1,"pr":2.5,"std":150,"u":"份","lead":0,"ld":"撕去老筋再切","kcal":14,"c":3.3,"p":1.2,"f":0.2,"fb":1.2,"gi":15,"vc":8,"fol":36,"fe":0,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"油菜","a":"小油菜","cat":"蔬菜","t":1,"pr":2.5,"std":150,"u":"份","lead":0,"ld":"洗净即用","kcal":23,"c":2.7,"p":1.8,"f":0.5,"fb":1.1,"gi":15,"vc":36,"fol":0,"fe":0,"ca":108,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"韭菜","a":"","cat":"蔬菜","t":1,"pr":2.5,"std":100,"u":"份","lead":0,"ld":"洗净沥干；气味较冲，对葱蒜类敏感时可暂避","kcal":26,"c":4.6,"p":2.4,"f":0.4,"fb":1.4,"gi":15,"vc":24,"fol":61,"fe":0,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"豆芽","a":"生豆芽|芽菜","cat":"蔬菜","t":1,"pr":2.0,"std":80,"u":"份","lead":0,"ld":"必须彻底煮熟，生食有沙门氏菌风险","kcal":18,"c":2.9,"p":2.1,"f":0.1,"fb":1.2,"gi":15,"vc":6,"fol":0,"fe":0,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":"sprout"},{"n":"咸菜","a":"腌菜|泡菜|榨菜","cat":"蔬菜","t":3,"pr":2.0,"std":30,"u":"份","lead":0,"ld":"开袋即食，钠极高建议少吃","kcal":29,"c":5.0,"p":1.5,"f":0.2,"fb":1.8,"gi":15,"vc":0,"fol":0,"fe":0,"ca":0,"na":2300,"dha":0,"caf":0,"va":0,"risk":"sodium"},{"n":"香菇","a":"鲜香菇|蘑菇","cat":"菌藻","t":1,"pr":4.0,"std":50,"u":"份","lead":0,"ld":"鲜品即用；干香菇需泡发1小时","kcal":26,"c":5.2,"p":2.2,"f":0.3,"fb":3.3,"gi":15,"vc":0,"fol":0,"fe":0,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"木耳","a":"黑木耳","cat":"菌藻","t":1,"pr":2.0,"std":50,"u":"份","lead":120,"ld":"冷水泡发2小时，超过4小时丢弃","kcal":27,"c":6.0,"p":1.5,"f":0.2,"fb":2.6,"gi":15,"vc":0,"fol":0,"fe":5.5,"ca":34,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"金针菇","a":"","cat":"菌藻","t":1,"pr":3.0,"std":80,"u":"份","lead":0,"ld":"切根洗净，须煮透","kcal":32,"c":6.0,"p":2.4,"f":0.4,"fb":2.7,"gi":15,"vc":0,"fol":0,"fe":0,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"平菇","a":"","cat":"菌藻","t":1,"pr":3.0,"std":100,"u":"份","lead":0,"ld":"撕开洗净即用","kcal":20,"c":4.6,"p":1.9,"f":0.3,"fb":2.3,"gi":15,"vc":0,"fol":0,"fe":0,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"海带","a":"裙带菜","cat":"菌藻","t":1,"pr":2.0,"std":50,"u":"份","lead":120,"ld":"干海带泡发2小时；即食款免泡","kcal":17,"c":3.0,"p":1.2,"f":0.1,"fb":0.5,"gi":15,"vc":0,"fol":0,"fe":0.9,"ca":46,"na":107,"dha":0,"caf":0,"va":0,"risk":""},{"n":"紫菜","a":"","cat":"菌藻","t":1,"pr":1.5,"std":5,"u":"份","lead":0,"ld":"撕碎直接冲汤","kcal":207,"c":22.5,"p":26.7,"f":1.1,"fb":21.6,"gi":15,"vc":0,"fol":0,"fe":54.9,"ca":264,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"银耳","a":"","cat":"菌藻","t":2,"pr":4.0,"std":15,"u":"份","lead":120,"ld":"冷水泡发2小时，撕小朵再炖","kcal":200,"c":67.3,"p":10.0,"f":1.4,"fb":30.4,"gi":15,"vc":0,"fol":0,"fe":4.1,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"苹果","a":"","cat":"水果","t":1,"pr":3.0,"std":200,"u":"个","lead":0,"ld":"洗净带皮吃，皮里多酚更多","kcal":53,"c":13.7,"p":0.2,"f":0.2,"fb":1.2,"gi":36,"vc":4,"fol":0,"fe":0,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"梨","a":"雪梨|鸭梨","cat":"水果","t":1,"pr":3.0,"std":200,"u":"个","lead":0,"ld":"洗净带皮吃，纤维主要在皮","kcal":51,"c":13.3,"p":0.4,"f":0.2,"fb":3.1,"gi":38,"vc":6,"fol":0,"fe":0,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"橙子","a":"脐橙","cat":"水果","t":1,"pr":4.0,"std":200,"u":"个","lead":0,"ld":"剥皮即食","kcal":48,"c":11.1,"p":0.8,"f":0.2,"fb":0.6,"gi":43,"vc":33,"fol":30,"fe":0,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"柠檬","a":"青柠","cat":"水果","t":1,"pr":1.5,"std":20,"u":"片","lead":0,"ld":"洗净切片，起锅后加保维C","kcal":37,"c":6.2,"p":1.1,"f":1.2,"fb":1.3,"gi":20,"vc":22,"fol":0,"fe":0,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"香蕉","a":"","cat":"水果","t":1,"pr":2.5,"std":120,"u":"根","lead":0,"ld":"剥皮即食","kcal":93,"c":22.0,"p":1.4,"f":0.2,"fb":1.2,"gi":52,"vc":8,"fol":20,"fe":0,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"猕猴桃","a":"奇异果","cat":"水果","t":1,"pr":4.0,"std":100,"u":"个","lead":0,"ld":"室温放软再吃；每天2个助通便","kcal":61,"c":14.5,"p":0.8,"f":0.6,"fb":2.6,"gi":52,"vc":62,"fol":25,"fe":0,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"草莓","a":"","cat":"水果","t":1,"pr":8.0,"std":150,"u":"份","lead":0,"ld":"淡盐水泡5分钟再冲洗","kcal":32,"c":7.1,"p":1.0,"f":0.2,"fb":1.1,"gi":40,"vc":47,"fol":24,"fe":0,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"葡萄","a":"提子","cat":"水果","t":1,"pr":6.0,"std":150,"u":"份","lead":0,"ld":"流水逐粒冲洗","kcal":45,"c":10.3,"p":0.5,"f":0.2,"fb":0.4,"gi":43,"vc":4,"fol":0,"fe":0,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"西瓜","a":"","cat":"水果","t":1,"pr":4.0,"std":300,"u":"份","lead":0,"ld":"切开即食，含水量超90%","kcal":26,"c":6.8,"p":0.6,"f":0.1,"fb":0.3,"gi":72,"vc":8,"fol":0,"fe":0,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"柚子","a":"西柚","cat":"水果","t":1,"pr":5.0,"std":200,"u":"份","lead":0,"ld":"剥皮即食","kcal":42,"c":9.5,"p":0.8,"f":0.2,"fb":0.4,"gi":25,"vc":23,"fol":0,"fe":0,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"桃子","a":"油桃","cat":"水果","t":1,"pr":4.0,"std":200,"u":"个","lead":0,"ld":"洗净去毛即食","kcal":48,"c":12.2,"p":0.9,"f":0.1,"fb":1.3,"gi":42,"vc":7,"fol":0,"fe":0,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"火龙果","a":"","cat":"水果","t":1,"pr":6.0,"std":200,"u":"个","lead":0,"ld":"切开挖食","kcal":55,"c":13.3,"p":1.1,"f":0.2,"fb":1.6,"gi":48,"vc":3,"fol":0,"fe":0,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"圣女果","a":"小番茄","cat":"水果","t":1,"pr":4.0,"std":150,"u":"份","lead":0,"ld":"洗净即食，可当零食","kcal":25,"c":5.8,"p":0.9,"f":0.2,"fb":1.8,"gi":30,"vc":33,"fol":0,"fe":0,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"蓝莓","a":"","cat":"水果","t":2,"pr":15.0,"std":100,"u":"份","lead":0,"ld":"冲洗即食；冷冻款更划算","kcal":57,"c":14.5,"p":0.7,"f":0.3,"fb":2.4,"gi":53,"vc":9,"fol":0,"fe":0,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"牛油果","a":"酪梨","cat":"水果","t":2,"pr":10.0,"std":100,"u":"半个","lead":0,"ld":"捏着微软时吃；硬的需室温放2天","kcal":160,"c":8.5,"p":2.0,"f":14.7,"fb":6.7,"gi":15,"vc":0,"fol":81,"fe":0,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"车厘子","a":"樱桃","cat":"水果","t":3,"pr":40.0,"std":150,"u":"份","lead":0,"ld":"价格高，日常可用国产樱桃替代","kcal":46,"c":10.2,"p":1.1,"f":0.2,"fb":1.6,"gi":22,"vc":10,"fol":0,"fe":0.4,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"西梅干","a":"西梅|prune","cat":"水果","t":2,"pr":4.0,"std":10,"u":"颗","lead":0,"ld":"开袋即食，通便首选","kcal":240,"c":63.9,"p":2.2,"f":0.4,"fb":7.1,"gi":29,"vc":0,"fol":0,"fe":0.9,"ca":43,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"红枣","a":"干枣|大枣","cat":"水果","t":1,"pr":1.5,"std":12,"u":"粒","lead":0,"ld":"冲洗即用，糖分高适量","kcal":276,"c":67.8,"p":3.2,"f":0.5,"fb":6.2,"gi":60,"vc":0,"fol":0,"fe":2.3,"ca":64,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"鲜枣","a":"冬枣","cat":"水果","t":1,"pr":6.0,"std":100,"u":"份","lead":0,"ld":"洗净即食，维C含量极高","kcal":122,"c":30.5,"p":1.1,"f":0.3,"fb":1.9,"gi":42,"vc":243,"fol":0,"fe":0,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"核桃","a":"","cat":"坚果","t":1,"pr":4.0,"std":15,"u":"份","lead":0,"ld":"开袋即食，每天一小把","kcal":646,"c":19.1,"p":14.9,"f":58.8,"fb":9.5,"gi":15,"vc":0,"fol":0,"fe":0,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"花生","a":"花生仁","cat":"坚果","t":1,"pr":2.0,"std":25,"u":"份","lead":0,"ld":"挑掉变色发霉粒；发苦立刻丢弃","kcal":574,"c":21.7,"p":24.8,"f":44.3,"fb":5.5,"gi":14,"vc":0,"fol":125,"fe":1.8,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":"peanut"},{"n":"杏仁","a":"巴旦木","cat":"坚果","t":2,"pr":5.0,"std":15,"u":"份","lead":0,"ld":"开袋即食","kcal":578,"c":21.6,"p":21.2,"f":49.4,"fb":12.5,"gi":15,"vc":0,"fol":0,"fe":0,"ca":234,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"腰果","a":"","cat":"坚果","t":2,"pr":6.0,"std":15,"u":"份","lead":0,"ld":"开袋即食","kcal":559,"c":30.2,"p":18.2,"f":43.8,"fb":3.3,"gi":22,"vc":0,"fol":0,"fe":6.7,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"奇亚籽","a":"chia","cat":"坚果","t":2,"pr":3.0,"std":15,"u":"勺","lead":15,"ld":"先用水泡15分钟成凝胶再吃","kcal":486,"c":42.1,"p":16.5,"f":30.7,"fb":34.4,"gi":1,"vc":0,"fol":0,"fe":7.7,"ca":631,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"黑芝麻","a":"芝麻","cat":"坚果","t":1,"pr":2.0,"std":10,"u":"勺","lead":0,"ld":"炒熟磨粉吸收更好","kcal":559,"c":24.0,"p":19.1,"f":46.1,"fb":14.0,"gi":15,"vc":0,"fol":0,"fe":22.7,"ca":780,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"松子","a":"","cat":"坚果","t":2,"pr":12.0,"std":15,"u":"份","lead":0,"ld":"价格较高，偶尔吃","kcal":698,"c":21.0,"p":13.7,"f":58.5,"fb":10.0,"gi":15,"vc":0,"fol":0,"fe":0,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"蜂蜜","a":"","cat":"调味","t":1,"pr":1.0,"std":10,"u":"勺","lead":0,"ld":"直接加入，不要加入沸水","kcal":321,"c":75.6,"p":0.4,"f":1.9,"fb":0,"gi":58,"vc":0,"fol":0,"fe":0,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"冰糖","a":"白砂糖|糖","cat":"调味","t":1,"pr":0.3,"std":5,"u":"块","lead":0,"ld":"能不加就不加","kcal":397,"c":99.0,"p":0,"f":0,"fb":0,"gi":65,"vc":0,"fol":0,"fe":0,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"橄榄油","a":"食用油","cat":"调味","t":1,"pr":1.5,"std":10,"u":"勺","lead":0,"ld":"凉拌或中低温快炒均可，日常热炒可选菜籽油或花生油","kcal":899,"c":0,"p":0,"f":99.9,"fb":0,"gi":0,"vc":0,"fol":0,"fe":0,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"生姜","a":"姜","cat":"调味","t":1,"pr":1.0,"std":5,"u":"片","lead":0,"ld":"切片即用，煮水可缓解孕吐","kcal":41,"c":10.3,"p":1.3,"f":0.6,"fb":2.7,"gi":15,"vc":0,"fol":0,"fe":0,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"口服补液盐","a":"补液盐III","cat":"饮品","t":1,"pr":3.0,"std":500,"u":"袋","lead":0,"ld":"凉开水冲开，吐后小口多次补","kcal":10,"c":2.5,"p":0,"f":0,"fb":0,"gi":0,"vc":0,"fol":0,"fe":0,"ca":0,"na":1050,"dha":0,"caf":0,"va":0,"risk":""},{"n":"鲜榨果汁","a":"果汁|橙汁","cat":"饮品","t":2,"pr":8.0,"std":250,"u":"杯","lead":0,"ld":"纤维被破坏，升糖比整果陡","kcal":45,"c":10.4,"p":0.7,"f":0.2,"fb":0.2,"gi":50,"vc":38,"fol":0,"fe":0,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":"juice"},{"n":"奶茶","a":"珍珠奶茶","cat":"饮品","t":3,"pr":18.0,"std":500,"u":"杯","lead":0,"ld":"高糖高咖啡因，孕期建议少喝","kcal":65,"c":12.0,"p":1.2,"f":1.5,"fb":0,"gi":55,"vc":0,"fol":0,"fe":0,"ca":0,"na":0,"dha":0,"caf":12,"va":0,"risk":"sugardrink"},{"n":"咖啡","a":"美式|拿铁","cat":"饮品","t":3,"pr":20.0,"std":240,"u":"杯","lead":0,"ld":"每天咖啡因总量不超过200mg","kcal":2,"c":0.3,"p":0.2,"f":0,"fb":0,"gi":0,"vc":0,"fol":0,"fe":0,"ca":0,"na":0,"dha":0,"caf":95,"va":0,"risk":"caffeine"},{"n":"酒精饮品","a":"啤酒|红酒|米酒|醪糟","cat":"饮品","t":3,"pr":15.0,"std":330,"u":"份","lead":0,"ld":"孕期无安全剂量，必须完全避免","kcal":32,"c":3.1,"p":0.4,"f":0,"fb":0,"gi":0,"vc":0,"fol":0,"fe":0,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":"alcohol"},{"n":"蛋糕甜点","a":"奶油蛋糕|提拉米苏","cat":"加工","t":3,"pr":25.0,"std":100,"u":"块","lead":0,"ld":"高糖高脂；含生蛋的提拉米苏禁食","kcal":350,"c":45.0,"p":5.0,"f":17.0,"fb":0.8,"gi":67,"vc":0,"fol":0,"fe":0,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":"rawegg"},{"n":"丝瓜","a":"","cat":"蔬菜","t":1,"pr":3.0,"std":150,"u":"份","lead":0,"ld":"去皮即用，切后易氧化尽快下锅","kcal":20,"c":4.2,"p":1.0,"f":0.2,"fb":0.6,"gi":15,"vc":5,"fol":0,"fe":0,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"秋葵","a":"","cat":"蔬菜","t":1,"pr":5.0,"std":100,"u":"份","lead":0,"ld":"整根焯水再切，切开会出黏液","kcal":37,"c":7.0,"p":2.0,"f":0.1,"fb":3.9,"gi":20,"vc":23,"fol":60,"fe":0,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"莲藕","a":"","cat":"蔬菜","t":1,"pr":4.0,"std":150,"u":"份","lead":0,"ld":"去皮切片泡水防氧化发黑","kcal":73,"c":16.4,"p":1.9,"f":0.2,"fb":1.2,"gi":38,"vc":44,"fol":0,"fe":0,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"豌豆","a":"青豌豆","cat":"蔬菜","t":1,"pr":4.0,"std":100,"u":"份","lead":0,"ld":"鲜品洗净即用；冷冻款直接下锅","kcal":111,"c":21.2,"p":7.4,"f":0.3,"fb":3.0,"gi":22,"vc":14,"fol":42,"fe":0,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"菜心","a":"广东菜心","cat":"蔬菜","t":1,"pr":3.0,"std":150,"u":"份","lead":0,"ld":"洗净即用，焯水30秒","kcal":21,"c":2.8,"p":1.9,"f":0.3,"fb":1.6,"gi":15,"vc":44,"fol":0,"fe":0,"ca":96,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"大白菜","a":"","cat":"蔬菜","t":1,"pr":2.0,"std":200,"u":"份","lead":0,"ld":"掰叶冲洗，根部泥沙要掰开洗","kcal":17,"c":3.2,"p":1.5,"f":0.1,"fb":0.8,"gi":15,"vc":31,"fol":0,"fe":0,"ca":50,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"千张","a":"豆皮|百叶","cat":"蛋奶豆","t":1,"pr":3.5,"std":80,"u":"份","lead":0,"ld":"开袋焯水去豆腥即用","kcal":260,"c":8.0,"p":24.5,"f":16.0,"fb":1.0,"gi":0,"vc":0,"fol":0,"fe":6.4,"ca":313,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"虾皮","a":"","cat":"水产","t":1,"pr":2.0,"std":10,"u":"勺","lead":0,"ld":"温水冲一遍去多余盐分再用","kcal":153,"c":2.5,"p":30.7,"f":2.2,"fb":0,"gi":0,"vc":0,"fol":0,"fe":0,"ca":991,"na":5057,"dha":0,"caf":0,"va":0,"risk":""},{"n":"绿豆","a":"","cat":"蛋奶豆","t":1,"pr":2.0,"std":40,"u":"份","lead":720,"ld":"隔夜冷水浸泡，否则很难煮开花","kcal":329,"c":62.0,"p":21.6,"f":0.8,"fb":6.4,"gi":27,"vc":0,"fol":625,"fe":6.5,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"速冻饺子","a":"饺子|馄饨","cat":"主食","t":1,"pr":6.0,"std":200,"u":"份","lead":0,"ld":"无需解冻，水开直接下锅","kcal":240,"c":33.0,"p":9.0,"f":8.0,"fb":1.5,"gi":60,"vc":0,"fol":0,"fe":0,"ca":0,"na":600,"dha":0,"caf":0,"va":0,"risk":""},{"n":"哈密瓜","a":"","cat":"水果","t":1,"pr":5.0,"std":200,"u":"份","lead":0,"ld":"切开去籽即食，含水量高","kcal":34,"c":7.9,"p":0.5,"f":0.1,"fb":0.2,"gi":65,"vc":12,"fol":0,"fe":0,"ca":0,"na":0,"dha":0,"caf":0,"va":153,"risk":""},{"n":"木瓜","a":"","cat":"水果","t":1,"pr":5.0,"std":200,"u":"份","lead":0,"ld":"必须买完全成熟的；生木瓜孕期不宜","kcal":29,"c":7.0,"p":0.4,"f":0.1,"fb":0.8,"gi":60,"vc":43,"fol":0,"fe":0,"ca":0,"na":0,"dha":0,"caf":0,"va":145,"risk":""},{"n":"李子","a":"","cat":"水果","t":1,"pr":3.0,"std":150,"u":"份","lead":0,"ld":"洗净即食，带酸开胃","kcal":36,"c":8.7,"p":0.7,"f":0.2,"fb":0.9,"gi":24,"vc":5,"fol":0,"fe":0,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"菠萝","a":"凤梨","cat":"水果","t":1,"pr":5.0,"std":150,"u":"份","lead":0,"ld":"淡盐水泡10分钟去涩","kcal":41,"c":10.8,"p":0.5,"f":0.1,"fb":1.3,"gi":59,"vc":18,"fol":0,"fe":0,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"板栗","a":"栗子","cat":"坚果","t":2,"pr":8.0,"std":50,"u":"份","lead":0,"ld":"开口后蒸或煮25分钟","kcal":185,"c":42.2,"p":4.2,"f":0.7,"fb":1.7,"gi":60,"vc":24,"fol":0,"fe":0,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"开心果","a":"","cat":"坚果","t":2,"pr":7.0,"std":15,"u":"份","lead":0,"ld":"开袋即食","kcal":614,"c":21.9,"p":20.6,"f":53.0,"fb":8.2,"gi":15,"vc":0,"fol":0,"fe":4.4,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"秋刀鱼","a":"","cat":"水产","t":2,"pr":12.0,"std":120,"u":"条","lead":480,"ld":"冷冻提前半天冷藏解冻","kcal":310,"c":0,"p":18.3,"f":25.9,"fb":0,"gi":0,"vc":0,"fol":0,"fe":0,"ca":0,"na":0,"dha":1400,"caf":0,"va":0,"risk":""},{"n":"希腊酸奶","a":"浓缩酸奶","cat":"蛋奶豆","t":2,"pr":9.0,"std":150,"u":"杯","lead":0,"ld":"冷藏即食，蛋白质约为普通酸奶两倍","kcal":97,"c":3.6,"p":9.0,"f":5.0,"fb":0,"gi":11,"vc":0,"fol":0,"fe":0,"ca":100,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"鸭血","a":"血豆腐","cat":"禽畜肉","t":1,"pr":5.0,"std":100,"u":"份","lead":0,"ld":"切块焯水去腥，血红素铁含量极高，煮汤快炒皆宜","kcal":55,"c":0.5,"p":13.6,"f":0.4,"fb":0,"gi":0,"vc":0,"fol":0,"fe":30.5,"ca":12,"na":80,"dha":0,"caf":0,"va":0,"risk":""},{"n":"猪血","a":"血旺","cat":"禽畜肉","t":1,"pr":4.0,"std":100,"u":"份","lead":0,"ld":"焯水后煮汤或快炒，高性价比补铁食材，须彻底煮透","kcal":55,"c":0.3,"p":12.2,"f":0.3,"fb":0,"gi":0,"vc":0,"fol":0,"fe":8.7,"ca":10,"na":75,"dha":0,"caf":0,"va":0,"risk":""},{"n":"牛腩","a":"炖牛肉","cat":"禽畜肉","t":2,"pr":20.0,"std":100,"u":"份","lead":480,"ld":"冷冻提前冷藏解冻，冷水焯水后番茄炖煮软烂补铁","kcal":210,"c":0,"p":18.5,"f":15.0,"fb":0,"gi":0,"vc":0,"fol":0,"fe":2.5,"ca":8,"na":65,"dha":0,"caf":0,"va":0,"risk":""},{"n":"鸡胗","a":"鸡肫","cat":"禽畜肉","t":1,"pr":7.0,"std":100,"u":"份","lead":30,"ld":"切薄片焯水后爆炒或卤煮，低脂高蛋白高锌铁","kcal":118,"c":2.8,"p":19.2,"f":2.8,"fb":0,"gi":0,"vc":0,"fol":0,"fe":4.4,"ca":11,"na":90,"dha":0,"caf":0,"va":36,"risk":""},{"n":"花蛤","a":"蛤蜊|文蛤","cat":"水产","t":1,"pr":8.0,"std":150,"u":"份","lead":60,"ld":"淡盐水静置吐沙1小时，必须煮至全部开口彻底熟透","kcal":62,"c":2.8,"p":10.1,"f":1.1,"fb":0,"gi":0,"vc":0,"fol":0,"fe":10.9,"ca":133,"na":210,"dha":120,"caf":0,"va":0,"risk":""},{"n":"鱿鱼","a":"鲜鱿鱼","cat":"水产","t":2,"pr":15.0,"std":100,"u":"份","lead":30,"ld":"撕外膜改花刀焯水后快炒，高蛋白低脂，彻底加热","kcal":92,"c":3.1,"p":17.0,"f":1.1,"fb":0,"gi":0,"vc":0,"fol":0,"fe":0.5,"ca":43,"na":135,"dha":230,"caf":0,"va":0,"risk":""},{"n":"油麦菜","a":"凤尾菜","cat":"蔬菜","t":1,"pr":3.0,"std":150,"u":"份","lead":0,"ld":"洗净掰段，蒜蓉清炒2分钟即熟，脆嫩高叶酸","kcal":15,"c":2.1,"p":1.4,"f":0.4,"fb":0.9,"gi":15,"vc":20,"fol":82,"fe":1.2,"ca":70,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"空心菜","a":"蕹菜|通菜","cat":"蔬菜","t":1,"pr":3.0,"std":150,"u":"份","lead":0,"ld":"洗净切段大火快炒，补钙高纤维助通便","kcal":20,"c":3.6,"p":2.2,"f":0.3,"fb":1.4,"gi":15,"vc":25,"fol":57,"fe":2.3,"ca":99,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"荷兰豆","a":"甜豆","cat":"蔬菜","t":1,"pr":5.0,"std":100,"u":"份","lead":0,"ld":"撕去两侧老筋，焯水1分钟后快炒，必须完全熟透","kcal":31,"c":6.0,"p":2.5,"f":0.2,"fb":1.9,"gi":22,"vc":16,"fol":42,"fe":0.9,"ca":21,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"茭白","a":"高笋","cat":"蔬菜","t":1,"pr":4.0,"std":150,"u":"份","lead":0,"ld":"剥壳切丝或切片，焯水去草酸后清炒或炒肉丝","kcal":23,"c":5.9,"p":1.2,"f":0.2,"fb":1.9,"gi":20,"vc":5,"fol":0,"fe":0.4,"ca":4,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"口蘑","a":"白蘑菇","cat":"菌藻","t":1,"pr":6.0,"std":100,"u":"份","lead":0,"ld":"流水轻冲切厚片，无油煎出汁或清炒鲜美，富含钾与硒","kcal":24,"c":4.1,"p":3.1,"f":0.3,"fb":1.0,"gi":15,"vc":2,"fol":17,"fe":0.5,"ca":3,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"杏鲍菇","a":"","cat":"菌藻","t":1,"pr":5.0,"std":120,"u":"份","lead":0,"ld":"切薄片或手撕条，煎炒炖汤皆宜，口感筋道高纤维","kcal":31,"c":8.3,"p":1.3,"f":0.1,"fb":2.1,"gi":15,"vc":0,"fol":0,"fe":0.6,"ca":4,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"茶树菇","a":"茶薪菇","cat":"菌藻","t":2,"pr":7.0,"std":80,"u":"份","lead":30,"ld":"鲜品直接清炒；干品温水泡发30分钟炖鸡汤极鲜","kcal":28,"c":5.5,"p":2.3,"f":0.2,"fb":2.6,"gi":15,"vc":0,"fol":0,"fe":1.1,"ca":12,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"石榴","a":"软籽石榴","cat":"水果","t":1,"pr":6.0,"std":150,"u":"个","lead":0,"ld":"剥粒直接吃，多酚与维C丰富，注意控制总量","kcal":63,"c":13.7,"p":1.4,"f":0.2,"fb":4.8,"gi":35,"vc":10,"fol":38,"fe":0.3,"ca":10,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"芒果","a":"","cat":"水果","t":1,"pr":6.0,"std":150,"u":"个","lead":0,"ld":"去皮切块即食，富含β-胡萝卜素；易过敏体质少量试吃","kcal":35,"c":8.3,"p":0.6,"f":0.2,"fb":1.3,"gi":51,"vc":23,"fol":43,"fe":0.2,"ca":11,"na":0,"dha":0,"caf":0,"va":149,"risk":""},{"n":"橘子","a":"砂糖橘|柑橘","cat":"水果","t":1,"pr":3.5,"std":150,"u":"个","lead":0,"ld":"剥皮即食，留橘络增纤维；每天2–3个，避免一次吃多","kcal":44,"c":10.2,"p":0.8,"f":0.4,"fb":1.4,"gi":43,"vc":28,"fol":16,"fe":0.2,"ca":19,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"南瓜子","a":"南瓜子仁","cat":"坚果","t":1,"pr":3.5,"std":15,"u":"份","lead":0,"ld":"选原味熟仁，富含镁与锌，有助缓解孕期腿抽筋","kcal":574,"c":14.8,"p":30.2,"f":49.0,"fb":6.0,"gi":15,"vc":0,"fol":58,"fe":8.8,"ca":46,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"亚麻籽","a":"亚麻籽粉","cat":"坚果","t":2,"pr":3.0,"std":10,"u":"勺","lead":0,"ld":"选熟磨粉拌酸奶或粥，富含植物Omega-3与可溶纤维","kcal":534,"c":28.9,"p":18.3,"f":42.2,"fb":27.3,"gi":15,"vc":0,"fol":87,"fe":5.7,"ca":255,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"菜籽油","a":"低芥酸菜籽油","cat":"调味","t":1,"pr":1.0,"std":10,"u":"勺","lead":0,"ld":"烟点高且单不饱和脂肪酸丰富，适合孕期日常清炒","kcal":899,"c":0,"p":0,"f":99.9,"fb":0,"gi":0,"vc":0,"fol":0,"fe":0,"ca":0,"na":0,"dha":0,"caf":0,"va":0,"risk":""},{"n":"大蒜","a":"蒜瓣|蒜蓉","cat":"调味","t":1,"pr":0.5,"std":10,"u":"份","lead":0,"ld":"免葱替代提香首选，拍碎爆香或凉拌均可","kcal":128,"c":27.6,"p":4.5,"f":0.2,"fb":1.1,"gi":15,"vc":7,"fol":0,"fe":1.2,"ca":39,"na":0,"dha":0,"caf":0,"va":0,"risk":""}],"recipes":[{"id":"r1","n":"番茄蒸蛋羹","cat":["早餐","蒸","带酸","零油烟"],"t":20,"srv":2,"why":"蒸制全程无油接触高温，不产生油烟。番茄的酸开胃，蛋羹入口即化几乎不用咀嚼，是孕吐期接受度最高的蛋白质形态。","ing":[["鸡蛋",2],["番茄",1]],"extra":"温水约150mL · 盐1小撮 · 生抽几滴","flow":["备料","去皮","调蛋液","上锅蒸","出锅"],"steps":[["water","番茄去皮","顶部划十字刀口，浇开水没过，静置1分钟后一撕就掉。","热水让表皮与果肉间的果胶软化，这是最省力的去皮方式。",2],["knife","切丁铺底","番茄切1cm见方小丁，平铺在深盘底部。","",2],["egg","打散蛋液","鸡蛋磕入碗中，朝同一方向搅约30秒，到看不见成团蛋清。","",1],["water","兑温水","倒入约150mL温水，手背试温不烫手（约40℃）。","蛋液与水体积比约1:1.5。水少偏硬，水多不成形；水太烫会把蛋液直接烫成絮状。",1],["mix","过筛去沫","用筛网过滤一遍倒入盘中，撇掉表面浮沫。","过滤是表面光滑、内部无蜂窝孔的关键，别省。",2],["plate","加盖防水","盖保鲜膜扎几个孔，或倒扣一个盘子。","挡住锅盖滴落的冷凝水，否则表面会被砸出坑。",1],["steam","水开再入锅","蒸锅水烧开后放入，中火蒸10–12分钟。筷子插到中心无液体渗出即熟。","",11],["clock","关火焖2分钟","别马上开盖，焖2分钟再端出，滴几滴生抽。","",2]],"tip":"怕气味的话，蒸好后先在厨房晾3–5分钟，等最浓的那阵热气散掉再端出去。"},{"id":"r2","n":"隔夜燕麦酸奶杯","cat":["早餐","免加热","带酸","零油烟"],"t":5,"srv":1,"why":"完全不开火，前一晚做好冷藏，第二天睁眼在床上就能吃。孕吐最重的时段通常是清晨空腹，床边先垫一点能明显降低起床后的恶心强度。","ing":[["燕麦片",1],["无糖酸奶",1],["蓝莓",1]],"extra":"蜂蜜1小勺（可选）","flow":["装杯","倒酸奶","铺果","冷藏过夜"],"steps":[["bowl","燕麦装杯","带盖玻璃杯或保鲜盒，倒入40g即食燕麦片（约4平勺）。","",1],["milk","倒酸奶","倒入150g无糖酸奶盖过燕麦，搅到看不见干粉。","用无糖的，甜度靠水果和蜂蜜控制；市售风味酸奶每100g常含10g以上添加糖。",1],["fruit","铺莓果","表面铺一层洗净的蓝莓或切块草莓。","",1],["fridge","冷藏过夜","盖盖放冰箱至少4小时。","燕麦在冷藏中慢慢吸水软化，不需要任何加热。",2],["bowl","直接享用","早上从冰箱拿出来直接吃，嫌凉就室温放10分钟。","觉得不够酸挤几滴柠檬；太酸加半勺蜂蜜。",1]],"tip":"一次做三杯可以撑三天。燕麦提供纤维和B族，酸奶提供钙和蛋白质，营养密度远高于白粥。"},{"id":"r3","n":"柠檬清蒸鲈鱼","cat":["正餐","蒸","带酸","高蛋白","零油烟"],"t":25,"srv":2,"why":"鲈鱼低汞高DHA，每100g约550mg，一条就能覆盖孕期每日200mg参照量。柠檬同时解决腥味和开胃，蒸制不产生任何油烟。","ing":[["鲈鱼",1],["柠檬",2],["生姜",4]],"extra":"蒸鱼豉油1勺（免葱版，已避开葱敏感）","flow":["处理","改刀","垫高","大火蒸","倒汤汁"],"steps":[["wash","冲洗腹腔","买时让鱼摊去鳞去鳃去内脏。回家冲净腹内黑膜和血水。","腹内黑膜是腥味主要来源，一定要刮掉。",3],["knife","两面改刀","鱼身两面各斜切2–3刀，深至约一半厚度。","切口让热量更快进入鱼身中部，缩短总时间，避免外层过熟。",2],["veg","生姜垫高","一半塞鱼腹，一半垫盘底把鱼架起来。","垫高让蒸汽从底部流通，受热更均匀。",2],["lemon","柠檬入刀口","柠檬切3片塞进刀口，留半个出锅时挤汁。","",1],["steam","水开蒸8分钟","水开后再放鱼，大火8分钟。400g约8分钟，每多100g加1分钟。","冷水上锅升温慢，会让鱼肉蛋白缓慢变性，口感变柴。",8],["clock","焖2分钟","关火焖2分钟再取出。","",2],["pot","倒掉汤汁","把盘里的汤汁整个倒掉——那是腥水。","这一步决定成品腥不腥，不要舍不得。",1],["lemon","淋汁装盘","夹掉姜片柠檬，淋一勺蒸鱼豉油，挤上柠檬汁。","",1]],"tip":"常规做法最后浇一勺热油激香——这一步跳过，它正是整道菜唯一的油烟来源，对味道的贡献远小于柠檬汁。"},{"id":"r4","n":"柠檬蒸虾","cat":["正餐","蒸","带酸","高蛋白","零油烟"],"t":15,"srv":2,"why":"从下锅到能吃不到10分钟，是最快的优质蛋白来源，几乎没有腥味。剥壳这个动作本身也能分散对恶心的注意力。","ing":[["虾仁",2],["柠檬",2],["生姜",3]],"extra":"生抽蘸料","flow":["挑虾线","平铺","铺柠檬","蒸6-8分钟"],"steps":[["knife","挑掉虾线","牙签从背部第二节插入挑出黑线。","虾线是肠道，带泥沙味，挑掉口感差别明显。",4],["plate","单层平铺","虾平铺盘中不要叠厚，撒姜丝。","",2],["lemon","铺柠檬片","柠檬切薄片铺在虾上，再挤一点汁。","",1],["steam","大火6–8分钟","虾身完全变红卷曲即熟。","虾肉蛋白变性很快，蒸过头会变橡皮口感，宁可少1分钟。",7],["lemon","再挤一次汁","取出后挤新鲜柠檬汁，蘸料用生抽加柠檬。","",1]],"tip":"一次吃不完的生虾别反复解冻，分袋冻好一次拿一袋。"},{"id":"r5","n":"电饭煲番茄鸡肉饭","cat":["正餐","电饭煲","带酸","一锅出","零油烟"],"t":45,"srv":2,"why":"全部材料丢进电饭煲按下煮饭键，中途不用管，厨房里连人都不用站。番茄的酸在焖煮后渗进米饭，气味比炒菜柔和得多。","ing":[["米饭",1],["鸡胸肉",1],["番茄",1],["胡萝卜",1]],"extra":"盐1小勺 · 生抽1勺","flow":["淘米","铺鸡肉","整只番茄","按煮饭键","拌匀"],"steps":[["bowl","淘米减水","淘洗两遍，加水到平时刻度再少一点点。","番茄会出很多水，不减水最后会偏软。",3],["knife","腌鸡肉","鸡胸切1.5cm块，加生抽和少许盐抓匀，铺在米上。","",5],["veg","撒胡萝卜丁","胡萝卜切小丁撒在鸡肉上。","",2],["fruit","整只番茄坐中间","番茄去蒂底部划十字，整个坐在米饭正中，不切开。","整只番茄在焖煮中自己塌陷出汁，汁水均匀渗到每粒米里，比切块效果好。",2],["cooker","按煮饭键","盖盖按正常煮饭键，跳保温后再焖10分钟。","焖这10分钟让米粒内部水分重新分布，口感差别很明显。",30],["mix","压散拌匀","开盖把番茄压散，连皮和米饭鸡肉拌匀。","番茄皮这时已经很软，不影响口感。",3]],"tip":"一锅约两人份，碳水约60g、蛋白质约35g，是一顿结构完整的正餐。想加绿叶菜，开盖后拌入焯过水的菠菜即可。"},{"id":"r6","n":"番茄龙利鱼汤","cat":["正餐","煮","带酸","高蛋白","零油烟"],"t":20,"srv":2,"why":"龙利鱼完全没有刺，在酸汤里煮过非常软，吞咽负担小。汤既是菜也是补水，一碗能顶300mL以上的液体摄入。","ing":[["龙利鱼",1],["番茄",2],["嫩豆腐",1],["生姜",3]],"extra":"盐适量","flow":["解冻","煮番茄","下豆腐","下鱼片","调味"],"steps":[["fridge","提前解冻","提前一夜移到冷藏室，或冷水泡20分钟。绝不用热水。","热水解冻会让外层鱼肉先变性发柴，内部还是冰的。",5],["knife","吸干切片","厨房纸吸干水分，切2cm厚片。","",3],["pot","煮烂番茄","800mL冷水下番茄块和姜片，大火开后转中小火煮8分钟，用勺背压烂。","这一步是把番茄的酸和鲜煮进汤里，压烂加快释放，别急着放鱼。",8],["bowl","下豆腐","嫩豆腐切2cm方块下锅煮2分钟。","",2],["fish","下鱼片不搅动","转小火，鱼片一片片放入，不要搅动，煮3分钟至变白。","鱼肉刚下锅时最脆，搅动会直接搅碎。等定型了再轻推。",3],["lemon","关火调味","加盐调味，喜欢更酸可挤半个柠檬。","",1]],"tip":"全程只有水在100℃沸腾，没有油进入高温，油烟几乎为零。盖锅盖煮能进一步减少气味外溢。"},{"id":"r7","n":"蒜香凉拌菠菜","cat":["凉拌","煮","高叶酸","零油烟"],"t":10,"srv":2,"why":"焯水30秒再过冷水，全程没有油进锅。冷菜的气味挥发强度远低于热菜，恶心时接受度高。菠菜是最容易拿到的高叶酸蔬菜。","ing":[["菠菜",2],["木耳",1]],"extra":"蒜2瓣 · 生抽1勺 · 香醋1勺 · 香油几滴","flow":["泡发木耳","焯菠菜","过冷水","调味拌匀"],"steps":[["fridge","提前泡木耳","木耳冷水泡发2小时，不要热水快泡。","冷水慢泡口感更脆；泡发超过4小时的木耳不要再吃，有细菌繁殖风险。",120],["wash","洗净菠菜","整棵洗净，根部掰开冲泥沙。","",3],["pot","焯30秒","水开加一小撮盐，整棵下锅烫30秒立刻捞出。","菠菜含草酸，焯水能去掉大部分；超过1分钟叶子会烂。",1],["cool","过冷水攥干","放凉白开里过一遍，攥干切4cm段。","过冷水终止余温继续加热，保持翠绿和脆度。",2],["pot","木耳煮透","木耳另焯3分钟必须煮透，过凉撕小朵。","",3],["mix","调味拌匀","蒜末+生抽1勺+香醋1勺+几滴香油拌匀。","香油是起锅后滴的常温油，不加热，不产生油烟。",2]],"tip":"如果连蒜味也受不了，蒜末直接省掉，只用生抽加醋，酸味反而更干净。"},{"id":"r8","n":"柠檬凉拌鸡丝黄瓜","cat":["凉拌","带酸","高蛋白","零油烟"],"t":25,"srv":2,"why":"煮熟撕丝冷却后拌，端上桌时是凉的，几乎没有气味。柠檬和黄瓜的清爽感在孕吐期比任何热菜都友好。","ing":[["鸡胸肉",1],["黄瓜",1],["柠檬",2],["生姜",2]],"extra":"生抽1勺 · 盐适量","flow":["冷水下锅","小火12分钟","汤里自然凉","撕丝拌匀"],"steps":[["pot","冷水下锅","鸡胸加冷水没过，放2片姜。","冷水下锅让温度缓慢上升，比沸水下锅嫩得多。",2],["fire","小火12分钟","烧开转小火，保持水面微微冒小泡煮12分钟。","水不能大滚，剧烈沸腾会把肌纤维煮紧，鸡胸立刻变柴。",12],["cool","汤里自然冷却","关火让鸡肉留在汤里自然凉15分钟再捞出。","这步最关键：余温中缓慢降温，肉汁被重新吸回去，口感完全不同。",15],["knife","顺纹撕丝","沥干后顺着纹理用手撕成细丝。","",3],["veg","黄瓜腌出水","拍裂切段，撒少许盐腌5分钟后倒掉渗出的水。","腌一下逼出水分，拌的时候才不会出汤变淡。",5],["lemon","挤汁拌匀","挤半个柠檬汁，加1勺生抽拌匀，不够酸再挤。","",2]],"tip":"煮鸡肉剩下的汤别倒，撇掉浮沫就是清鸡汤，可以留着煮米线或下青菜。"},{"id":"r9","n":"清蒸娃娃菜豆腐","cat":["正餐","蒸","补钙","零油烟"],"t":18,"srv":2,"why":"味道极淡，没有任何刺激性气味，是连番茄的酸都接受不了的日子的保底菜。北豆腐含钙约138mg/100g，是植物性钙的主要来源。","ing":[["娃娃菜",1],["北豆腐",1]],"extra":"枸杞10粒 · 蒸鱼豉油1勺","flow":["切菜","铺豆腐","码菜","蒸10分钟"],"steps":[["knife","娃娃菜切瓣","竖着对半切开再切成4瓣，洗净沥水。","",3],["plate","豆腐铺底","北豆腐切1cm厚片平铺盘底。","用北豆腐不要用嫩豆腐，嫩豆腐蒸完会散。",2],["veg","码菜撒枸杞","娃娃菜切面朝上码在豆腐上，撒几粒枸杞。","",2],["steam","中大火10分钟","水开后放入蒸10分钟。","",10],["plate","淋豉油","倒掉多余水分，淋一勺蒸鱼豉油。","",1]],"tip":"蒸出来的菜汁本身是甜的，留一点拌饭很好吃。想加点酸就挤几滴柠檬。"},{"id":"r10","n":"冬瓜虾仁汤","cat":["正餐","煮","补水","零油烟"],"t":20,"srv":2,"why":"冬瓜含水量超过96%，一碗汤能贡献300mL以上液体，对喝不进白水的人是重要补水渠道。味道极清淡，几乎没有气味。","ing":[["冬瓜",1],["虾仁",1],["生姜",2]],"extra":"盐适量 · 香菜（可选）","flow":["切薄片","水开下冬瓜","下虾仁","调味"],"steps":[["knife","冬瓜切薄片","削皮去瓤切3mm左右薄片。","切薄一点三五分钟就能煮到半透明，久煮会化掉。",4],["wash","虾仁吸干","挑虾线，厨房纸吸干水分。","",3],["pot","水开下冬瓜","700mL水加姜片烧开，下冬瓜中火煮5分钟至边缘半透明。","",6],["fish","下虾仁2分钟","虾变红即关火。","虾仁下锅时间要短，久煮变硬。",2],["bowl","加盐调味","喜欢的话撒一点香菜。","",1]],"tip":"这道汤可以当作每天的固定补水项之一，配合喝水板块一起算总量。"},{"id":"r11","n":"微波蒸南瓜红薯","cat":["加餐","微波","免看火","零油烟"],"t":8,"srv":2,"why":"微波加热不产生油烟，气味释放也比蒸锅小。两样本身带甜味，不需要任何调料，是最省事的碳水加餐。","ing":[["南瓜",1],["红薯",1]],"extra":"清水1勺","flow":["切块","洒水","加盖","高火5分钟"],"steps":[["knife","切同等厚度","南瓜去瓤切2cm厚块，红薯洗净切同样厚度，不用去皮。","红薯皮含纤维和矿物质，洗干净就能吃。",4],["water","碗底洒水","放微波专用碗，碗底洒1勺水。","这点水在微波中变成蒸汽，防止表面变干变柴。",1],["plate","虚盖不密封","盖微波专用盖或用盘子虚盖。","",1],["micro","高火5分钟","筷子能轻松插透即可，没透每次加1分钟。","不同功率差别大，第一次做记下自家微波炉需要的时间。",5],["clock","放凉2分钟","刚出炉中心温度很高。","",2]],"tip":"这一份约35g碳水，接近一次加餐额度。南瓜GI虽偏高（约75），但每100g只含约5g碳水，升糖负荷其实很小——GI高不等于升糖多，关键看总碳水量。"},{"id":"r12","n":"西梅苹果水","cat":["加餐","煮","带酸","通便","零油烟"],"t":15,"srv":1,"why":"在已经接受的煮苹果水上做最小改动。西梅含山梨醇约15g/100g，是吸收很差的糖醇，在肠腔形成渗透梯度把水拉进来软化大便，机制与渗透性泻药同类但温和得多。","ing":[["苹果",1],["西梅干",4]],"extra":"水400mL（不加糖）","flow":["切块","下锅","小火10分钟","连果肉吃"],"steps":[["knife","带皮切块","苹果带皮去核切大块，西梅温水冲一下不用泡。","皮里的多酚和纤维都比果肉多，别削。",3],["pot","大火烧开","苹果和西梅加400mL水，大火开后转小火。","",3],["fire","小火10分钟","煮10分钟，关火焖5分钟。","西梅会变得很软，汤带自然甜味，不用加糖。",10],["bowl","连果肉一起吃","别只喝汤，苹果块和西梅都要吃掉。","这是整道的重点：山梨醇溶在汤里，纤维在果肉里，两样都要。",2]],"tip":"第一次先从3颗开始观察一天反应再加到5颗。山梨醇吃多了会产气胀肚，孕吐期胀气会加重恶心。"},{"id":"r13","n":"奇亚籽柠檬酸奶杯","cat":["加餐","免加热","带酸","通便","零油烟"],"t":5,"srv":1,"why":"奇亚籽纤维约34g/100g，一勺15g就有5.2g，是单位体积纤维密度最高的食物之一。吸水成凝胶既增加大便含水量又起润滑作用，完全没有气味、不用加热。","ing":[["奇亚籽",1],["无糖酸奶",1],["柠檬",1],["蓝莓",1]],"extra":"清水100mL","flow":["先用水泡","静置15分钟","拌酸奶","冷藏"],"steps":[["water","先用水泡开","奇亚籽加100mL水（不是酸奶）搅匀。","必须先用水泡开。直接拌进酸奶水分不够，它会在胃里继续吸水，反而加重干硬。",2],["clock","静置15分钟","中间搅一次，变成半透明凝胶状。","",15],["milk","拌入酸奶","倒入无糖酸奶拌匀，挤几滴柠檬汁，铺上莓果。","",2],["fridge","冷藏10分钟","冷藏后口感更好。","",10]],"tip":"吃奇亚籽当天必须把水喝够。它靠吸水起效，身体缺水时等于往肠道里加干料，会把便秘弄得更糟。那天水喝不进去就跳过，换西梅苹果水。"},{"id":"r14","n":"柠檬蒜香焯西兰花","cat":["凉拌","煮","带酸","通便","零油烟"],"t":12,"srv":2,"why":"西兰花纤维约2.6g/100g，一份150g就有3.9g，是常见蔬菜里的第一梯队，远高于冬瓜(0.7)、黄瓜(0.5)、娃娃菜(0.8)。焯水3分钟全程无油，放凉后吃气味极弱。","ing":[["西兰花",1],["柠檬",2]],"extra":"蒜1瓣 · 生抽1勺 · 香油几滴","flow":["盐水泡","焯3分钟","过凉","拌匀"],"steps":[["wash","盐水泡10分钟","切小朵泡盐水10分钟再冲洗。","花球缝隙里容易藏东西，泡一下比直接冲干净得多。",10],["pot","焯3分钟","水开加一小撮盐，下锅焯3分钟。","3分钟是临界点：短了梗还硬，长了会发黄变软、纤维口感变差。",3],["cool","立刻过凉","捞出过凉白开，沥干。","终止余温继续加热，保持翠绿和脆度。",1],["lemon","调味拌匀","蒜末+生抽1勺+半个柠檬汁+几滴香油拌匀。","香油常温滴入，不加热，不产生油烟。",2]],"tip":"西兰花的梗纤维比花球更高，别扔——削掉外皮切薄片，和花球一起焯。"},{"id":"r15","n":"电饭煲杂粮饭","cat":["正餐","电饭煲","通便","一锅出","零油烟"],"t":50,"srv":3,"why":"改动最小、收益最大的一项：主食从白米饭（纤维0.3g/100g）换成糙米杂粮饭（约1.6g/100g），同一碗饭纤维从0.5g变成2.4g，GI从83降到约68。","ing":[["糙米饭",1],["玉米",1]],"extra":"白米1杯 · 水多加约20%","flow":["提前泡米","换水","按煮饭键","焖10分钟"],"steps":[["fridge","提前浸泡1小时","糙米白米1:1混合，冷水泡1小时以上，泡过的水倒掉重新加。","糙米保留麸皮胚芽，水难渗入。不泡会夹生，泡过口感和白米差别很小——这是能否长期坚持的关键。",60],["water","加水多20%","加水到平时煮白饭刻度再多约20%。","",2],["veg","加玉米粒","想一起加甜玉米粒现在撒上去。","",1],["cooker","按杂粮饭模式","没有这个模式就按正常煮饭键。","",35],["clock","焖10分钟翻松","跳保温后再焖10分钟，开盖翻松。","焖这步让米粒内部水分重新分布，杂粮饭尤其需要。",10]],"tip":"第一次可以从1:3（糙米1份白米3份）开始，适应了再调到1:1。口感跨度一次拉太大容易被直接拒绝。"},{"id":"r16","n":"床头应急盘","cat":["加餐","免加热","零制作","零油烟"],"t":2,"srv":1,"why":"不是一道菜，是一个装置。清晨空腹时胃酸直接刺激胃壁，是恶心最强的时刻；睁眼先吃两片干的东西、躺10分钟再起身，能明显削掉这个峰值。","ing":[["苏打饼干",1],["奶酪",1],["圣女果",1]],"extra":"一小瓶常温水","flow":["睡前备好","放床头","醒来先吃","躺10分钟"],"steps":[["bowl","睡前装盒","装进带盖小盒放床头柜伸手能够到的地方。","关键是不用下床、不用开灯找。",2],["fruit","果干分开放","小番茄提前洗好擦干，和饼干分开放别弄潮。","",1],["clock","醒来先别起身","躺着吃2片苏打饼干，慢慢嚼。","",2],["clock","再躺10分钟","让胃里有点东西再慢慢坐起。","突然起身会带来体位性不适，叠加空腹恶心会更难受。",10],["milk","补一点蛋白","还能吃的话补一片奶酪或几颗小番茄。","",2]],"tip":"苏打饼干钠含量不低（约700mg/100g），每天1小包没问题，别当零食整天吃。"}],"water":[["煮苹果水（基础）","她已接受",300,"大块苹果在沸水中浸出的糖量有限，300mL里约3g糖，浓度约为可乐的十分之一，升糖影响可忽略。真正起作用的是果酸和香气掩盖了白水的苦味。","半个苹果带皮去核切大块，加400mL水，大火烧开转小火煮10分钟，关火焖5分钟。不要加糖。","煮过的果肉别扔，纤维和果胶都在里面，吃掉比喝汤有价值得多。"],["苹果姜水","抗吐",300,"在已接受的载体里加入目前唯一有较强证据的抗吐成分。多项随机对照试验支持生姜减轻妊娠恶心呕吐，常用量约每天1g。","按基础版做，水开后加4–5片去皮薄姜片（约5g鲜姜）一起煮10分钟。姜味太冲减到2片或煮好立刻捞出。","如果姜的气味本身就引起反胃，不要勉强——抗吐的前提是能咽下去。"],["苹果柠檬水","带酸",300,"酸味对苦味有抑制作用，是掩盖白水苦味最有效的杠杆。柠檬起锅后加能保住一部分维生素C并让酸味更鲜明。","按基础版煮好，关火后再放2片柠檬盖盖焖5分钟。想更酸就挤半个柠檬汁。","维生素C在沸水和溶解氧中快速降解，所以柠檬一定要离火后再放。"],["水果冰块水","降温",250,"味觉受体对苦味的敏感度随温度下降而降低，冰水的苦味感知明显弱于常温水。冰块同时慢慢释放果味，一杯水的风味是渐变的。","制冰格里放柠檬片、薄荷叶或整颗蓝莓，倒满纯净水冻硬。喝时取2–3块丢进杯子加水。","含冰块本身也是孕吐期常用技巧——含着慢慢化，比一口灌下去更容易被胃接受。"],["气泡水加柠檬","抗吐",300,"碳酸带来的刺痛感由三叉神经而非味觉感知，能在一定程度上分散对恶心的注意力。气泡本身也会掩盖苦味。","无糖气泡水倒进杯子，挤入柠檬汁，丢一片柠檬，冰镇更好。","买无糖的。如果本来就胀气明显，气泡可能加重腹胀，先试一次看反应。"],["冷泡柠檬薄荷水","降温",500,"冷泡不加热，不会把柠檬皮里的苦涩泡出来，味道比热柠檬水干净。薄荷的清凉感来自激活冷觉受体，对恶心有缓解作用。","500mL冷水放3片柠檬和5–6片薄荷叶，冷藏2小时以上，当天喝完。","柠檬片泡超过4小时会开始出苦味，到点把片捞出，水可以继续喝。"],["低糖酸梅汤","带酸",300,"乌梅的酸来自有机酸，比柠檬更圆润持久，很多人觉得更耐喝。陈皮提供香气但不增加糖。","乌梅5颗、陈皮1小片加1L水，烧开后小火20分钟滤渣。只加5–10g冰糖或完全不加。","传统配方常有山楂，孕期民间有禁忌说法，证据很弱但也没必要争这一味，不放味道差别不大。"],["口服补液盐","最重要",500,"呕吐丢失的不只是水，还有钠钾氯。单纯补白水会稀释血钠，反而可能加重乏力头晕。补液盐按葡萄糖-钠协同转运原理配比，吸收效率远高于白水。","药店买口服补液盐III，凉开水冲开，少量多次小口喝，不要一次灌。一般吐完后1–2小时内分次喝完500mL。","这是所有方案里最重要的一条。一天吐3次以上时，补液盐优先于任何食物。"],["自制水果果冻","换形态",200,"水不一定要喝。果冻90%以上是水，以固体形式入口，对「一喝水就想吐」的状态友好得多，算进当天液体总量。","吉利丁片10g冷水泡软挤干；300mL果汁或柠檬水加热到约60℃（不沸腾），放入搅化，倒碗冷藏3小时。","不要用新鲜猕猴桃或菠萝汁，它们的蛋白酶会分解明胶导致不凝固。"],["高含水量水果","换形态",0,"西瓜、梨、橙、黄瓜、番茄含水量都在90%以上。一份300g西瓜约等于270mL水，而且带着糖和电解质，吸收比白水更稳。","切好装盒放冰箱随时能拿。冷藏后气味挥发低，更容易接受。","这些算液体摄入，但也带着糖。一天水果总量控制在200–400g。"],["温牛奶或酸奶","带营养",250,"液体之外还带来蛋白质和钙（牛奶约104mg钙/100g）。乳脂能延缓胃排空，睡前一杯有助于避免清晨完全空腹。","一盒常温纯牛奶微波40秒到温热，或直接喝冷藏无糖酸奶。","如果乳糖不耐，换舒化奶或酸奶（发酵已分解大部分乳糖）。"]],"kb":[[0,13,"营养","孕早期不需要额外加热量","2023版中国居民膳食营养素参考摄入量：孕早期能量<b>无需增加</b>，蛋白质也不需要附加。胎儿此时总重不到10g。所以孕吐期「吃得下」优先于「吃得全」，没达标不用焦虑，脱水才是真正要盯的。","DRIs 2023"],[0,13,"营养","叶酸靠补充剂，不靠菜","孕期叶酸推荐总量<b>600 μgDFE/天</b>，比非孕期增加200 μgDFE。食物叶酸生物利用率只有补充剂的约一半，光靠吃菜基本达不到，需每天400 μgDFE的补充剂，最好孕前三个月就开始。","DRIs 2023"],[0,13,"风险","必须避开的几类食物","酒精（无安全剂量，可致畸）、生食水产与半熟蛋（李斯特菌、沙门氏菌）、未杀菌乳与生乳软质奶酪、高汞鱼（鲨鱼旗鱼方头鱼大型金枪鱼）、动物肝脏过量（视黄醇可耐受最高摄入量约3000 μgRAE/天，50g猪肝就接近上限）。","多国指南共识"],[0,13,"孕吐","孕吐的三个可调变量","恶心强度与<b>胃的空与满</b>、<b>气味挥发强度</b>、<b>食物温度</b>强相关。每2–3小时少量进食、固体与液体分开、食物放到温凉再吃。生姜约1g/天与维生素B6是指南一线的非药物/药物选择。","ACOG 一线推荐"],[0,13,"风险","孕早期出血很常见","一项5425人前瞻队列中<b>25.0%</b>孕早期有出血，而出血本身与流产风险无显著关联（HR 0.89, 95% CI 0.75–1.07）。真正有预测力的是出血合并超声测量落后LMP推算5天以上（HR 2.72）。所以超声才是有鉴别力的检查。","前瞻队列研究"],[11,13,"产检","NT超声：11周0天–13周6天","这个窗口过了补不回来。测量胎儿颈后透明层厚度，筛查染色体异常与部分结构畸形。需要胎儿姿势配合，可能要多等一会儿或走动后复测。","产科常规"],[12,22,"产检","无创DNA（NIPT）：12–22周","采母血检测胎儿游离DNA，筛查21/18/13三体。它是<b>筛查</b>不是诊断，高风险需羊水穿刺确诊。与唐筛二选一，高龄或NT异常通常直接建议NIPT。","产科常规"],[14,27,"营养","孕中期开始才真正加量","能量<b>+250 kcal/天</b>、蛋白质<b>+15 g/天</b>（2023版DRIs，比旧版能量下调50 kcal）。+250 kcal大约是一盒牛奶加一个鸡蛋，不是一顿饭。食欲恢复后更要注意结构而非总量。","DRIs 2023"],[14,40,"营养","钙不需要额外加，铁需要","钙孕期推荐<b>800 mg/天</b>，与同龄非孕女性相同，不额外增加——一盒250mL牛奶约260mg。铁则要加：孕中期<b>+7 mg/天</b>、孕晚期<b>+11 mg/天</b>（非孕期18 mg/天）。","DRIs 2023"],[14,40,"体重","按孕前BMI定增重目标","国家卫生行业标准WS/T 801—2022：孕前低体重(BMI&lt;18.5)总增重<b>11.0–16.0 kg</b>；正常(18.5–24.0)<b>8.0–14.0 kg</b>；超重(24.0–28.0)<b>7.0–11.0 kg</b>；肥胖(≥28.0)<b>5.0–9.0 kg</b>。孕早期四组均为0–2.0 kg。","WS/T 801—2022"],[14,40,"体重","孕中晚期每周增重速率","同一标准给出每周推荐值：低体重<b>0.46</b>(0.37–0.56)、正常<b>0.37</b>(0.26–0.48)、超重<b>0.30</b>(0.22–0.37)、肥胖<b>0.22</b>(0.15–0.30) kg/周。按周看趋势比看总数更有用。","WS/T 801—2022"],[14,40,"运动","每周150分钟中等强度","无并发症的孕妇推荐每周累计150分钟中等强度有氧运动，散步、游泳、孕妇瑜伽都算。<b>严格卧床没有证据支持</b>：Cochrane关于卧床预防流产的综述仅2项试验84人，证据不足，且卧床会增加血栓风险、加重便秘。","ACOG / Cochrane"],[14,27,"不适","便秘：顺序比做什么更重要","孕激素使肠道平滑肌松弛、结肠传输时间延长，水分回吸收增多。对策顺序是<b>先水后纤维</b>——缺水时加纤维等于往肠道里加干料，会更硬更难排。纤维目标25–30 g/天，优先换品种而非多吃菜。","机制 + 指南"],[14,27,"不适","烧心与反流","孕激素使食管下括约肌张力下降，加上子宫上推胃部，反流很常见。少量多餐、餐后2小时内不平躺、床头抬高15–20cm、避免高脂和辛辣。抬高床头靠的是重力，比垫枕头有效——垫枕头只弯腰反而增加腹压。","机制"],[20,24,"产检","大排畸超声：20–24周","系统筛查胎儿结构，是整个孕期信息量最大的一次超声，时长通常30–60分钟。胎位不配合可能需要复查，属正常。","产科常规"],[24,28,"产检","糖耐量试验OGTT：24–28周","空腹口服75g葡萄糖，测空腹、1小时、2小时血糖。常用诊断切点：空腹≥5.1、1h≥10.0、2h≥8.5 mmol/L，任一项达到即诊断妊娠期糖尿病。检查前一晚需禁食8–14小时。","产科常规"],[24,40,"不适","水肿与腿抽筋","子宫压迫下腔静脉使下肢静脉回流受阻，加上血浆胶体渗透压下降，生理性水肿常见。左侧卧、抬高下肢、避免久站久坐。<b>但突然加重的水肿合并头痛、视物模糊、上腹痛需立即就医</b>——这是子痫前期的表现。","机制 + 警示"],[28,40,"营养","孕晚期加到+400 kcal","能量<b>+400 kcal/天</b>、蛋白质<b>+30 g/天</b>。此时子宫挤压胃部，容量下降，少食多餐重新变得重要。","DRIs 2023"],[28,40,"产检","胎动计数","孕晚期每天固定时间数胎动，建立自己的基线。<b>重点不是绝对数值而是与自己基线相比的变化</b>——明显减少需要当天就医，不要等到第二天。","产科常规"],[36,40,"产检","36周起每周产检","检查胎位、宫颈条件、胎心监护。同时完成B族链球菌(GBS)筛查，阳性者分娩时需用抗生素预防新生儿感染。","产科常规"],[0,40,"警示","这些情况立刻就医","阴道流血增多或鲜红、持续腹痛、破水、剧烈头痛合并视物模糊、上腹部疼痛、突发严重水肿、发热、胎动明显减少（孕晚期）、一天几乎无尿或尿色深如浓茶。","急诊指征"],[14,40,"产检","脐带绕颈一周：常见且多能自行绕出","超声发现脐带绕颈发生率约<b>20%–30%</b>，孕中期胎儿小、羊水空间大，很多仅是松松搭在颈部。脐带内富含果冻状<b>华顿胶</b>保护血管，单周绕颈极少引起缺氧，绝大多数会随胎动自行绕出，且<b>单周绕颈不是剖宫产指征</b>。关键是规律产检（查脐动脉血流 S/D 与 RI 值）及28周起每日自数胎动。","产科超声临床共识"],[14,36,"产检","孕中期胎盘低置：约 90% 会长上去","孕28周前胎盘边缘距宫颈内口<b>&lt;20 mm</b>称为「胎盘低置状态」，暂不诊断前置胎盘。随着子宫下段向上拉长，<b>约90%</b>的低置胎盘会在孕晚期移行至正常位置（前壁通常快于后壁）。关键复查节点为<b>20–24周大排畸</b>与<b>32周经阴道超声（TVS，安全且为金标准）</b>。移行前暂停性生活、避开深蹲/提重物/用力排便，出现任何无痛性鲜红出血立即就医。","中华指南(2020) / RCOG 27a"]],"quiz":[["q1","这几天恶心呕吐的程度？",[["几乎没有",[]],["轻微，不影响吃饭",["nv_mild"]],["明显，影响食欲",["nv_mod"]],["严重，几乎吃不下",["nv_sev"]]]],["q2","每天大概能喝进多少液体？（含汤、奶）",[["1500mL以上",[]],["1000–1500mL",["water_low"]],["500–1000mL",["water_low","water_bad"]],["不到500mL",["water_bad"]]]],["q3","排便情况？",[["每天1–2次，顺畅",[]],["两天一次，偏干",["consti_mild"]],["三天以上一次，很硬",["consti"]],["腹泻或忽干忽稀",["loose"]]]],["q4","有没有烧心、反酸？",[["没有",[]],["偶尔，躺下时",["reflux"]],["经常，影响睡眠",["reflux","sleep"]]]],["q5","睡眠怎么样？",[["睡得还行",[]],["入睡难或易醒",["sleep"]],["夜里频繁起夜",["sleep","nocturia"]],["腿抽筋或不宁腿影响睡眠",["cramp","sleep"]]]],["q6","情绪状态？",[["平稳",[]],["偶尔焦虑",["mood_mild"]],["经常低落、爱哭、提不起劲",["mood"]]]],["q7","有没有头晕、乏力、面色差？",[["没有",[]],["偶尔站起来头晕",["dizzy"]],["经常乏力、脸色发白",["anemia"]]]],["q8","水肿情况？",[["没有",[]],["傍晚脚踝轻微肿",["edema_mild"]],["明显水肿，按下去有坑",["edema"]],["突然加重，还伴头痛或视物模糊",["edema_alarm"]]]],["q9","每天活动量？",[["每天走30分钟以上",[]],["偶尔走走",["sedentary_mild"]],["基本不动/被要求卧床",["sedentary"]]]],["q10","对油烟气味的敏感程度？",[["能接受",[]],["有点难受",["smell_mild"]],["完全不能闻",["smell"]]]],["q11","奶制品和豆制品吃得多吗？",[["每天都有",[]],["偶尔吃",["ca_low"]],["基本不吃",["ca_low","ca_bad"]]]],["q12","深色绿叶菜和红肉吃得多吗？",[["每天都有",[]],["偶尔吃",["fe_low"]],["基本不吃",["fe_low","fe_bad"]]]],["q13","体重变化趋势？",[["按推荐速率稳定增长",[]],["几乎没长或在掉",["wt_low"]],["涨得比推荐快",["wt_high"]],["还没开始量",["wt_unknown"]]]],["q14","有没有阴道出血或异常分泌物？",[["没有",[]],["少量褐色/陈旧血",["bleed"]],["鲜红色出血",["bleed_alarm"]]]]],"adv":{"nv_sev":["crit","孕吐严重：盯脱水，不是盯营养","孕早期不需要额外热量，真正的风险是脱水和电解质紊乱。出现这些要就医：24小时内液体全吐、体重比孕前降超过5%、一整天几乎无尿或尿色深如浓茶、站起来眼前发黑。日常优先补液盐而非食物。"],"nv_mod":["warn","把恶心当成可调变量","胃别空也别撑（每2–3小时少量）、固体与液体分开（餐前30分钟或餐后30–60分钟喝水）、食物放温凉再吃（气味挥发随温度上升而增强）。生姜约1g/天有较强证据，维生素B6需医生定剂量。"],"nv_mild":["info","保持现在的节奏","少量多餐和温凉饮食继续维持。床头备苏打饼干，清晨睁眼先吃两片再躺10分钟起身。"],"water_bad":["crit","补水是当前第一优先级","液体严重不足。白水喝不进去就换形态——冰块、果冻、高含水量水果、汤，都算同一本账。吐过的话优先口服补液盐III，小口多次。判断够不够看尿量和尿色，一天至少几次淡黄色尿。"],"water_low":["warn","液体还差一截","目标1700mL起算，每呕吐一次再加约250mL。去「喝水花样」里挑当天能接受的形态轮换。"],"consti":["warn","便秘：先水后纤维，顺序不能反","缺水时加纤维会让大便更硬更难排。先把液体补够，再把低纤维蔬菜换掉：冬瓜0.7、黄瓜0.5、娃娃菜0.8 → 西兰花2.6、玉米2.9、带皮梨3.1、猕猴桃2.6、燕麦10（g/100g）。主食白米饭换杂粮饭是收益最大的一步。另外脚下垫20cm小凳改变肛管直肠角，减少用力屏气。"],"consti_mild":["info","便秘有苗头，先从主食下手","白米饭换成糙米杂粮饭，同一碗纤维从0.5g变2.4g。每天两个猕猴桃或3–5颗西梅，证据都不错。"],"loose":["info","记录诱因","注意是否与特定食物相关。持续腹泻会加重脱水，补液盐同样适用。如果伴发热或腹痛需就医。"],"reflux":["warn","反流：靠重力不靠枕头","孕激素让食管下括约肌张力下降，子宫又上推胃部。少量多餐、餐后2小时内不平躺、<strong>把床头整体抬高15–20cm</strong>。只垫枕头反而让身体弯折、增加腹压，效果更差。"],"sleep":["info","睡眠","左侧卧改善子宫胎盘血流；孕妇枕垫在两腿之间减轻骨盆扭转。睡前1小时离开屏幕，卧室温度调低一点。"],"nocturia":["info","夜尿频繁","白天把液体喝够，睡前2小时减少摄入，但不要为了少起夜而全天少喝——那会直接影响补水总量。"],"cramp":["info","腿抽筋","发作时勾脚背拉伸小腿，比按摩见效快。白天注意补钙补水，避免久站。频繁发作告诉医生，需排除缺钙或缺镁。"],"mood":["warn","情绪持续低落值得认真对待","孕期激素变化叠加身体不适，情绪波动很常见，但<strong>持续两周以上的低落、失去兴趣、睡眠食欲明显改变</strong>已经超出正常波动范围。围产期抑郁是可治疗的，告诉产科医生并寻求专业评估，不是软弱。同时让伴侣分担具体事务比说「别想太多」有用得多。"],"mood_mild":["info","情绪照顾","每天有固定的户外时间和社交接触。把具体的担心写下来、逐条和医生确认，比在脑子里反复循环有效。"],"anemia":["warn","可能存在缺铁，让医生查一下","孕中期铁需求+7 mg/天、孕晚期+11 mg/天。乏力面色差要查血常规和铁蛋白。补铁优先选血红素铁（瘦肉、血制品），同餐配维生素C促进吸收，避开浓茶咖啡。<strong>铁剂常见副作用就是便秘</strong>——如果便秘和开始吃铁剂时间对得上，跟医生讨论换剂型或隔日服，不要自己停。"],"dizzy":["info","体位性头晕","起身慢一点，分两段：先坐起停几秒再站。同时确保补水充足——血容量不足会放大这个症状。反复发作需查血压和血红蛋白。"],"edema_alarm":["crit","立刻就医","突然加重的水肿合并头痛或视物模糊，是子痫前期的典型表现，<strong>不要观察，当天就医</strong>。需要测血压和尿蛋白。"],"edema":["warn","水肿","左侧卧、抬高下肢高于心脏、避免久站久坐、穿宽松鞋。生理性水肿多在下肢且傍晚加重。若伴头痛、视物模糊、上腹痛或突然加重，立即就医。"],"edema_mild":["info","轻微水肿属常见","傍晚脚踝轻肿多为子宫压迫下腔静脉所致，抬高下肢即可缓解。"],"sedentary":["warn","不动本身有代价","无并发症的孕妇推荐每周150分钟中等强度活动。严格卧床没有证据支持（Cochrane仅2项试验84人，证据不足），反而增加血栓风险并加重便秘，形成「卧床→便秘→用力排便」的循环。除非医生针对具体情况明确要求，正常走动应该保持。"],"sedentary_mild":["info","活动量可以再加一点","从每天散步20分钟开始，分两次也行。强度以能正常说话为准。"],"smell":["warn","油烟敏感：换做法不是换人做","油烟来自油被加热到接近烟点（多数食用油180–230℃）后的热分解。蒸、煮、焯、凉拌把温度锁在100℃以内，油根本到不了烟点。本应用所有食谱都基于这一点设计，全部零油烟。"],"smell_mild":["info","减少气味外溢","做饭时关厨房门、开抽油烟机和窗，菜做好在厨房放凉3–5分钟再端出，用过的锅立刻洗。"],"ca_bad":["warn","钙摄入可能不足","钙推荐800 mg/天。一盒250mL牛奶约260mg，北豆腐138mg/100g，千张313mg/100g，黑芝麻780mg/100g，虾皮991mg/100g。乳糖不耐可换酸奶或舒化奶。"],"ca_low":["info","钙可以再加一点","每天一盒奶或一杯酸奶是最省事的做法。"],"fe_bad":["warn","铁摄入可能不足","动物性血红素铁吸收率远高于植物性非血红素铁。瘦肉、牛肉、鸭血是高效来源；菠菜木耳的铁吸收率低，且会被多酚和植酸抑制。同餐配维生素C可提升吸收。"],"fe_low":["info","铁可以再加一点","每周两到三次红肉，配深色绿叶菜和一份维C丰富的水果。"],"wt_high":["warn","增重偏快","按WS/T 801—2022，孕中晚期每周推荐：低体重0.46、正常0.37、超重0.30、肥胖0.22 kg/周。先减精制碳水（白米饭白粥面包GI都在80以上）和含糖饮料，而不是减蛋白质和蔬菜。"],"wt_low":["warn","增重不足","孕早期0–2kg是正常的，不用焦虑；若已进入孕中期仍不增长需告诉医生。先解决能吃得下的问题——高能量密度又好入口的有酸奶、牛油果、坚果、鸡蛋羹。"],"wt_unknown":["info","建议开始量体重","固定每周同一天、同一时间、同样衣着称重，看趋势而不是单次数值。先算出孕前BMI确定自己的目标区间。"],"bleed":["warn","少量褐色出血","褐色是陈旧血（血红蛋白氧化），说明当下不是活动性出血，比鲜红紧急程度低。但分泌物的外观无法区分绒毛膜下血肿、宫颈来源、胚胎停育——只有超声能。应告诉产科医生并安排检查。注意：<strong>超声看不到宫颈表面</strong>，反复出血需加做窥器检查看宫颈息肉或外翻。"],"bleed_alarm":["crit","鲜红色出血：当天就医","鲜红提示活动性出血。若出血浸透卫生巾、伴剧烈腹痛（尤其固定一侧）、肩膀尖端疼痛、头晕晕厥，立即急诊。"]},"sections":[["1","孕周时钟","s1","i-clock"],["2","本周重点","s2","i-veg"],["3","睡姿与绕颈","s3","i-moon"],["4","胎盘低置护航","s4","i-shield"],["5","今日推荐","s5","i-plate"],["6","孕期食谱","s6","i-pot"],["7","食材库","s7","i-fruit"],["8","喝水花样","s8","i-water"],["9","孕期问卷","s9","i-mix"],["10","孕期知识库","s10","i-fridge"]],"subs":{"3":[["3.1","肚子大小推演","s3"],["3.2","5种舒适睡姿","s3b"],["3.3","脐带绕颈应对","s3c"]],"4":[["4.1","移行与复查","s4"],["4.2","动作红绿灯","s4b"],["4.3","胎盘距离追踪","s4c"]],"6":[["6.1","展开全部食谱","s6"]],"7":[["7.1","分级与价格","s7"],["7.2","离线食材库","s7b"]],"9":[["9.1","填写问卷","s9"],["9.2","给你的建议","s9b"]]}};</script>
+<script>
+/* App 版新增章节：AI 孕期助手 */
+DATA.sections.push(["11","AI 孕期助手","s11","i-chat"]);
+DATA.subs["11"]=[["11.1","AI 对话","s11"],["11.2","接口设置","s11b"],["11.3","备份与版本","s11c"]];
+</script>
+<script>
+"use strict";
+/* ═════════ 工具 ═════════ */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const root=document.documentElement;
+const LS="pk2";
+const ls={get(k,d){try{const v=localStorage.getItem(LS+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+          set(k,v){try{localStorage.setItem(LS+k,JSON.stringify(v))}catch(e){}}};
+
+/* ═════════ 北京时间孕周 ═════════ */
+/* 锚点校准（减少1天）：LMP 等效 2026-08-12 */
+const LMP = Date.UTC(2026,7,12);           // 以 UTC 零点表示北京日期
+function bjToday(){                         // 不依赖设备时区：UTC+8 的当天零点
+  const n=Date.now()+8*3600000;
+  const d=new Date(n);
+  return Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate());
+}
+function gest(ts){const days=Math.floor((ts-LMP)/86400000);return{days,w:Math.floor(days/7),d:days%7}}
+const EDD=LMP+280*86400000;
+const fmtMD=ts=>{const d=new Date(ts);return(d.getUTCMonth()+1)+"月"+d.getUTCDate()+"日"};
+const fmtYMD=ts=>{const d=new Date(ts);return d.getUTCFullYear()+"-"+String(d.getUTCMonth()+1).padStart(2,"0")+"-"+String(d.getUTCDate()).padStart(2,"0")};
+const WD="日一二三四五六";
+
+/* ═════════ SVG 几何 ═════════ */
+function pol(cx,cy,r,deg){const a=(deg-90)*Math.PI/180;return[cx+r*Math.cos(a),cy+r*Math.sin(a)]}
+function arc(cx,cy,r,a0,a1){
+  const [x0,y0]=pol(cx,cy,r,a0),[x1,y1]=pol(cx,cy,r,a1);
+  const big=(a1-a0)>180?1:0;
+  return `M${x0.toFixed(2)} ${y0.toFixed(2)}A${r} ${r} 0 ${big} 1 ${x1.toFixed(2)} ${y1.toFixed(2)}`;
+}
+
+/* ═════════ 1. 孕周时钟 ═════════ */
+function drawClock(){
+  const t=bjToday(),g=gest(t);
+  const prog=Math.max(0,Math.min(1,g.days/280));
+  const ang=prog*360;
+  const C=150,R=112;
+  let s="";
+  // 三个孕期的底弧
+  const tri=[[0,14,"var(--pink)"],[14,28,"var(--lav)"],[28,40,"var(--mint)"]];
+  tri.forEach(([a,b,c])=>{
+    s+=`<path d="${arc(C,C,R,a/40*360,b/40*360-1.2)}" stroke="${c}" stroke-width="13" fill="none" stroke-linecap="round" opacity=".22"/>`;
+  });
+  // 40 周刻度
+  for(let i=0;i<=40;i+=1){
+    const a=i/40*360,[x0,y0]=pol(C,C,R-10,a),[x1,y1]=pol(C,C,R-(i%4===0?16:13),a);
+    s+=`<line x1="${x0.toFixed(1)}" y1="${y0.toFixed(1)}" x2="${x1.toFixed(1)}" y2="${y1.toFixed(1)}" stroke="var(--line2)" stroke-width="${i%4===0?2:1}" stroke-linecap="round"/>`;
+  }
+  // 进度弧
+  if(ang>0.6) s+=`<path d="${arc(C,C,R,0,Math.min(ang,359.8))}" stroke="var(--pink)" stroke-width="13" fill="none" stroke-linecap="round"/>`;
+  // 光晕
+  const [gx,gy]=pol(C,C,R,ang);
+  s+=`<circle cx="${gx.toFixed(1)}" cy="${gy.toFixed(1)}" r="17" fill="var(--pink)" opacity=".3" class="pulse"/>`;
+  // 可爱小角色（蛋宝宝）
+  s+=`<g transform="translate(${(gx-15).toFixed(1)},${(gy-17).toFixed(1)})"><g class="bob">
+    <path d="M15 1c6.4 0 11.5 8.3 11.5 15.3A11.5 11.5 0 0 1 15 28 11.5 11.5 0 0 1 3.5 16.3C3.5 9.3 8.6 1 15 1Z" fill="#fff" stroke="var(--pink)" stroke-width="2"/>
+    <g class="blink"><circle cx="11" cy="16" r="1.7" fill="#4B3A54"/><circle cx="19" cy="16" r="1.7" fill="#4B3A54"/></g>
+    <path d="M12.6 20.4a3.2 3.2 0 0 0 4.8 0" stroke="#4B3A54" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    <circle cx="7.6" cy="19.4" r="2" fill="var(--pink)" opacity=".5"/><circle cx="22.4" cy="19.4" r="2" fill="var(--pink)" opacity=".5"/>
+  </g></g>`;
+  // 内圈装饰
+  s+=`<circle cx="${C}" cy="${C}" r="74" fill="none" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 6" class="ring-rot"/>`;
+  // 三期标签
+  [[7,"孕早期","var(--pink)"],[21,"孕中期","var(--lav)"],[34,"孕晚期","var(--mint)"]].forEach(([wk,tx,c])=>{
+    const [lx,ly]=pol(C,C,R+1,wk/40*360);
+    s+=`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" fill="${c}" font-size="9.5" font-weight="700" text-anchor="middle" dominant-baseline="middle" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px">${tx}</text>`;
+  });
+  $("clockSvg").innerHTML=s;
+
+  $("wkN").textContent=g.w+"周";
+  $("wkD").textContent="+"+g.d+"天";
+  const left=Math.max(0,Math.round((EDD-t)/86400000));
+  const eddD=new Date(EDD);
+  $("wkSub").innerHTML=`北京时间 ${fmtYMD(t)} 周${WD[new Date(t).getUTCDay()]} · 每天自动更新`;
+  const bmiBand=ls.get("bmi",null);
+  $("wkKv").innerHTML=[
+    ["预产期",fmtMD(EDD)+" 周"+WD[eddD.getUTCDay()]],
+    ["还有",left+" 天"],
+    ["已完成",Math.round(prog*100)+"%"],
+    ["当前阶段",g.w<14?"孕早期":g.w<28?"孕中期":"孕晚期"]
+  ].map(([k,v])=>`<div class="kv"><div class="k">${k}</div><div class="v">${esc(v)}</div></div>`).join("");
+}
+
+/* ═════════ 产检时间轴（中华医学会指南优化 · 已过阶段默认折叠） ═════════ */
+// [startDay, endDay, windowLabel, title, detail]
+const MILES=[
+  [42,70,"6–10周","早孕 B 超与建档准备","确认宫内妊娠、胎芽胎心及孕周，准备建档资料。"],
+  [77,97,"11–13周+6","NT 超声筛查 + 正式建档","测量颈后透明层厚度（过窗不可补），完善血尿常规、甲功、感染四项等建档检查。"],
+  [84,112,"12–16周","无创 DNA（NIPT）或早期/中期唐筛","筛查 21/18/13 三体风险（NIPT 最晚至22周，中唐多在15–20周）。"],
+  [98,98,"14周+0","进入孕中期","能量 +250 kcal/天、蛋白质 +15 g/天（DRIs 2023），开始重视补铁与体重增速。"],
+  [112,139,"16–19周","孕中期常规产检","测血压/体重/宫高/胎心，血尿常规；同步随访胎盘低置与脐带绕颈情况。"],
+  [140,168,"20–24周","大排畸系统超声（需提前预约）","全面筛查胎儿器官结构；同时让超声医生顺带测量胎盘下缘距宫颈内口距离。"],
+  [168,196,"24–28周","75g 糖耐量试验（OGTT）+ 贫血复查","前一晚禁食 8–14 小时，查空腹/1h/2h 血糖及血常规/铁蛋白（维持 Hb≥110 g/L）。"],
+  [196,196,"28周+0","进入孕晚期 · 每日自数胎动","能量 +400 kcal/天；产检改为每 2 周一次；每天固定时间数胎动建立基线。"],
+  [196,224,"28–32周","小排畸超声 + 胎盘位置关键复查","评估胎儿生长发育、羊水与脐血流；32 周经阴道超声（TVS）是低置胎盘是否长回的核心确诊节点。"],
+  [231,245,"33–35周","胎心监护（NST）启动 + 胎位评估","评估宫内储备与胎位；按需查肝功与血清胆汁酸，高危孕妇复查心电图。"],
+  [245,259,"35–37周","GBS 筛查 + 36 周起每周产检","B 族链球菌（GBS）分泌物培养；若 32 周胎盘仍低置，36 周超声终评以确定分娩方式。"],
+  [259,259,"37周+0","足月里程碑","每周产检与胎心监护，确认分娩方案、备齐待产包并留意规律宫缩与破水信号。"],
+  [280,280,"40周+0","预产期","满 40 周未临产需每 2–3 天评估胎盘功能、羊水量与胎心监护。"]
+];
+function tlItemHTML(m, g, cls, tag){
+  const [sD, eD, wkLbl, tx, desc] = m;
+  const dtStr = sD === eD ? fmtMD(LMP + sD*86400000) : `${fmtMD(LMP + sD*86400000)}–${fmtMD(LMP + eD*86400000)}`;
+  return `<div class="tl-i ${cls}"><div class="tl-top"><span class="tl-wk">${esc(wkLbl)}</span>
+    <span class="tl-dt">${dtStr}</span><span class="tl-dt">· ${esc(tag)}</span></div>
+    <div class="tl-tx">${esc(tx)}</div><div class="tl-sub">${esc(desc)}</div></div>`;
+}
+function drawTL(){
+  const t=bjToday(), g=gest(t);
+  const past=[], active=[];
+  let nextFound=false;
+  MILES.forEach(m=>{
+    const [sD, eD] = m;
+    if(eD < g.days - 1){
+      past.push(tlItemHTML(m, g, "done", (g.days - eD) + "天前结束"));
+    } else if(g.days >= sD - 1 && g.days <= eD + 1){
+      active.push(tlItemHTML(m, g, "now", sD === eD ? "就是这几天" : "当前阶段窗口"));
+    } else {
+      const cls = !nextFound ? (nextFound=true, "next") : "";
+      active.push(tlItemHTML(m, g, cls, (sD - g.days) + "天后开始"));
+    }
+  });
+  $("tlPastWrap").innerHTML = past.length
+    ? `<details class="note tl-past"><summary>已完成的阶段（${past.length} 项 · 点击展开）</summary><div class="nb"><div class="tl" style="margin-top:4px">${past.join("")}</div></div></details>`
+    : "";
+  $("tl").innerHTML = active.join("");
+}
+
+/* ═════════ 2. 能量/蛋白质曲线 ═════════ */
+function drawCurve(){
+  const W=320,H=150,PL=36,PR=10,PT=16,PB=26;
+  const x=w=>PL+(w/40)*(W-PL-PR);
+  const yE=v=>H-PB-(v/450)*(H-PT-PB);
+  const yP=v=>H-PB-(v/35)*(H-PT-PB);
+  let s=`<rect x="0" y="0" width="${W}" height="${H}" fill="none"/>`;
+  // 孕期分区底色
+  [[0,14,"var(--pink)"],[14,28,"var(--lav)"],[28,40,"var(--mint)"]].forEach(([a,b,c])=>{
+    s+=`<rect x="${x(a).toFixed(1)}" y="${PT}" width="${(x(b)-x(a)).toFixed(1)}" height="${H-PT-PB}" fill="${c}" opacity=".10"/>`;
+  });
+  // 网格 + 左轴刻度
+  [0,150,300,450].forEach(v=>{
+    s+=`<line x1="${PL}" y1="${yE(v).toFixed(1)}" x2="${W-PR}" y2="${yE(v).toFixed(1)}" stroke="var(--line)" stroke-width="1"/>`;
+    s+=`<text x="${PL-5}" y="${(yE(v)+3.5).toFixed(1)}" font-size="8.5" fill="var(--ink3)" text-anchor="end">${v}</text>`;
+  });
+  // 阶梯曲线：能量 +0/+250/+400
+  const stepE=`M${x(0)} ${yE(0)} L${x(14)} ${yE(0)} L${x(14)} ${yE(250)} L${x(28)} ${yE(250)} L${x(28)} ${yE(400)} L${x(40)} ${yE(400)}`;
+  const stepP=`M${x(0)} ${yP(0)} L${x(14)} ${yP(0)} L${x(14)} ${yP(15)} L${x(28)} ${yP(15)} L${x(28)} ${yP(30)} L${x(40)} ${yP(30)}`;
+  s+=`<path d="${stepE}" fill="none" stroke="var(--coral)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+  s+=`<path d="${stepP}" fill="none" stroke="var(--sky)" stroke-width="2.5" stroke-dasharray="5 4" stroke-linejoin="round" stroke-linecap="round"/>`;
+  // 当前周标记
+  const g=gest(bjToday()),cw=Math.min(40,g.days/7);
+  s+=`<line x1="${x(cw).toFixed(1)}" y1="${PT}" x2="${x(cw).toFixed(1)}" y2="${H-PB}" stroke="var(--pink)" stroke-width="2" stroke-dasharray="3 3"/>`;
+  s+=`<circle cx="${x(cw).toFixed(1)}" cy="${PT-4}" r="4" fill="var(--pink)" class="pulse"/>`;
+  s+=`<text x="${x(cw).toFixed(1)}" y="${H-PB+17}" font-size="9" font-weight="700" fill="var(--pink)" text-anchor="middle">${g.w}周</text>`;
+  // x 轴
+  [0,14,20,28,40].forEach(w=>{
+    s+=`<text x="${x(w).toFixed(1)}" y="${H-PB+11}" font-size="8.5" fill="var(--ink3)" text-anchor="middle">${w}w</text>`;
+  });
+  // 图例
+  s+=`<g font-size="9" font-weight="700">
+    <line x1="${PL+4}" y1="${PT-6}" x2="${PL+18}" y2="${PT-6}" stroke="var(--coral)" stroke-width="2.5" stroke-linecap="round"/>
+    <text x="${PL+22}" y="${PT-3}" fill="var(--coral)">能量 kcal/天</text>
+    <line x1="${PL+108}" y1="${PT-6}" x2="${PL+122}" y2="${PT-6}" stroke="var(--sky)" stroke-width="2.5" stroke-dasharray="5 4" stroke-linecap="round"/>
+    <text x="${PL+126}" y="${PT-3}" fill="var(--sky)">蛋白质 g/天 ×13</text></g>`;
+  $("curveSvg").innerHTML=s;
+}
+
+/* ═════════ 5.1 分级甜甜圈 ═════════ */
+function drawDonut(){
+  const F=DATA.foods,n=F.length;
+  const cnt=[1,2,3].map(t=>F.filter(f=>f.t===t).length);
+  const cols=["var(--mint)","var(--butter)","var(--coral)"];
+  const names=["日常最常见","偶尔吃","稀有/建议少吃"];
+  const C=[76,80],R=54;
+  let s="",a0=0;
+  cnt.forEach((c,i)=>{
+    const a1=a0+c/n*360;
+    s+=`<path d="${arc(C[0],C[1],R,a0,Math.min(a1,a0+359.9))}" stroke="${cols[i]}" stroke-width="22" fill="none" stroke-linecap="butt" opacity=".9"/>`;
+    a0=a1;
+  });
+  s+=`<text x="${C[0]}" y="${C[1]-4}" font-size="21" font-weight="700" fill="var(--ink)" text-anchor="middle">${n}</text>`;
+  s+=`<text x="${C[0]}" y="${C[1]+12}" font-size="9.5" fill="var(--ink3)" text-anchor="middle">种食材</text>`;
+  cnt.forEach((c,i)=>{
+    const y=34+i*34;
+    s+=`<rect x="152" y="${y-9}" width="11" height="11" rx="3.5" fill="${cols[i]}"/>`;
+    s+=`<text x="170" y="${y}" font-size="11" font-weight="700" fill="var(--ink)">${names[i]}</text>`;
+    s+=`<text x="170" y="${y+14}" font-size="10" fill="var(--ink3)">${c} 种 · ${(c/n*100).toFixed(1)}% · 目标 ${[70,20,10][i]}%</text>`;
+    const bw=(c/n)*132;
+    s+=`<rect x="152" y="${y+19}" width="132" height="4" rx="2" fill="var(--line)"/>`;
+    s+=`<rect x="152" y="${y+19}" width="${bw.toFixed(1)}" height="4" rx="2" fill="${cols[i]}"/>`;
+  });
+  $("donutSvg").innerHTML=s;
+  const avg=t=>{const v=F.filter(f=>f.t===t);return(v.reduce((a,b)=>a+b.pr,0)/v.length).toFixed(1)};
+  $("tierNote").innerHTML=
+   `<div class="flag ok"><div><b>7 · 日常最常见</b>均价 ${avg(1)} 元/份。构成每天餐桌的主体，便宜、好买、换着吃不腻。</div></div>`+
+   `<div class="flag warn"><div><b>2 · 偶尔吃</b>均价 ${avg(2)} 元/份。营养有亮点但价格或获取成本偏高，每周安排一两次即可。</div></div>`+
+   `<div class="flag crit"><div><b>1 · 稀有或建议少吃</b>均价 ${avg(3)} 元/份。分两类：牛排、帝王蟹、海参这种价格高的；以及腌腊、含咖啡因、高汞鱼这种<strong>孕期本就该限量</strong>的。点开每张卡片能看到具体原因。</div></div>`;
+}
+
+
+/* ═════════ 3. 肚子大小推演 + 5种舒适睡姿 + 脐带绕颈 ═════════ */
+const BELLY_STAGES = [
+  {min:0, max:11, tag:"<12周", fruit:"葡萄柚", fundus:"尚在盆腔内", height:"未触及宫底",
+   desc:"子宫在骨盆内稳步长大，外观还不显怀，睡姿可按自己最舒服的习惯，无需强求左侧卧。", svgR:14, svgY:98},
+  {min:12, max:15, tag:"12–15周", fruit:"小哈密瓜", fundus:"耻骨联合上方", height:"约 12–15 cm",
+   desc:"子宫开始升出盆腔进入腹腔，小腹微隆，逐渐告别俯卧，开始练习侧卧与枕头辅助。", svgR:20, svgY:88},
+  {min:16, max:19, tag:"16–19周", fruit:"木瓜 / 大柚子", fundus:"耻骨联合与肚脐中点", height:"约 16–19 cm",
+   desc:"当前典型阶段：子宫快速撑开，圆韧带与腹壁筋膜受牵拉，极易出现「肚子紧绷感」；平躺时子宫开始压迫下腔静脉引起发紧或闷胀，建议立即启用侧躺三点支撑。", svgR:26, svgY:76},
+  {min:20, max:27, tag:"20–27周", fruit:"小蜜瓜 / 足球", fundus:"平肚脐至脐上2–3指", height:"约 20–27 cm",
+   desc:"肚子明显向前隆起，重心前移，平躺压迫下腔静脉与腰椎更明显；睡眠时夹膝枕 + 托腹枕能显著减缓腰骶酸痛。", svgR:33, svgY:62},
+  {min:28, max:35, tag:"28–35周", fruit:"大蜜瓜 / 小西瓜", fundus:"脐与剑突之间", height:"约 28–35 cm",
+   desc:"子宫显著上顶胃部与膈肌，假性宫缩与反流增多，坚持 30° 斜侧卧或左右交替侧卧，避免仰卧位低血压。", svgR:39, svgY:49},
+  {min:36, max:42, tag:"36–40周", fruit:"大西瓜", fundus:"剑突下（入盆后略降）", height:"约 32–36 cm",
+   desc:"孕晚期冲刺期，耻骨与腰背承重最大；翻身时务必双膝并拢同转，必要时采用半坐卧斜坡姿改善呼吸与睡眠。", svgR:43, svgY:42}
+];
+
+function drawBelly(){
+  const g = gest(bjToday());
+  const st = BELLY_STAGES.find(s => g.w >= s.min && g.w <= s.max) || BELLY_STAGES[2];
+  const bars = BELLY_STAGES.map(s => `<div class="stage-pill${s===st?" on":""}">${s.tag}</div>`).join("");
+  const svg = `<svg class="belly-svg" viewBox="0 0 130 135" role="img" aria-label="孕周宫底高度示意图">
+    <rect x="6" y="4" width="118" height="127" rx="16" fill="var(--sunken)" stroke="var(--line)"/>
+    <!-- 躯干轮廓 -->
+    <path d="M44 18 C42 42, 42 74, 44 118 L76 118 C82 95, 86 72, 82 52 C78 36, 76 26, 74 18 Z" fill="var(--surface)" stroke="var(--line2)" stroke-width="1.8"/>
+    <!-- 剑突、肚脐、耻骨参考线 -->
+    <line x1="22" y1="36" x2="108" y2="36" stroke="var(--line2)" stroke-dasharray="2 3"/>
+    <text x="16" y="39" font-size="8" fill="var(--ink3)">剑突</text>
+    <line x1="22" y1="64" x2="108" y2="64" stroke="var(--lav)" stroke-dasharray="2 3" opacity=".7"/>
+    <text x="16" y="67" font-size="8" fill="var(--lav)">肚脐</text>
+    <line x1="22" y1="106" x2="108" y2="106" stroke="var(--line2)" stroke-dasharray="2 3"/>
+    <text x="16" y="109" font-size="8" fill="var(--ink3)">耻骨</text>
+    <!-- 脊柱侧下腔静脉 -->
+    <line x1="51" y1="24" x2="51" y2="112" stroke="var(--sky)" stroke-width="2.5" stroke-linecap="round" opacity=".55"/>
+    <!-- 动态子宫球体 -->
+    <ellipse cx="${58 + st.svgR*0.42}" cy="${st.svgY + 12}" rx="${(st.svgR*0.72).toFixed(1)}" ry="${(st.svgR*0.64).toFixed(1)}" fill="var(--pink-s)" stroke="var(--pink)" stroke-width="2" class="bob"/>
+    <circle cx="${58 + st.svgR*0.42}" cy="${st.svgY + 12}" r="4.5" fill="var(--pink)" opacity=".75"/>
+    <text x="65" y="126" font-size="8.5" font-weight="700" fill="var(--pink)" text-anchor="middle">当前 ${g.w}周+${g.d}天 · ${st.fruit}</text>
+  </svg>`;
+  $("bellyBox").innerHTML = `
+    <div class="stage-bar">${bars}</div>
+    <div class="belly-wrap">
+      ${svg}
+      <div>
+        <div class="pills"><span class="pill p-pink">${g.w}周+${g.d}天</span><span class="pill p-lav">子宫约 ${st.fruit}大</span><span class="pill p-sky">宫底：${st.fundus}</span></div>
+        <p style="font-size:12.5px;color:var(--ink2);margin-top:8px;line-height:1.68">${st.desc}</p>
+        <div class="tiny" style="margin-top:6px">参考宫高：${st.height} · 依据默沙东诊疗手册（MSD Manuals）临床评估规律</div>
+      </div>
+    </div>`;
+}
+
+const POSES = [
+  {
+    id:"tilt30", name:"30° 靠背斜侧卧", badge:"最解侧躺压肩痛点", cls:"p-pink",
+    sub:"专治「死板 90° 侧躺压麻肩膀/胯骨，平躺又发紧」",
+    pts:[
+      ["后背斜垫长枕/被卷","让身体与床面呈 30°–45° 半仰半侧角，背部大部分重量交给靠枕承托，肩膀和髋骨不再被压麻。"],
+      ["原理（卸压下腔静脉）","不需要完全 90° 侧身，只需左倾 15°–30° 就足以让子宫重心滑离脊柱右侧的下腔静脉，解除平躺发紧与闷胀。"],
+      ["微屈双膝 + 薄垫托腹","双膝微微弯曲夹一只薄枕，减少腰椎悬空感，很多侧躺难入睡的孕妈靠这招整夜安睡。"]
+    ],
+    svg:`<svg class="pose-svg" viewBox="0 0 170 110"><rect x="4" y="6" width="162" height="98" rx="14" fill="var(--surface)" stroke="var(--line)"/>
+      <line x1="16" y1="88" x2="154" y2="88" stroke="var(--line2)" stroke-width="3" stroke-linecap="round"/>
+      <!-- 背后斜枕 -->
+      <path d="M36 86 L68 50 L78 86 Z" fill="var(--lav-s)" stroke="var(--lav)" stroke-width="1.8"/>
+      <text x="53" y="80" font-size="8" font-weight="700" fill="var(--lav)" text-anchor="middle">靠背枕</text>
+      <!-- 30度身体截面 -->
+      <g transform="rotate(-32 95 72)">
+        <ellipse cx="95" cy="70" rx="26" ry="15" fill="var(--pink-s)" stroke="var(--pink)" stroke-width="2"/>
+        <circle cx="104" cy="60" r="9" fill="var(--pink)" opacity=".35"/>
+      </g>
+      <!-- 托腹小枕 -->
+      <ellipse cx="126" cy="81" rx="14" ry="6" fill="var(--mint-s)" stroke="var(--mint)" stroke-width="1.6"/>
+      <text x="126" y="72" font-size="7.5" font-weight="700" fill="var(--mint)" text-anchor="middle">薄托腹枕</text>
+      <text x="85" y="22" font-size="9.5" font-weight="700" fill="var(--ink)" text-anchor="middle">约 30°–45° 倾斜 · 肩胯不麻</text>
+    </svg>`
+  },
+  {
+    id:"triLeft", name:"三点支撑左侧卧", badge:"ACOG / Mayo 首选", cls:"p-mint",
+    sub:"解决侧躺肚子往下坠、拉扯紧绷的经典三点支撑",
+    pts:[
+      ["点 1 · 调高头枕 2–4 cm","侧躺时肩宽大于仰卧，若继续用平躺高度的枕头，颈椎悬空会立刻难受；在枕下垫一条折好的毛巾即见效。"],
+      ["点 2 · 肚子下塞薄楔枕/折毛巾","托住微隆孕肚，防止重力把子宫往床面拉扯，直接缓解「肚子一侧发紧」。"],
+      ["点 3 · 两膝间夹厚枕","让上方大腿与髋部保持水平（RCOG 推荐），消除骨盆扭转和晨起腰骶酸痛。"]
+    ],
+    svg:`<svg class="pose-svg" viewBox="0 0 170 110"><rect x="4" y="6" width="162" height="98" rx="14" fill="var(--surface)" stroke="var(--line)"/>
+      <line x1="14" y1="88" x2="156" y2="88" stroke="var(--line2)" stroke-width="3" stroke-linecap="round"/>
+      <!-- 高头枕 -->
+      <rect x="18" y="68" width="26" height="18" rx="6" fill="var(--sky-s)" stroke="var(--sky)" stroke-width="1.6"/>
+      <circle cx="32" cy="58" r="10" fill="var(--pink-s)" stroke="var(--pink)" stroke-width="1.8"/>
+      <!-- 身体+孕肚 -->
+      <path d="M42 62 Q74 52 104 64 L138 74" fill="none" stroke="var(--pink)" stroke-width="7" stroke-linecap="round"/>
+      <!-- 托腹枕 -->
+      <ellipse cx="76" cy="79" rx="16" ry="7" fill="var(--mint-s)" stroke="var(--mint)" stroke-width="1.6"/>
+      <!-- 夹膝枕 -->
+      <ellipse cx="126" cy="79" rx="15" ry="7" fill="var(--butter-s)" stroke="var(--butter)" stroke-width="1.6"/>
+      <text x="31" y="99" font-size="7.5" fill="var(--sky)" text-anchor="middle">1.高头枕</text>
+      <text x="76" y="99" font-size="7.5" fill="var(--mint)" text-anchor="middle">2.托腹枕</text>
+      <text x="126" y="99" font-size="7.5" fill="var(--butter)" text-anchor="middle">3.夹膝枕</text>
+      <text x="85" y="22" font-size="9.5" font-weight="700" fill="var(--ink)" text-anchor="middle">头 · 腹 · 膝 三点齐平减压</text>
+    </svg>`
+  },
+  {
+    id:"altSide", name:"左右交替侧卧", badge:"不必死磕左侧", cls:"p-lav",
+    sub:"ACOG / RCOG 明确：左、右侧卧均安全，睡得好更重要",
+    pts:[
+      ["别被「必须纯左侧」绑架","强迫整晚死磕左侧导致肩膀发麻、频繁惊醒，反而升高母体应激激素。左侧优先，累了随时换右侧。"],
+      ["半夜翻回平躺别惊慌","ACOG 明确指出：醒来发现自己平躺只需平静翻回侧卧即可，偶发短时平躺不会伤害宝宝。"],
+      ["翻身技巧（护盆底/免拉扯）","翻身前先双膝并拢夹住枕头，整个躯干同步翻转，不要单腿跨过去扭腰。"]
+    ],
+    svg:`<svg class="pose-svg" viewBox="0 0 170 110"><rect x="4" y="6" width="162" height="98" rx="14" fill="var(--surface)" stroke="var(--line)"/>
+      <circle cx="52" cy="58" r="22" fill="var(--pink-s)" stroke="var(--pink)" stroke-width="1.8"/>
+      <text x="52" y="61" font-size="11" font-weight="700" fill="var(--pink)" text-anchor="middle">左侧卧</text>
+      <circle cx="118" cy="58" r="22" fill="var(--lav-s)" stroke="var(--lav)" stroke-width="1.8"/>
+      <text x="118" y="61" font-size="11" font-weight="700" fill="var(--lav)" text-anchor="middle">右侧卧</text>
+      <path d="M77 50 Q85 42 93 50" fill="none" stroke="var(--mint)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M93 66 Q85 74 77 66" fill="none" stroke="var(--mint)" stroke-width="2" stroke-linecap="round"/>
+      <text x="85" y="22" font-size="9.5" font-weight="700" fill="var(--ink)" text-anchor="middle">舒适优先 · 自由轮换</text>
+      <text x="85" y="95" font-size="8" fill="var(--ink3)" text-anchor="middle">翻身时双膝并拢同步转</text>
+    </svg>`
+  },
+  {
+    id:"semiUp", name:"15°–30° 半坐卧斜坡", badge:"发紧 / 反酸 / 胸闷适用", cls:"p-sky",
+    sub:"重力卸压，适合肚子闷胀或偶尔烧心时小憩与入睡",
+    pts:[
+      ["整体垫高上半身","用楔形大靠枕或两个重叠枕头从腰背开始形成平滑 15°–30° 斜坡，切忌只把脖子垫高（弯折躯干反而加重腹压）。"],
+      ["膝下垫一只枕头","防止身体下滑，同时放松腰大肌与腹壁张力。"],
+      ["微向左偏 15°","在斜坡基础上右侧臀下垫一条折毛巾，兼顾半卧舒适与下腔静脉减压。"]
+    ],
+    svg:`<svg class="pose-svg" viewBox="0 0 170 110"><rect x="4" y="6" width="162" height="98" rx="14" fill="var(--surface)" stroke="var(--line)"/>
+      <line x1="14" y1="88" x2="156" y2="88" stroke="var(--line2)" stroke-width="3" stroke-linecap="round"/>
+      <path d="M20 86 L20 44 L80 86 Z" fill="var(--sky-s)" stroke="var(--sky)" stroke-width="1.8"/>
+      <circle cx="38" cy="44" r="9" fill="var(--pink-s)" stroke="var(--pink)" stroke-width="1.8"/>
+      <path d="M45 50 L82 76 L116 68 L144 82" fill="none" stroke="var(--pink)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse cx="115" cy="80" rx="12" ry="6" fill="var(--butter-s)" stroke="var(--butter)" stroke-width="1.5"/>
+      <text x="85" y="22" font-size="9.5" font-weight="700" fill="var(--ink)" text-anchor="middle">腰背整体斜坡 · 膝下微垫</text>
+    </svg>`
+  },
+  {
+    id:"diy4", name:"零购置·四枕组合法", badge:"今晚就能试", cls:"p-butter",
+    sub:"不必等买孕妇枕，用家里现有枕头和浴巾即可精准调软硬",
+    pts:[
+      ["枕 ① 颈枕","现有枕头下多垫一条折叠毛巾，对齐侧卧肩高。"],
+      ["枕 ② 背后防翻枕","一只偏硬普通枕紧贴后背，微靠上去形成 30° 舒适斜角，还能防睡熟滚回平躺。"],
+      ["枕 ③ 夹膝枕 + ④ 托腹浴巾卷","蓬松枕夹两膝之间；一条对折软浴巾塞在肚皮下方，高度可按孕周随时增减（比固定孕妇枕更灵活）。"]
+    ],
+    svg:`<svg class="pose-svg" viewBox="0 0 170 110"><rect x="4" y="6" width="162" height="98" rx="14" fill="var(--surface)" stroke="var(--line)"/>
+      <rect x="20" y="34" width="32" height="22" rx="7" fill="var(--sky-s)" stroke="var(--sky)" stroke-width="1.5"/>
+      <text x="36" y="48" font-size="8" font-weight="700" fill="var(--sky)" text-anchor="middle">① 高头枕</text>
+      <rect x="64" y="34" width="38" height="22" rx="7" fill="var(--lav-s)" stroke="var(--lav)" stroke-width="1.5"/>
+      <text x="83" y="48" font-size="8" font-weight="700" fill="var(--lav)" text-anchor="middle">② 顶背枕</text>
+      <rect x="114" y="34" width="38" height="22" rx="7" fill="var(--butter-s)" stroke="var(--butter)" stroke-width="1.5"/>
+      <text x="133" y="48" font-size="8" font-weight="700" fill="var(--butter)" text-anchor="middle">③ 夹膝枕</text>
+      <rect x="42" y="68" width="86" height="22" rx="7" fill="var(--mint-s)" stroke="var(--mint)" stroke-width="1.5"/>
+      <text x="85" y="82" font-size="8" font-weight="700" fill="var(--mint)" text-anchor="middle">④ 折浴巾托腹（可随时调厚薄）</text>
+      <text x="85" y="21" font-size="9.5" font-weight="700" fill="var(--ink)" text-anchor="middle">家中常备枕头 · 今晚即刻落地</text>
+    </svg>`
+  }
+];
+let curPose = "tilt30";
+function drawPoses(){
+  $("poseTabs").innerHTML = POSES.map(p =>
+    `<button class="chip" aria-pressed="${p.id===curPose}" data-pose="${p.id}">${esc(p.name)}</button>`
+  ).join("");
+  $("poseTabs").querySelectorAll("[data-pose]").forEach(b => b.onclick = () => { curPose = b.dataset.pose; drawPoses(); });
+  const p = POSES.find(x => x.id === curPose) || POSES[0];
+  $("poseView").innerHTML = `
+    <div class="pose-head"><b style="font-size:14px">${esc(p.name)}</b><span class="pill ${p.cls}">${esc(p.badge)}</span></div>
+    <div class="muted" style="margin-bottom:9px">${esc(p.sub)}</div>
+    <div class="pose-grid">
+      ${p.svg}
+      <ul class="pose-pts">${p.pts.map(([t,d])=>`<li><b>${esc(t)}：</b>${esc(d)}</li>`).join("")}</ul>
+    </div>`;
+}
+
+const CORD_TIPS = [
+  ["侧卧优先 · 稳定供氧","优先采用 30° 斜侧卧或左右交替侧卧，减少仰卧压迫下腔静脉，稳定胎盘血氧供应，避免宝宝因供氧短暂波动而剧烈翻滚。","lav"],
+  ["温和互动 · 别频繁转圈揉肚子","虽无证据表明轻触会直接导致绕颈，但频繁用力抚摸或拍打肚子容易刺激宝宝躁动，也会诱发假性宫缩（尤其合并肚子发紧和胎盘低置）。","warn"],
+  ["缓和活动 · 避开剧烈颠簸","保持散步等轻缓活动，避免跑跳、颠簸车程或猛然弯腰起身，减少宝宝受惯性惊扰而大幅度翻转的概率。","ok"],
+  ["规律作息 · 远离强噪音环境","16 周后胎儿听力逐步发育，妈妈长期熬夜或身处嘈杂高分贝场所，容易引起胎儿兴奋躁动、胎动过频。","lav"],
+  ["严禁自行做「纠正操」","切勿模仿网上的膝胸卧位或拍打转胎，孕中期空间大宝宝会自然绕出，外力强行干预反而可能拉紧脐带或诱发宫缩。","no"],
+  ["定期产检 + 28周起数胎动","下次产检留意超声多普勒脐动脉血流（S/D、RI 值）；约 18–20 周起陆续感到胎动，28 周起每日固定数胎动，突增或骤减当天就医。","ok"]
+];
+function drawCord(){
+  $("cordList").innerHTML = CORD_TIPS.map(([t,d,c]) =>
+    `<div class="act-item ${c==="ok"?"":c}"><div class="act-t">${esc(t)}</div><div class="act-d">${esc(d)}</div></div>`
+  ).join("");
+}
+
+/* ═════════ 4. 胎盘低置护航 · 动作红绿灯 + 距离追踪 ═════════ */
+const PL_DATA = {
+  avoid: [
+    ["暂停阴道性生活与高潮刺激（Pelvic Rest）","机械触碰宫颈、精液前列腺素及高潮引起的子宫收缩，都可能触发低置胎盘边缘毛细血管出血。确认长回 ≥20 mm 前一律暂停；同时严禁阴道冲洗及盲目指检/肛检。","替代：亲密拥抱与语言陪伴，外阴每日清水正常清洗即可。"],
+    ["避免深蹲（髋屈曲 >90°）、久蹲与跪地","深蹲与久蹲大幅挤压腹腔、向盆底与宫颈施加直接下行压力，跪地则重心不稳且伤膝。","替代：捡东西扶稳桌椅、单膝微屈慢下，或备一个长柄拾物夹；穿鞋坐矮凳。"],
+    ["避免提拉重物（>5 kg）与憋气发力","搬快递、提重菜篮、抱小孩、推重家具时的憋气（Valsalva 动作）会瞬间拉高腹压，冲击子宫下段。","替代：大件交由家人；必须拿轻物时呼气轻提、贴近身体。"],
+    ["严防便秘与如厕用力屏气","用力排便是最隐蔽的高频高腹压动作！中华指南明确强调低置胎盘需高纤维饮食、预防便秘。","替代：先补水（≥1700 mL）再吃高纤维（西梅/猕猴桃/杂粮饭），马桶脚下垫 15–20 cm 小凳顺畅排便。"],
+    ["避免跑跳、核心卷腹、颠簸与久站","跑步、跳操、动感单车、骑行颠簸路面、仰卧起坐、平板支撑、大幅度后弯/扭转瑜伽，以及连续站立 >30–40 分钟均应暂停。","替代：改为平地缓步散步 + 坐姿上肢舒展。"],
+    ["不要揉按肚子、热敷腹部或泡高温温泉","频繁揉腹刺激宫缩，高温泡澡/桑拿扩张盆腔血管、增加出血与头晕风险。","替代：温水淋浴（≤38℃），放松时双手轻放肚皮静止陪伴即可。"]
+  ],
+  do: [
+    ["平地缓步散步（无需绝对卧床）","无出血、无规律宫缩时，每天平地散步 15–20 分钟（分两次更好），步速以「能轻松聊天不喘」为准。避开爬坡与长楼梯，上下楼慢走扶扶手。","依据：ACOG / 协和医院 — 适度活动防血栓与便秘，优于盲目卧床。"],
+    ["坐姿上肢与肩背舒展","坐在有靠背的稳固椅子上，做肩颈绕环、扩胸拉伸、轻弹力带坐姿划船或靠墙温和俯卧撑，既能预防孕期腰背酸痛，又完全不给宫颈施加向下压力。","依据：Mayo Clinic / 产前物理治疗改良方案。"],
+    ["发力呼吸管理（呼气轻提，绝不憋气）","从椅子起身、翻身或拿起水杯时，养成「呼气的同时微微上提盆底」的习惯，杜绝屏气向下压，能显著降低宫颈口瞬时压强。","每天练习 2 分钟，变成肌肉记忆最实用。"],
+    ["踝泵运动 + 抬腿促静脉回流","坐姿或侧卧时缓慢勾脚背、绷脚尖、转脚踝（每组 15 次），午休时垫高小腿，改善下肢循环、防浮肿与静脉血栓。","久坐超过 45 分钟起身走动 2 分钟。"],
+    ["规范起床与满坐姿","起床务必「先侧躺 → 双腿移下床 → 双手撑起上半身」，严禁仰卧起坐式直起；坐时坐满椅面、腰后垫靠枕、双脚平放不翘二郎腿。","保护腹直肌与子宫下段不受突发剪切力。"],
+    ["饮食提前补铁（防贫血储备）","中华《前置胎盘指南（2020）》强调维持血红蛋白 ≥110 g/L。每周安排 2–3 次瘦红肉/鸭血/猪血，同餐配富含维 C 的青椒或橙子促进吸收。","结合「食材库」高血红素铁食材轻松达标。"]
+  ],
+  red: [
+    ["任何无痛性鲜红色阴道出血 → 立即就医","低置/前置胎盘最典型的信号是无明显腹痛的鲜红色出血。无论量多量少，请立刻停止一切活动、侧卧休息并当天/急诊就诊，切勿在家观察。","就诊前务必主动告知医生「上次 B 超提示胎盘低置」，避免盲目指检。"],
+    ["规律性肚子发硬发紧（≥4 次/小时）或腹痛","若伴随下腹阵痛、腰骶酸坠或持续紧硬不松，提示可能存在宫缩刺激子宫下段，需及时产科评估。","记录发紧的间隔和持续时间带给医生。"],
+    ["阴道流出清水样液体 / 头晕心慌","疑似破水、或伴随明显头晕眼前发黑、胎动异常（孕中晚期），直接急诊处理。","提前把产检本、医保卡、最近一次 B 超单放在随手可拿的位置。"]
+  ]
+};
+let curPlTab = "avoid";
+function drawPlacenta(){
+  const tabs = [["avoid","🔴 严格避免 (6)"],["do","🟢 推荐可做 (6)"],["red","🟡 立即就医红线 (3)"]];
+  $("plTabs").innerHTML = tabs.map(([k,lbl]) =>
+    `<button class="chip" aria-pressed="${curPlTab===k}" data-pl="${k}">${lbl}</button>`
+  ).join("");
+  $("plTabs").querySelectorAll("[data-pl]").forEach(b => b.onclick = () => { curPlTab = b.dataset.pl; drawPlacenta(); });
+  const cls = curPlTab === "avoid" ? "no" : curPlTab === "red" ? "warn" : "";
+  $("plView").innerHTML = `<div class="act-grid">${PL_DATA[curPlTab].map(([t,d,alt]) =>
+    `<div class="act-item ${cls}"><div class="act-t">${esc(t)}</div><div class="act-d">${esc(d)}</div><div class="act-alt">${esc(alt)}</div></div>`
+  ).join("")}</div>`;
+}
+
+function drawPlLog(){
+  const logs = ls.get("pl_logs", []);
+  const g = gest(bjToday());
+  if(!$("plWk").value) $("plWk").placeholder = `如 ${g.w}周+${g.d}天`;
+  if(!logs.length){
+    $("plList").innerHTML = `<div class="tiny" style="padding:4px 2px">暂无记录。可以把昨天产检单上的胎盘距宫颈口毫米数填进来，下次大排畸（20–24周）和 32 周复查时就能一眼看出长上去多少。</div>`;
+    return;
+  }
+  $("plList").innerHTML = logs.map((r,i) => {
+    const safe = r.mm >= 20;
+    const pct = Math.min(100, Math.round(r.mm / 30 * 100));
+    return `<div class="pl-row">
+      <span class="pill ${safe?"p-mint":"p-butter"}">${safe?"已达安全线":"低置观察"}</span>
+      <div class="pl-m"><b>${esc(r.wk)}</b> · 距宫颈口 <b>${r.mm} mm</b>${r.note?" · "+esc(r.note):""}
+        <div class="pl-bar"><div class="pl-fill" style="width:${pct}%"></div></div>
+      </div>
+      <button class="btn ghost sm" data-plrm="${i}" aria-label="删除记录">删除</button>
+    </div>`;
+  }).join("");
+  $("plList").querySelectorAll("[data-plrm]").forEach(b => b.onclick = () => {
+    const L = ls.get("pl_logs", []); L.splice(+b.dataset.plrm, 1); ls.set("pl_logs", L); drawPlLog();
+  });
+}
+
+/* ═════════ 5/6 食谱 ═════════ */
+const foodBy={};
+function idxFoods(){DATA.foods.forEach(f=>foodBy[f.n]=f)}
+function leadTxt(m){
+  if(!m)return"即买即用";
+  if(m<60)return"提前"+m+"分钟";
+  if(m<1440)return"提前"+(m/60)+"小时";
+  return"提前"+Math.round(m/1440)+"天";
+}
+function ingRow(name,q){
+  const f=foodBy[name]; if(!f)return"";
+  const amt=(f.std*q)%1?(f.std*q).toFixed(0):(f.std*q);
+  return `<div class="ingr"><span class="tdot t${f.t}" title="${["","日常","偶尔","少吃"][f.t]}"></span>
+    <span class="inm">${esc(f.n)}</span><span class="ipr">${amt}g · 约${(f.pr*q).toFixed(1)}元</span>
+    <span class="leadtag">${leadTxt(f.lead)}</span></div>`;
+}
+/* 流程节点按语义选图标（不再按序号套用步骤图标） */
+const FLOWICO=[[/电饭煲|煮饭键|按钮/,"cooker"],[/微波/,"micro"],[/蒸/,"steam"],
+ [/冷藏|过夜|解冻|泡发|提前泡|泡米/,"fridge"],[/过凉|降温|放凉/,"cool"],
+ [/焖|静置|分钟/,"clock"],[/洗|冲|去皮|盐水/,"wash"],
+ [/蛋液|打散|蛋/,"egg"],[/酸奶|倒奶|奶/,"milk"],[/柠檬/,"lemon"],
+ [/鱼片|下鱼|虾/,"fish"],[/拌|调味|压散|翻松/,"mix"],
+ [/铺果|水果|番茄|果/,"fruit"],[/菜|垫高|铺/,"veg"],
+ [/切|改刀|备料|挑/,"knife"],[/小火/,"fire"],
+ [/煮|下锅|烧开|焯|汤/,"pot"],[/出锅|装盘|淋/,"plate"],[/吃|享用|杯/,"bowl"]];
+function flowIcon(label){for(const [re,ic] of FLOWICO) if(re.test(label)) return ic; return "pot"}
+function recipeHTML(r){
+  const maxLead=Math.max(0,...r.ing.map(([n])=>foodBy[n]?foodBy[n].lead:0));
+  const cost=r.ing.reduce((a,[n,q])=>a+(foodBy[n]?foodBy[n].pr*q:0),0);
+  const flow=r.flow.map((f,i)=>
+    `<div class="flow-n${i===0?" on":""}"><div class="fb"><svg style="width:20px;height:20px;color:var(--ink2)"><use href="#i-${flowIcon(f)}"/></svg></div><div class="ft">${esc(f)}</div></div>`
+  ).join('<div class="flow-a"></div>');
+  return `<article class="rec" data-id="${r.id}" data-open="false">
+    <button class="rec-h" aria-expanded="false">
+      <span class="rec-ico"><svg style="color:var(--mint)"><use href="#i-${r.steps[0][0]}"/></svg></span>
+      <span style="flex:1;min-width:0"><span class="rec-n">${esc(r.n)}</span>
+        <span class="rec-m"><span class="pill p-mint">零油烟</span><span>${r.t} 分钟</span><span>约 ${cost.toFixed(0)} 元</span><span>${maxLead?leadTxt(maxLead)+"备料":"无需提前"}</span></span></span>
+      <svg class="caret" viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="rec-b" hidden>
+      <div class="why">${r.why}</div>
+      <div class="eyebrow" style="margin-top:12px">流程示意</div>
+      <div class="flow">${flow}</div>
+      <div class="eyebrow" style="margin-top:8px">需要准备的食材（${r.srv} 人份 · 合计约 ${cost.toFixed(0)} 元）</div>
+      <div class="ingl">${r.ing.map(([n,q])=>ingRow(n,q)).join("")}
+        <div class="ingr"><span class="tdot" style="background:var(--line2)"></span><span class="inm">${esc(r.extra)}</span></div></div>
+      <div class="eyebrow" style="margin-top:12px">一步一步做</div>
+      <ol class="steps">${r.steps.map(([ic,t,x,w,m])=>
+        `<li><span class="st-ic"><svg style="color:var(--lav)"><use href="#i-${ic}"/></svg></span>
+         <div><div class="st-t">${esc(t)}<span class="st-min">${m} 分钟</span></div>
+         <div class="st-x">${x}</div>${w?`<div class="st-w">${w}</div>`:""}</div></li>`).join("")}</ol>
+      <p class="tip">${r.tip}</p>
+    </div></article>`;
+}
+const RF=["全部","早餐","正餐","加餐","凉拌","蒸","煮","电饭煲","微波","免加热","带酸","通便","高蛋白"];
+let curRF="全部";
+function drawRecipes(){
+  if($("recFoldSub"))$("recFoldSub").textContent=`共 ${DATA.recipes.length} 道免葱食谱 · 点击展开筛选与分步图解`;
+  $("recFilters").innerHTML=RF.map(f=>`<button class="chip" aria-pressed="${f===curRF}" data-f="${esc(f)}">${f}</button>`).join("");
+  $("recFilters").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{curRF=b.dataset.f;drawRecipes()});
+  const list=DATA.recipes.filter(r=>curRF==="全部"||r.cat.includes(curRF));
+  $("s6b").innerHTML=list.length?list.map(recipeHTML).join("")
+    :`<div class="card"><div class="empty"><b>这个筛选下暂时没有菜</b>换一个标签试试。</div></div>`;
+  $("s6b").querySelectorAll(".rec").forEach(c=>{
+    c.querySelector(".rec-h").onclick=()=>{
+      const o=c.dataset.open!=="true";c.dataset.open=o;
+      c.querySelector(".rec-b").hidden=!o;c.querySelector(".rec-h").setAttribute("aria-expanded",o);
+      if(o)animFlow(c);
+    };
+  });
+}
+function animFlow(card){
+  const ns=card.querySelectorAll(".flow-n");if(!ns.length)return;
+  let i=0;clearInterval(card._t);
+  card._t=setInterval(()=>{
+    if(root.dataset.anim==="off"||card.closest(".figwrap[data-p=off]"))return;
+    ns.forEach(n=>n.classList.remove("on"));i=(i+1)%ns.length;ns[i].classList.add("on");
+  },1400);
+}
+let seed=0;
+function drawToday(){
+  const g=gest(bjToday()),b=g.days+seed;
+  const br=DATA.recipes.filter(r=>r.cat.includes("早餐")),
+        mn=DATA.recipes.filter(r=>r.cat.includes("正餐")||r.cat.includes("凉拌")),
+        sn=DATA.recipes.filter(r=>r.cat.includes("加餐"));
+  const pick=[[br[b%br.length],"早上"],[mn[b%mn.length],"正餐"],[sn[b%sn.length],"加餐"]];
+  $("todayRecs").innerHTML=pick.map(([r,slot])=>{
+    const cost=r.ing.reduce((a,[n,q])=>a+(foodBy[n]?foodBy[n].pr*q:0),0);
+    const maxLead=Math.max(0,...r.ing.map(([n])=>foodBy[n]?foodBy[n].lead:0));
+    return `<div class="ingr" style="padding:10px 11px">
+      <span class="rec-ico" style="width:32px;height:32px;border-radius:10px"><svg style="width:18px;height:18px;color:var(--mint)"><use href="#i-${r.steps[0][0]}"/></svg></span>
+      <span class="inm" style="flex:1"><span class="pill p-lav">${slot}</span> ${esc(r.n)}
+        <span style="display:block;font-weight:400;color:var(--ink3);font-size:10.5px;margin-top:2px">${r.t}分钟 · 约${cost.toFixed(0)}元 · ${maxLead?leadTxt(maxLead)+"备料":"无需提前"}</span></span>
+      <button class="btn ghost sm" data-go="${r.id}">步骤</button></div>`;
+  }).join("");
+  $("todayRecs").querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{
+    curRF="全部";drawRecipes();
+    if($("recFold"))$("recFold").open=true;
+    const c=document.querySelector(`.rec[data-id="${b.dataset.go}"]`);
+    if(c){c.dataset.open=true;c.querySelector(".rec-b").hidden=false;c.querySelector(".rec-h").setAttribute("aria-expanded",true);
+      animFlow(c);c.scrollIntoView({block:"start",behavior:"smooth"})}
+  });
+}
+
+/* ═════════ 5.2 食材库 ═════════ */
+const FF=["全部","日常","偶尔","少吃","需提前备","主食","蔬菜","水果","水产","禽畜肉","蛋奶豆","菌藻","坚果"];
+let curFF="全部",fq="";
+function drawFoods(){
+  if($("foodFoldSub"))$("foodFoldSub").textContent=`共 ${DATA.foods.length} 种免葱食材 · 点击展开搜索与筛选`;
+  $("fFilters").innerHTML=FF.map(f=>`<button class="chip" aria-pressed="${f===curFF}" data-f="${esc(f)}">${f}</button>`).join("");
+  $("fFilters").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{curFF=b.dataset.f;drawFoods()});
+  let L=DATA.foods.filter(f=>{
+    if(curFF==="日常")return f.t===1; if(curFF==="偶尔")return f.t===2; if(curFF==="少吃")return f.t===3;
+    if(curFF==="需提前备")return f.lead>0;
+    if(curFF!=="全部")return f.cat===curFF;
+    return true;
+  });
+  if(fq)L=L.filter(f=>(f.n+f.a).toLowerCase().includes(fq.toLowerCase()));
+  const tn=["","日常","偶尔","少吃"],tc=["","p-mint","p-butter","p-coral"];
+  $("fGrid").innerHTML=L.length?L.map(f=>{
+    const prBar=Math.min(5,Math.max(1,Math.round(Math.log10(Math.max(f.pr,.5))*2.2+2)));
+    return `<div class="fc">
+      <div class="fn"><span class="tdot t${f.t}"></span>${esc(f.n)}</div>
+      <div class="fm">${esc(f.cat)} · ${f.std}g/${esc(f.u)} · ${Math.round(f.kcal*f.std/100)}kcal</div>
+      <div class="fp">约 ${f.pr} 元 <span class="pill ${tc[f.t]}" style="margin-left:4px">${tn[f.t]}</span></div>
+      <div class="fbars" title="价格档">${[1,2,3,4,5].map(i=>`<i class="${i<=prBar?"on":""}"></i>`).join("")}</div>
+      <div class="flead">⏱ ${esc(leadTxt(f.lead))}：${esc(f.ld)}</div>
+    </div>`}).join(""):`<div class="empty" style="grid-column:1/-1"><b>没有找到</b>换个关键词或筛选条件。</div>`;
+}
+
+/* ═════════ 6 喝水 ═════════ */
+const QK=[["白水/苹果水",200],["一杯水",250],["一碗汤",300],["奶/酸奶",250],["小口",100]];
+function waterState(){return ls.get("w"+fmtYMD(bjToday()),[])}
+function drawWater(){
+  const log=waterState(),tot=log.reduce((a,b)=>a+b[1],0),tgt=1700;
+  const pct=Math.min(100,Math.round(tot/tgt*100));
+  $("wNow").textContent=tot;$("wTgt").textContent=tgt;
+  const C=55,R=42,len=2*Math.PI*R;
+  const col=pct<50?"var(--coral)":pct<80?"var(--butter)":"var(--mint)";
+  $("waterSvg").innerHTML=
+    `<circle cx="${C}" cy="${C}" r="${R}" fill="none" stroke="var(--line)" stroke-width="10"/>
+     <circle cx="${C}" cy="${C}" r="${R}" fill="none" stroke="${col}" stroke-width="10" stroke-linecap="round"
+       stroke-dasharray="${len.toFixed(1)}" stroke-dashoffset="${(len*(1-pct/100)).toFixed(1)}"
+       transform="rotate(-90 ${C} ${C})" style="transition:stroke-dashoffset .6s"/>
+     <g class="bob"><use href="#i-water" x="${C-13}" y="${C-19}" width="26" height="26" style="color:${col}"/></g>
+     <text x="${C}" y="${C+19}" font-size="12" font-weight="700" fill="${col}" text-anchor="middle">${pct}%</text>`;
+  $("wQuick").innerHTML=QK.map((q,i)=>`<button class="chip" data-w="${i}">+${q[1]} ${q[0]}</button>`).join("");
+  $("wQuick").querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{
+    const q=QK[+b.dataset.w],l=waterState();l.push([q[0],q[1]]);ls.set("w"+fmtYMD(bjToday()),l);drawWater();
+  });
+  $("wLog").innerHTML=log.map((w,i)=>
+    `<span class="pill p-sky">${esc(w[0])} ${w[1]}<button data-rm="${i}" style="margin-left:4px;color:inherit;font-weight:700" aria-label="删除">×</button></span>`).join("");
+  $("wLog").querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{
+    const l=waterState();l.splice(+b.dataset.rm,1);ls.set("w"+fmtYMD(bjToday()),l);drawWater();
+  });
+}
+function drawWaterPlans(){
+  const tc={"最重要":"p-coral","抗吐":"p-mint","带酸":"p-butter","降温":"p-sky","换形态":"p-lav","带营养":"p-mint","她已接受":"p-pink"};
+  $("wList").innerHTML=DATA.water.map(w=>`<div class="card">
+    <div style="display:flex;justify-content:space-between;gap:9px;align-items:flex-start">
+      <h3 style="font-size:14.5px">${esc(w[0])}</h3><span class="pill ${tc[w[1]]||"p-lav"}">${esc(w[1])}</span></div>
+    <div class="flag ok" style="margin-top:8px"><div>${esc(w[3])}</div></div>
+    <details class="note" style="margin-top:8px"><summary>做法</summary><div class="nb">${esc(w[4])}<div class="tip" style="margin-top:7px">${esc(w[5])}</div></div></details>
+    ${w[2]?`<button class="btn ghost sm" data-add="${w[2]}" data-nm="${esc(w[0])}" style="margin-top:9px">喝了，记 ${w[2]} mL</button>`:""}
+  </div>`).join("");
+  $("wList").querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>{
+    const l=waterState();l.push([b.dataset.nm,+b.dataset.add]);ls.set("w"+fmtYMD(bjToday()),l);drawWater();
+    b.textContent="已记录";setTimeout(()=>b.textContent="喝了，记 "+b.dataset.add+" mL",1600);
+  });
+}
+
+/* ═════════ 7 问卷 ═════════ */
+let ans=ls.get("quiz",{});
+function drawQuiz(){
+  $("qList").innerHTML=DATA.quiz.map((q,i)=>
+    `<div class="q"><div class="qt"><span class="qn">${i+1}</span><span>${esc(q[1])}</span></div>
+     <div class="opts">${q[2].map((o,j)=>
+       `<button class="opt" aria-pressed="${ans[q[0]]===j}" data-q="${q[0]}" data-o="${j}"><span class="ob"></span>${esc(o[0])}</button>`
+     ).join("")}</div></div>`).join("");
+  $("qList").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    ans[b.dataset.q]=+b.dataset.o;ls.set("quiz",ans);drawQuiz();drawAdvice();
+  });
+  const done=DATA.quiz.filter(q=>ans[q[0]]!=null).length;
+  $("qpf").style.width=(done/DATA.quiz.length*100)+"%";
+  $("qpn").textContent=done+" / "+DATA.quiz.length;
+}
+function drawAdvice(){
+  const tags=[];
+  DATA.quiz.forEach(q=>{const i=ans[q[0]];if(i!=null)tags.push(...q[2][i][1])});
+  const done=DATA.quiz.filter(q=>ans[q[0]]!=null).length;
+  if(!done){$("advOut").innerHTML=`<div class="empty"><b>还没有作答</b>上面选完之后，这里会按你的实际反应逐条给建议。</div>`;return}
+  const uniq=[...new Set(tags)].filter(t=>DATA.adv[t]);
+  const order={crit:0,warn:1,info:2};
+  uniq.sort((a,b)=>order[DATA.adv[a][0]]-order[DATA.adv[b][0]]);
+  let head="";
+  const nc=uniq.filter(t=>DATA.adv[t][0]==="crit").length;
+  const nw=uniq.filter(t=>DATA.adv[t][0]==="warn").length;
+  if(nc)head=`<div class="flag crit"><div><b>有 ${nc} 条需要优先处理</b>下面标红的项建议尽快和产科医生沟通，不要只在家观察。</div></div>`;
+  else if(nw)head=`<div class="flag warn"><div><b>有 ${nw} 条值得调整</b>没有需要紧急处理的项，下面按优先级排好了。</div></div>`;
+  else head=`<div class="flag ok"><div><b>目前没有发现需要特别处理的问题</b>已完成 ${done} 题。保持现在的节奏，症状有变化随时重填。</div></div>`;
+  $("advOut").innerHTML=head+`<div class="flaglist">`+uniq.map(t=>{
+    const [lv,ti,bd]=DATA.adv[t];
+    return `<div class="flag ${lv}"><div><b>${esc(ti)}</b>${bd}</div></div>`;
+  }).join("")+`</div>`+
+  (done<DATA.quiz.length?`<p class="tiny" style="margin-top:10px">还有 ${DATA.quiz.length-done} 题没答，答完建议会更准。</p>`:"");
+}
+
+/* ═════════ 8 知识库 ═════════ */
+const KBF=["本周相关","全部","营养","产检","不适","风险","体重","运动","警示","孕吐"];
+let curKB="本周相关";
+function kbCard(k){
+  const cc={"营养":"p-mint","产检":"p-sky","不适":"p-butter","风险":"p-coral","体重":"p-lav","运动":"p-mint","警示":"p-coral","孕吐":"p-pink"};
+  return `<details class="note"><summary><span class="pill ${cc[k[2]]||"p-lav"}">${esc(k[2])}</span>${esc(k[3])}</summary>
+    <div class="nb">${k[4]}<div class="tiny" style="text-align:right;margin-top:7px">— ${esc(k[5])}</div></div></details>`;
+}
+function drawKB(){
+  const g=gest(bjToday());
+  $("kbFilters").innerHTML=KBF.map(f=>`<button class="chip" aria-pressed="${f===curKB}" data-f="${esc(f)}">${f}</button>`).join("");
+  $("kbFilters").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{curKB=b.dataset.f;drawKB()});
+  let L=DATA.kb;
+  if(curKB==="本周相关")L=L.filter(k=>g.w>=k[0]&&g.w<=k[1]);
+  else if(curKB!=="全部")L=L.filter(k=>k[2]===curKB);
+  $("kbList").innerHTML=L.map(kbCard).join("")||`<div class="card"><div class="empty"><b>这个分类下暂无条目</b></div></div>`;
+  // 本周重点（第2节）
+  const now=DATA.kb.filter(k=>g.w>=k[0]&&g.w<=k[1]).slice(0,6);
+  $("kbNow").innerHTML=now.map(kbCard).join("");
+}
+
+/* ═════════ 导航 / 模式 ═════════ */
+function buildNav(){
+  const sd=DATA.sections.map(([no,ti,an,ic])=>{
+    const subs=(DATA.subs[no]||[]).map(([sn,st,sa])=>
+      `<button class="sd-item sd-sub" data-go="${sa}"><span class="sd-no">${sn}</span><span class="sd-tx">${esc(st)}</span></button>`).join("");
+    return `<button class="sd-item" data-go="${an}" data-sec="${an}"><span class="sd-no">${no}</span>
+      <span class="sd-ico"><svg style="width:15px;height:15px;color:var(--ink2)"><use href="#${ic}"/></svg></span>
+      <span class="sd-tx">${esc(ti)}</span></button>${subs}`;
+  }).join("");
+  $("sdList").innerHTML=sd;
+  $("tocPop").innerHTML=DATA.sections.map(([no,ti,an])=>
+    `<button data-go="${an}"><span class="pno">${no}</span>${esc(ti)}</button>`).join("");
+  document.querySelectorAll("[data-go]").forEach(b=>{
+    if(b.closest(".rec"))return;
+    b.addEventListener("click",()=>{
+      const el=$(b.dataset.go);
+      if(el)el.scrollIntoView({behavior:"smooth",block:"start"});
+      closePops();
+    });
+  });
+}
+function closePops(){
+  ["tocPop","scrPop","scrim"].forEach(i=>$(i).hidden=true);
+  ["tocBtnL","tocBtnS","scrBtnL","scrBtnS"].forEach(i=>$(i).setAttribute("aria-expanded","false"));
+}
+function toggle(pop,btn){
+  const open=$(pop).hidden;closePops();
+  if(open){$(pop).hidden=false;$("scrim").hidden=false;$(btn).setAttribute("aria-expanded","true")}
+}
+function setMode(m){
+  root.dataset.mode=m;ls.set("mode",m);
+  const lbl=m==="lg"?"大屏":"小屏";
+  $("scrBtnL").innerHTML=lbl+' <span class="cv">▼</span>';
+  $("scrBtnS").innerHTML=lbl+' <span class="cv">▼</span>';
+  $("scrPop").querySelectorAll("[data-m]").forEach(b=>b.classList.toggle("on",b.dataset.m===m));
+  closePops();spy();
+}
+function spy(){
+  const secs=DATA.sections.map(s=>({an:s[2],ti:s[1],el:$(s[2])})).filter(s=>s.el);
+  const top=(root.dataset.mode==="lg"?90:76);
+  let cur=secs[0];
+  secs.forEach(s=>{if(s.el.getBoundingClientRect().top<=top+60)cur=s});
+  $("curL").textContent=cur.ti;$("curS").textContent=cur.ti;
+  document.querySelectorAll("#sdList .sd-item[data-sec]").forEach(b=>
+    b.setAttribute("aria-current",b.dataset.sec===cur.an));
+}
+
+/* ═════════ 动画开关 ═════════ */
+function initAnim(){
+  const PAUSE='<svg viewBox="0 0 12 12"><rect x="2" y="1.5" width="3" height="9" rx="1"/><rect x="7" y="1.5" width="3" height="9" rx="1"/></svg>';
+  const PLAY='<svg viewBox="0 0 12 12"><path d="M3 1.8 10 6l-7 4.2Z"/></svg>';
+  $("animBtn").onclick=()=>{
+    const off=root.dataset.anim!=="off";
+    root.dataset.anim=off?"off":"on";ls.set("anim",off?"off":"on");
+    $("animBtn").innerHTML=off?PLAY:PAUSE;
+    $("animBtn").setAttribute("aria-label",off?"播放动画":"暂停动画");
+  };
+  if(ls.get("anim","on")==="off"){root.dataset.anim="off";$("animBtn").innerHTML=PLAY;$("animBtn").setAttribute("aria-label","播放动画")}
+  document.querySelectorAll(".playbtn[data-fig]").forEach(b=>{
+    b.onclick=()=>{
+      const w=b.closest(".figwrap"),off=w.dataset.p!=="off";
+      w.dataset.p=off?"off":"on";b.innerHTML=off?PLAY:PAUSE;
+      b.setAttribute("aria-label",off?"播放动画":"暂停动画");
+    };
+  });
+}
+
+/* ═════════ 启动 ═════════ */
+function renderAll(){
+  drawClock();drawTL();drawCurve();drawBelly();drawPoses();drawCord();drawPlacenta();drawPlLog();drawDonut();drawToday();drawRecipes();drawFoods();
+  drawWater();drawWaterPlans();drawQuiz();drawAdvice();drawKB();
+}
+idxFoods();
+buildNav();
+setMode(ls.get("mode", (window.innerWidth>=900?"lg":"sm")));
+renderAll();
+initAnim();
+
+$("tocBtnL").onclick=()=>{ if(root.dataset.mode==="lg"){root.dataset.side=root.dataset.side==="off"?"on":"off";ls.set("side",root.dataset.side);} else toggle("tocPop","tocBtnL"); };
+$("tocBtnS").onclick=()=>toggle("tocPop","tocBtnS");
+$("scrBtnL").onclick=()=>toggle("scrPop","scrBtnL");
+$("scrBtnS").onclick=()=>toggle("scrPop","scrBtnS");
+$("scrim").onclick=closePops;
+$("scrPop").querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+$("shuffle").onclick=()=>{seed++;drawToday()};
+$("fSearch").addEventListener("input",e=>{fq=e.target.value;drawFoods()});
+$("qReset").onclick=()=>{ans={};ls.set("quiz",ans);drawQuiz();drawAdvice()};
+$("plAdd").onclick=()=>{const wk=$("plWk").value.trim()||(()=>{const g=gest(bjToday());return g.w+"周+"+g.d+"天"})();const mm=parseFloat($("plMm").value);if(isNaN(mm)||mm<0)return;const note=$("plNote").value.trim();const L=ls.get("pl_logs",[]);L.unshift({wk,mm,note});ls.set("pl_logs",L);$("plWk").value="";$("plMm").value="";$("plNote").value="";drawPlLog();};
+root.dataset.side=ls.get("side","on");
+addEventListener("scroll",()=>{clearTimeout(window._sp);window._sp=setTimeout(spy,60)},{passive:true});
+addEventListener("keydown",e=>{if(e.key==="Escape")closePops()});
+/* 跨零点自动更新孕周 */
+setInterval(()=>{const d=fmtYMD(bjToday());if(d!==window._day){window._day=d;drawClock();drawTL();drawCurve();drawBelly();drawWater();drawKB()}},60000);
+window._day=fmtYMD(bjToday());
+
+</script>
+<script>
+"use strict";
+/* ══════════════════════════════════════════════════════════
+   App 外壳：顶部栏 / 底部标签栏 / 更多面板 / AI 助手 / 备份 / PWA
+   发布新版本：改 APP_VERSION + 在 CHANGELOG 顶部加一行 + 把 sw.js 的 VERSION 改成同一个号
+   ══════════════════════════════════════════════════════════ */
+const APP_VERSION="1.0.0";
+const CHANGELOG=[
+  ["1.0.0","2026-12-07","做成可安装到主屏幕的 App：底部标签栏、右上角喝水快记、AI 孕期助手、数据备份、联网自动更新。"]
+];
+
+/* ───────── 通用 ───────── */
+const ico=id=>`<svg aria-hidden="true"><use href="#${id}"/></svg>`;
+let _tt;
+function toast(msg,btn,fn,ms){
+  const t=$("toast");
+  t.innerHTML=`<span>${msg}</span>`+(btn?`<button type="button">${esc(btn)}</button>`:"");
+  t.hidden=false;
+  if(btn)t.querySelector("button").onclick=()=>{t.hidden=true;fn&&fn()};
+  clearTimeout(_tt);_tt=setTimeout(()=>{t.hidden=true},ms||(btn?9000:2600));
+}
+function openDetailsFor(el){const d=el.tagName==="DETAILS"?el:el.closest("details");if(d)d.open=true}
+function goTo(id){
+  const el=$(id);if(!el)return;
+  openDetailsFor(el);
+  requestAnimationFrame(()=>el.scrollIntoView({behavior:"smooth",block:"start"}));
+}
+/* 侧栏/目录跳到折叠块时先展开（捕获阶段先于原有滚动） */
+document.querySelectorAll("#sdList [data-go],#tocPop [data-go]").forEach(b=>
+  b.addEventListener("click",()=>{const el=$(b.dataset.go);if(el)openDetailsFor(el)},true));
+
+/* ───────── 底部标签栏 ───────── */
+const TABS=[
+  {k:"home",lbl:"首页",ic:"i-home",go:"s1",secs:["s1","s2"]},
+  {k:"care",lbl:"护航",ic:"i-shield",go:"s3",secs:["s3","s4"]},
+  {k:"ai",lbl:"AI 助手",ic:"i-chat",go:"s11",secs:["s11"],ai:true},
+  {k:"food",lbl:"吃喝",ic:"i-bowl",go:"s5",secs:["s5","s6","s7","s8"]},
+  {k:"more",lbl:"更多",ic:"i-more",secs:["s9","s10"]}
+];
+function buildTabs(){
+  $("tabbar").innerHTML=TABS.map(t=>
+    `<button class="tab${t.ai?" tab-ai":""}" data-tab="${t.k}" aria-current="false"><span class="tab-ic">${ico(t.ic)}</span><span>${t.lbl}</span></button>`).join("");
+  $("tabbar").querySelectorAll(".tab").forEach(b=>b.onclick=()=>{
+    const t=TABS.find(x=>x.k===b.dataset.tab);
+    if(t.k==="more"){openSheet();return}
+    closePops();goTo(t.go);
+  });
+}
+function curSecId(){
+  const top=(root.dataset.mode==="lg"?90:76);
+  let cur="s1";
+  DATA.sections.forEach(s=>{const el=$(s[2]);if(el&&el.getBoundingClientRect().top<=top+60)cur=s[2]});
+  return cur;
+}
+const _spy0=spy;
+spy=function(){
+  _spy0();
+  const id=curSecId(),sec=DATA.sections.find(s=>s[2]===id);
+  if(sec)$("apCur").textContent=sec[1];
+  const sheetOn=$("moreSheet").classList.contains("on");
+  $("tabbar").querySelectorAll(".tab").forEach(b=>{
+    const t=TABS.find(x=>x.k===b.dataset.tab);
+    b.setAttribute("aria-current",sheetOn?String(t.k==="more"):String(t.secs.includes(id)));
+  });
+};
+
+/* ───────── 顶部栏：孕周胶囊 + 喝水快记 ───────── */
+function drawTop(){
+  const t=bjToday(),g=gest(t),left=Math.max(0,Math.round((EDD-t)/86400000));
+  $("apWk").innerHTML=`${g.w}<small>周</small>+${g.d}<small>天</small>`;
+  $("apSub").textContent=`孕期日记 · 距预产期 ${left} 天`;
+  updTopWater();
+}
+function waterTot(){return waterState().reduce((a,b)=>a+b[1],0)}
+function updTopWater(){
+  const tot=waterTot();
+  $("apWater").innerHTML=ico("i-water")+`<span>${tot}</span>`;
+  $("apWater").setAttribute("aria-label",`喝水快记，今日已喝 ${tot} 毫升`);
+}
+const _drawWater0=drawWater;
+drawWater=function(){_drawWater0();updTopWater();if(!$("waterPop").hidden)drawWaterPop()};
+function drawWaterPop(){
+  const log=waterState(),tot=waterTot(),pct=Math.min(100,Math.round(tot/1700*100));
+  const last=log.length?log[log.length-1]:null;
+  $("waterPop").innerHTML=`<div class="wp-h"><b>今日饮水</b><span>${tot} / 1700 mL · ${pct}%</span></div>
+    <div class="pl-bar" style="height:8px"><div class="pl-fill" style="width:${pct}%;background:var(--sky)"></div></div>
+    <div class="chips" style="margin-top:11px">${QK.map((q,i)=>`<button class="chip" data-wq="${i}">+${q[1]} ${esc(q[0])}</button>`).join("")}</div>
+    <div class="wp-f"><button class="btn ghost sm" data-wundo ${last?"":"disabled"}>${last?`撤销 ${esc(last[0])} ${last[1]}`:"暂无记录"}</button>
+      <button class="btn ghost sm" data-wgo>喝水花样 ›</button></div>`;
+  $("waterPop").querySelectorAll("[data-wq]").forEach(b=>b.onclick=()=>{
+    const q=QK[+b.dataset.wq],l=waterState();l.push([q[0],q[1]]);ls.set("w"+fmtYMD(bjToday()),l);drawWater();
+    const ab=$("apWater");ab.classList.remove("bump");void ab.offsetWidth;ab.classList.add("bump");
+  });
+  const u=$("waterPop").querySelector("[data-wundo]");
+  if(u)u.onclick=()=>{const l=waterState();l.pop();ls.set("w"+fmtYMD(bjToday()),l);drawWater()};
+  $("waterPop").querySelector("[data-wgo]").onclick=()=>{closePops();goTo("s8")};
+}
+const _closePops0=closePops;
+closePops=function(){_closePops0();$("waterPop").hidden=true;$("apWater").setAttribute("aria-expanded","false")};
+$("scrim").onclick=()=>closePops();
+$("apWater").onclick=()=>{
+  const open=$("waterPop").hidden;closePops();
+  if(open){drawWaterPop();$("waterPop").hidden=false;$("scrim").hidden=false;$("apWater").setAttribute("aria-expanded","true")}
+};
+$("apWk").onclick=()=>{closePops();goTo("s1")};
+
+/* ───────── 更多面板 ───────── */
+const MORE=[
+  ["s2","本周重点","i-veg"],["s3b","舒适睡姿","i-moon"],["s4b","动作红绿灯","i-shield"],["s4c","胎盘记录","i-clock"],
+  ["s6","孕期食谱","i-pot"],["s7","食材库","i-fruit"],["s8","喝水花样","i-water"],["s9","孕期问卷","i-mix"],
+  ["s9b","问卷建议","i-lemon"],["s10","知识库","i-book"],["s11b","AI 设置","i-gear"],["s11c","备份与版本","i-download"]
+];
+function drawSheet(){
+  const m=root.dataset.mode,anim=root.dataset.anim!=="off";
+  $("moreSheet").innerHTML=`<div class="sh-grab"></div>
+    <div class="sh-h">全部功能</div>
+    <div class="sh-grid">${MORE.map(([id,t,ic])=>`<button class="sh-it" data-mgo="${id}"><span class="sh-ic">${ico(ic)}</span>${t}</button>`).join("")}</div>
+    <div class="sh-h">显示与更新</div>
+    <div class="sh-rows">
+      <div class="sh-row"><span class="sp">屏幕模式<small>手机用小屏；iPad / 电脑可切大屏</small></span>
+        <span class="seg"><button data-mm="sm" aria-pressed="${m==="sm"}">小屏</button><button data-mm="lg" aria-pressed="${m==="lg"}">大屏</button></span></div>
+      <div class="sh-row"><span class="sp">动画效果<small>关掉更省电</small></span>
+        <span class="seg"><button data-ma="on" aria-pressed="${anim}">开</button><button data-ma="off" aria-pressed="${!anim}">关</button></span></div>
+      <div class="sh-row"><span class="sp">版本 v${APP_VERSION}<small>联网打开会自动拿到最新版</small></span>
+        <button class="btn ghost sm" data-mupd>${ico("i-refresh").replace("<svg","<svg style=\"width:14px;height:14px\"")}检查更新</button></div>
+    </div>`;
+  $("moreSheet").querySelectorAll("[data-mgo]").forEach(b=>b.onclick=()=>{closeSheet();goTo(b.dataset.mgo)});
+  $("moreSheet").querySelectorAll("[data-mm]").forEach(b=>b.onclick=()=>{setMode(b.dataset.mm);drawSheet()});
+  $("moreSheet").querySelectorAll("[data-ma]").forEach(b=>b.onclick=()=>{
+    if((b.dataset.ma==="off")!==(root.dataset.anim==="off"))$("animBtn").click();drawSheet()});
+  $("moreSheet").querySelector("[data-mupd]").onclick=()=>{closeSheet();checkUpdate()};
+}
+function openSheet(){closePops();drawSheet();$("sheetScrim").hidden=false;
+  requestAnimationFrame(()=>{$("moreSheet").classList.add("on");spy()})}
+function closeSheet(){$("moreSheet").classList.remove("on");$("sheetScrim").hidden=true;spy()}
+$("sheetScrim").onclick=closeSheet;
+(()=>{ // 下滑关闭
+  let y0=null;const sh=$("moreSheet");
+  sh.addEventListener("touchstart",e=>{y0=sh.scrollTop<=0?e.touches[0].clientY:null},{passive:true});
+  sh.addEventListener("touchmove",e=>{if(y0!=null&&e.touches[0].clientY-y0>70){y0=null;closeSheet()}},{passive:true});
+})();
+addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet()});
+
+/* ═════════ AI 孕期助手 ═════════ */
+const AI_PRESETS={
+  deepseek:{base:"https://api.deepseek.com",model:"deepseek-flash",models:["deepseek-flash","deepseek-v4-pro"],keyLbl:"API Key（在 platform.deepseek.com 创建）",keyPh:"sk-…"},
+  proxy:{base:"",model:"",models:["deepseek-flash","qwen-plus","glm-4.6"],keyLbl:"访问口令（中转里设置的 ACCESS_TOKEN）",keyPh:"自己设定的一串口令"},
+  custom:{base:"",model:"",models:[],keyLbl:"API Key",keyPh:"服务商提供的 Key"}
+};
+const AI_DEFAULT_PROFILE="孕中期 B 超提示胎盘低置状态，正在随访复查；脐带绕颈一周；对葱敏感，饮食需要免葱（不吃小葱、大葱、洋葱、葱油）；已基本适应日常油烟。";
+const AI_SYS=`你是「孕期日记」App 里的孕期生活助手，对话对象是一位正在怀孕的女性。
+回答要求：
+1. 用简体中文，语气温和、像靠谱的朋友；先给一句结论，再给 2–5 条具体做法；适合手机阅读，用短段落和简短列表，不用表格，一般不超过 300 字。
+2. 你提供一般性的孕期科普和生活建议，不做诊断、不开药、不给药物剂量；涉及用药、检查报告解读或是否需要处理时，建议她问产科医生，可以帮她整理要问医生的问题。
+3. 只要提到以下任一情况，第一句话就明确建议立即就医或去急诊：阴道出血（尤其鲜红色、无痛性出血——她有胎盘低置）、1 小时内规律发紧≥4 次或持续发硬不放松、破水或流液、剧烈或持续腹痛、剧烈头痛伴视物模糊、胎动明显减少或异常、发热≥38℃、晕厥、呼吸困难、有伤害自己的念头。
+4. 饮食建议必须免葱（不含小葱、大葱、洋葱、葱油），并符合孕期食品安全：肉蛋海鲜全熟、不吃生食、不喝酒、避开高汞鱼、动物肝脏限量、咖啡因每天≤200 mg。
+5. 胎盘低置尚未确认长上去之前，活动建议遵循：不必绝对卧床；暂停性生活；避免深蹲、提重物、憋气用力、剧烈运动和颠簸；预防便秘。
+6. 情绪话题先共情再给具体可做的小事；如果低落持续两周以上或有伤害自己的念头，温和地建议尽快联系医生或身边信任的人。
+7. 不确定就说不确定，不编造数字、研究或指南条款。`;
+
+function aiCfg(){
+  const c=Object.assign({mode:"deepseek",base:AI_PRESETS.deepseek.base,model:AI_PRESETS.deepseek.model,key:"",ctx:true},ls.get("ai_cfg",{}));
+  return c;
+}
+function aiReady(c){return !!(c.base&&c.model&&c.key)}
+function aiEndpoint(base){
+  const b=String(base).trim().replace(/\/+$/,"");
+  return /\/chat\/completions$/.test(b)?b:b+"/chat/completions";
+}
+function aiContext(){
+  const t=bjToday(),g=gest(t),L=[];
+  L.push(`今天（北京时间）${fmtYMD(t)}，孕 ${g.w} 周 + ${g.d} 天（${g.w<14?"孕早期":g.w<28?"孕中期":"孕晚期"}），预产期 ${fmtYMD(EDD)}。`);
+  const prof=String(ls.get("ai_profile",AI_DEFAULT_PROFILE)||"").trim();
+  if(prof)L.push("已知情况："+prof);
+  const pl=ls.get("pl_logs",[]);
+  if(pl.length)L.push("胎盘下缘距宫颈内口记录（新→旧）："+pl.slice(0,4).map(r=>`${r.wk} ${r.mm} mm${r.note?"（"+r.note+"）":""}`).join("；"));
+  L.push(`今天已记录饮水 ${waterTot()} mL（目标 1700 mL）。`);
+  const qa=DATA.quiz.filter(q=>ans[q[0]]!=null).map(q=>`${q[1].replace(/[？?].*$/,"")}：${q[2][ans[q[0]]][0]}`);
+  if(qa.length)L.push("她最近的问卷回答："+qa.join("；"));
+  return L.join("\n");
+}
+function md(s){
+  const inl=t=>t.replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/`([^`]+)`/g,"<code>$1</code>");
+  let h="",ul=false,ol=false;
+  const close=()=>{if(ul){h+="</ul>";ul=false}if(ol){h+="</ol>";ol=false}};
+  esc(s).split("\n").forEach(raw=>{
+    const l=raw.replace(/\s+$/,"");let m;
+    if((m=l.match(/^\s*[-*•·]\s+(.*)/))){if(ol)close();if(!ul){h+="<ul>";ul=true}h+="<li>"+inl(m[1])+"</li>";return}
+    if((m=l.match(/^\s*\d+[.)、．]\s*(.*)/))){if(ul)close();if(!ol){h+="<ol>";ol=true}h+="<li>"+inl(m[1])+"</li>";return}
+    close();
+    if(!l.trim()||/^\s*(-{3,}|\*{3,}|_{3,})\s*$/.test(l))return;
+    if((m=l.match(/^#{1,6}\s+(.*)/))){h+="<h4>"+inl(m[1])+"</h4>";return}
+    h+="<p>"+inl(l.replace(/^>\s?/,""))+"</p>";
+  });
+  close();return h;
+}
+const AI_QUICK=["今天三餐怎么安排？（免葱）","肚子有点发紧，正常吗？","帮我解读一下问卷结果","这周产检要注意什么？","胎盘低置能做哪些运动？","晚上睡不好怎么办？","便秘了怎么办？"];
+let aiBusy=false,aiCtrl=null,aiLive=null;
+const aiHist=()=>ls.get("ai_chat",[]);
+const aiSaveHist=h=>ls.set("ai_chat",h.slice(-40));
+function aiStatus(){
+  const c=aiCfg(),el=$("aiState");
+  if(!navigator.onLine){el.className="pill p-coral";el.textContent="离线";}
+  else if(!aiReady(c)){el.className="pill p-butter";el.textContent="未设置";}
+  else{el.className="pill p-mint";el.textContent="已就绪 · "+c.model;}
+  $("aiCfgSub").textContent=aiReady(c)?`已设置 · ${c.model}`:"首次使用需填写";
+}
+function drawAiLog(){
+  const h=aiHist(),c=aiCfg();
+  let s="";
+  if(!h.length){
+    s=`<div class="ai-hello"><b>你好呀 👋</b> 我会结合你现在的孕周、胎盘低置和免葱饮食来回答。可以点下面的常见问题，或者直接打字问。${aiReady(c)?"":`<br><b>第一次用：</b>请先到「11.2 AI 接口设置」填好 Key。 <button class="btn ghost sm" data-aiset style="margin-top:6px">去设置</button>`}</div>`;
+  }
+  s+=h.map(m=>m.r==="user"?`<div class="msg u">${esc(m.c)}</div>`
+    :m.r==="err"?`<div class="msg err">${esc(m.c)}</div>`
+    :`<div class="msg a">${md(m.c)}</div>`).join("");
+  if(aiLive!=null)s+=`<div class="msg a" id="aiLiveB">${aiLive.text?md(aiLive.text):`<span class="dots"><i></i><i></i><i></i></span>${aiLive.think?` <span class="tiny">思考中…</span>`:""}`}</div>`;
+  $("aiLog").innerHTML=s;
+  const go=$("aiLog").querySelector("[data-aiset]");if(go)go.onclick=()=>goTo("s11b");
+  $("aiLog").scrollTop=$("aiLog").scrollHeight;
+}
+function aiSetBusy(b){
+  aiBusy=b;
+  $("aiSend").innerHTML=ico(b?"i-stop":"i-send");
+  $("aiSend").setAttribute("aria-label",b?"停止":"发送");
+}
+async function aiErr(res){
+  let m="";
+  try{const j=await res.json();m=(j.error&&(j.error.message||j.error))||j.message||""}catch(e){}
+  const map={400:"请求格式不被接受（常见于模型名称填错）",401:"密钥或口令不对，请到 11.2 检查",402:"账户余额不足，请到服务商后台充值",403:"没有权限（口令不对或来源网站未被中转允许）",404:"接口地址或模型名称不对",429:"请求太频繁或额度用完了，稍等一会儿再试"};
+  const base=map[res.status]||(res.status>=500?"服务商暂时繁忙，稍后再试":"请求失败");
+  return `${base}（${res.status}${m?"："+String(m).slice(0,120):""}）`;
+}
+const NET_ERR="连不上 AI 接口。可能原因：① 网络不通；② 该服务商不允许网页直接调用（跨域限制，如通义千问/百炼），请改用「自建中转」；③ 接口地址填错。";
+async function aiCall(cfg,messages,onDelta,signal,maxTokens){
+  const res=await fetch(aiEndpoint(cfg.base),{method:"POST",signal,
+    headers:{"Content-Type":"application/json","Authorization":"Bearer "+cfg.key},
+    body:JSON.stringify({model:cfg.model,messages,stream:!!onDelta,temperature:0.6,max_tokens:maxTokens||1500})});
+  if(!res.ok)throw new Error(await aiErr(res));
+  const ct=res.headers.get("content-type")||"";
+  if(!onDelta)onDelta=()=>{};
+  if(!res.body||!/event-stream/.test(ct)){
+    const j=await res.json();const msg=j.choices&&j.choices[0]&&j.choices[0].message||{};
+    const txt=msg.content||"";if(onDelta&&txt)onDelta(txt,false);return txt||(msg.reasoning_content?"（模型只返回了思考过程）":"");
+  }
+  const rd=res.body.getReader(),dec=new TextDecoder();let buf="",out="";
+  for(;;){
+    const {done,value}=await rd.read();if(done)break;
+    buf+=dec.decode(value,{stream:true});
+    let i;
+    while((i=buf.indexOf("\n"))>=0){
+      const line=buf.slice(0,i).trim();buf=buf.slice(i+1);
+      if(!line.startsWith("data:"))continue;
+      const d=line.slice(5).trim();if(!d||d==="[DONE]")continue;
+      let j;try{j=JSON.parse(d)}catch(e){continue}
+      if(j.error)throw new Error(String(j.error.message||j.error));
+      const dl=j.choices&&j.choices[0]&&j.choices[0].delta||{};
+      if(dl.content){out+=dl.content;onDelta(dl.content,false)}
+      else if(dl.reasoning_content)onDelta("",true);
+    }
+  }
+  return out;
+}
+async function aiSend(text){
+  text=String(text||"").trim();
+  if(aiBusy){if(aiCtrl)aiCtrl.abort();return}
+  if(!text)return;
+  const cfg=aiCfg();
+  if(!aiReady(cfg)){toast("先填好 AI 接口和 Key","去设置",()=>goTo("s11b"));goTo("s11b");return}
+  const h=aiHist();h.push({r:"user",c:text});aiSaveHist(h);
+  $("aiText").value="";grow();
+  if(!navigator.onLine){h.push({r:"err",c:"现在是离线状态，联网后再问哦。"});aiSaveHist(h);drawAiLog();return}
+  const sys=AI_SYS+($("aiCtx").checked?"\n\n【她的 App 数据（可能不完整，仅供参考）】\n"+aiContext():"");
+  const msgs=[{role:"system",content:sys}].concat(h.filter(m=>m.r!=="err").slice(-12).map(m=>({role:m.r==="user"?"user":"assistant",content:m.c})));
+  aiLive={text:"",think:false};aiSetBusy(true);drawAiLog();
+  aiCtrl=new AbortController();
+  let raf=0;
+  const paint=()=>{raf=0;const b=$("aiLiveB");if(b){b.innerHTML=aiLive.text?md(aiLive.text):`<span class="dots"><i></i><i></i><i></i></span>${aiLive.think?` <span class="tiny">思考中…</span>`:""}`;$("aiLog").scrollTop=$("aiLog").scrollHeight}};
+  try{
+    await aiCall(cfg,msgs,(d,think)=>{if(d)aiLive.text+=d;if(think)aiLive.think=true;if(!raf)raf=requestAnimationFrame(paint)},aiCtrl.signal);
+    const h2=aiHist();h2.push({r:"a",c:aiLive.text||"（没有收到回复内容，请再试一次）"});aiSaveHist(h2);
+  }catch(e){
+    const h2=aiHist();
+    if(e.name==="AbortError"){if(aiLive.text)h2.push({r:"a",c:aiLive.text+"\n\n（已停止）"})}
+    else{if(aiLive.text)h2.push({r:"a",c:aiLive.text});h2.push({r:"err",c:e instanceof TypeError?NET_ERR:String(e.message||e)})}
+    aiSaveHist(h2);
+  }finally{aiLive=null;aiCtrl=null;aiSetBusy(false);drawAiLog();aiStatus()}
+}
+function grow(){const t=$("aiText");t.style.height="auto";t.style.height=Math.min(132,t.scrollHeight)+"px"}
+
+function fillCfgForm(){
+  const c=aiCfg();
+  $("aiMode").value=c.mode;$("aiBase").value=c.base;$("aiModel").value=c.model;$("aiKey").value=c.key;$("aiCtx").checked=c.ctx!==false;
+  presetUI(c.mode);
+}
+function presetUI(mode){
+  const p=AI_PRESETS[mode]||AI_PRESETS.custom;
+  $("aiKeyLbl").textContent=p.keyLbl;$("aiKey").placeholder=p.keyPh;
+  $("aiBase").placeholder=mode==="proxy"?"https://ai.你的域名.com/v1":mode==="deepseek"?"https://api.deepseek.com":"https://…/v1";
+  $("aiModels").innerHTML=p.models.map(m=>`<option value="${esc(m)}">`).join("");
+}
+function readCfgForm(){
+  return {mode:$("aiMode").value,base:$("aiBase").value.trim(),model:$("aiModel").value.trim(),key:$("aiKey").value.trim(),ctx:$("aiCtx").checked};
+}
+$("aiMode").onchange=()=>{
+  const m=$("aiMode").value,p=AI_PRESETS[m];
+  if(m==="deepseek"){$("aiBase").value=p.base;$("aiModel").value=p.model}
+  else{if($("aiBase").value.includes("api.deepseek.com"))$("aiBase").value="";}
+  presetUI(m);
+};
+$("aiEye").onclick=()=>{const k=$("aiKey");const show=k.type==="password";k.type=show?"text":"password";$("aiEye").textContent=show?"隐藏":"显示"};
+$("aiSave").onclick=()=>{ls.set("ai_cfg",readCfgForm());aiStatus();drawAiLog();toast("已保存，只存在这台设备上")};
+$("aiTest").onclick=async()=>{
+  const c=readCfgForm(),out=$("aiTestOut");
+  if(!aiReady(c)){out.innerHTML=`<div class="flag warn"><div>接口地址、模型名称、Key 都要填。</div></div>`;return}
+  out.innerHTML=`<div class="flag info"><div>正在连接 ${esc(aiEndpoint(c.base))} …</div></div>`;
+  const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),20000);
+  try{
+    const r=await aiCall(c,[{role:"user",content:"请只回复：连接成功"}],null,ctl.signal,20);
+    ls.set("ai_cfg",c);aiStatus();drawAiLog();
+    out.innerHTML=`<div class="flag ok"><div><b>连接成功，已自动保存</b>模型 ${esc(c.model)} 回复：「${esc(String(r).slice(0,40))}」</div></div>`;
+  }catch(e){
+    out.innerHTML=`<div class="flag crit"><div><b>连接失败</b>${esc(e.name==="AbortError"?"20 秒没有响应，请检查网络或接口地址。":e instanceof TypeError?NET_ERR:e.message)}</div></div>`;
+  }finally{clearTimeout(tm)}
+};
+$("aiCtx").onchange=()=>{const c=aiCfg();c.ctx=$("aiCtx").checked;ls.set("ai_cfg",c)};
+$("aiSend").onclick=()=>aiSend($("aiText").value);
+$("aiText").addEventListener("input",grow);
+$("aiText").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing&&matchMedia("(pointer:fine)").matches){e.preventDefault();aiSend($("aiText").value)}});
+$("aiClear").onclick=()=>{if(aiBusy)return;if(!aiHist().length)return;if(confirm("清空全部 AI 对话？")){aiSaveHist([]);drawAiLog()}};
+$("aiQuick").innerHTML=AI_QUICK.map(q=>`<button class="chip">${esc(q)}</button>`).join("");
+$("aiQuick").querySelectorAll(".chip").forEach(b=>b.onclick=()=>aiSend(b.textContent));
+
+/* ───────── 我的情况 / 备份 / 版本 ───────── */
+$("aiProfile").value=ls.get("ai_profile",AI_DEFAULT_PROFILE);
+$("profSave").onclick=()=>{ls.set("ai_profile",$("aiProfile").value.trim());toast("已保存，AI 之后会参考")};
+$("profReset").onclick=()=>{$("aiProfile").value=AI_DEFAULT_PROFILE;ls.set("ai_profile",AI_DEFAULT_PROFILE);toast("已恢复默认")};
+
+function exportData(){
+  const o={app:"pk-diary",ver:APP_VERSION,at:new Date().toISOString(),data:{}};
+  for(let i=0;i<localStorage.length;i++){
+    const k=localStorage.key(i);if(!k||!k.startsWith(LS))continue;
+    let v=localStorage.getItem(k);
+    if(k===LS+"ai_cfg"){try{const c=JSON.parse(v);delete c.key;v=JSON.stringify(c)}catch(e){continue}}
+    o.data[k]=v;
+  }
+  const name=`孕期日记备份-${fmtYMD(bjToday())}.json`;
+  const blob=new Blob([JSON.stringify(o,null,1)],{type:"application/json"});
+  try{
+    const f=new File([blob],name,{type:"application/json"});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:name}).catch(()=>{});return}
+  }catch(e){}
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast("备份已导出："+name);
+}
+$("bkExport").onclick=exportData;
+$("bkImport").onclick=()=>$("bkFile").click();
+$("bkFile").onchange=async e=>{
+  const f=e.target.files&&e.target.files[0];e.target.value="";if(!f)return;
+  try{
+    const o=JSON.parse(await f.text());
+    if(o.app!=="pk-diary"||!o.data)throw new Error("不是孕期日记的备份文件");
+    const n=Object.keys(o.data).length;
+    if(!confirm(`备份时间 ${String(o.at||"").slice(0,10)}，共 ${n} 项。导入会覆盖当前同名记录（API Key 保留不变），继续？`))return;
+    const keep=aiCfg().key;
+    Object.entries(o.data).forEach(([k,v])=>{if(k.startsWith(LS))localStorage.setItem(k,v)});
+    if(keep){const c=aiCfg();c.key=keep;ls.set("ai_cfg",c)}
+    toast("导入完成，正在刷新…");setTimeout(()=>location.reload(),800);
+  }catch(err){toast("导入失败："+esc(err.message||err))}
+};
+$("verNow").textContent="当前版本 v"+APP_VERSION;
+$("verList").innerHTML=CHANGELOG.map(([v,d,t])=>`<div><b>v${esc(v)}</b> · ${esc(d)}<br>${esc(t)}</div>`).join("");
+let swReg=null;
+async function checkUpdate(){
+  if(!navigator.onLine){toast("现在离线，联网后再检查");return}
+  try{
+    if(swReg)swReg.update().catch(()=>{});
+    const txt=await (await fetch("./index.html?t="+Date.now(),{cache:"no-store"})).text();
+    const m=txt.match(/const APP_VERSION="([^"]+)"/),v=m&&m[1];
+    if(v&&v!==APP_VERSION)toast(`发现新版本 v${esc(v)}`,"立即刷新",()=>location.reload(),15000);
+    else toast(`已是最新版本 v${APP_VERSION}`);
+  }catch(e){toast("检查失败，稍后再试")}
+}
+$("verCheck").onclick=checkUpdate;
+
+/* ───────── PWA：注册 Service Worker / 版本提示 / 持久存储 ───────── */
+if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){
+  navigator.serviceWorker.register("./sw.js").then(r=>{swReg=r}).catch(()=>{});
+  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&swReg)swReg.update().catch(()=>{})});
+}
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+(()=>{
+  const seen=ls.get("seen_ver",null);
+  if(seen&&seen!==APP_VERSION){const c=CHANGELOG.find(x=>x[0]===APP_VERSION);
+    setTimeout(()=>toast(`已更新到 v${APP_VERSION}${c?"："+esc(c[2]):""}`,"知道了",null,12000),900)}
+  ls.set("seen_ver",APP_VERSION);
+})();
+addEventListener("online",aiStatus);addEventListener("offline",aiStatus);
+/* 回到前台时刷新孕周（iOS 主屏 App 不会自动重载） */
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){const d=fmtYMD(bjToday());if(d!==window._day){window._day=d;renderAll()}drawTop()}});
+
+/* ───────── 启动 ───────── */
+buildTabs();drawTop();fillCfgForm();aiStatus();drawAiLog();spy();
+setInterval(drawTop,60000);
+</script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+# 孕期日记 · 网页 App（PWA）
+
+可以添加到 iPhone 主屏幕、像 App 一样全屏打开；离线可用；联网时可以接大模型 AI；改完文件上传到 GitHub，她那边下次联网打开就是新版。
+
+## 文件结构
+
+| 文件 | 作用 |
+|---|---|
+| `index.html` | App 本体（全部内容、样式、脚本都在这一个文件里） |
+| `manifest.webmanifest` | App 名称、图标、全屏显示方式 |
+| `sw.js` | Service Worker：离线缓存 + 自动更新 |
+| `icons/` | 主屏幕图标（iOS 用 `apple-touch-icon.png`） |
+| `.nojekyll` | 让 GitHub Pages 原样发布文件 |
+| `worker/ai-proxy.js` | （可选）AI 中转，Cloudflare Worker 用 |
+
+## 一、第一次部署（只用网页版 GitHub，约 5 分钟）
+
+1. 登录 GitHub → 右上角 **+** → **New repository**，名字填 `Pregnancy-Journal`，选 **Public**，点 **Create repository**。
+2. 在新仓库页面点 **uploading an existing file**，把本文件夹里的**所有文件和文件夹**拖进去（包括 `icons`、`worker` 文件夹和 `.nojekyll`；电脑上看不到 `.nojekyll` 也没关系，可以不传）→ **Commit changes**。
+3. 仓库 **Settings → Pages** → Source 选 **Deploy from a branch** → Branch 选 `main`、目录 `/ (root)` → **Save**。
+4. 等 1–2 分钟，地址是：`https://你的用户名.github.io/Pregnancy-Journal/`
+
+## 二、在她的 iPhone 上安装
+
+1. 用 **Safari** 打开上面的地址（微信里打开不行，要先「在 Safari 中打开」）。
+2. 点底部 **分享** 按钮 → **添加到主屏幕**（iOS 26 里确认「作为网页 App 打开」是开着的）→ 添加。
+3. 以后从桌面图标打开。
+
+> ⚠️ iOS 里「Safari 打开的网页」和「主屏幕 App」的数据是**分开存**的。之前在 Safari 里记的数据，要先在 Safari 里点「更多 → 备份与版本 → 导出备份」，再到主屏幕 App 里「导入备份」。
+
+## 三、设置 AI（二选一）
+
+### 方案 A：DeepSeek 直连（推荐先用这个）
+1. 在 [platform.deepseek.com](https://platform.deepseek.com) 注册 → 充少量余额 → **API Keys** 创建一个 Key。
+2. App 里：底部 **AI 助手** → **11.2 AI 接口设置** → 接入方式选「DeepSeek 官方」→ 粘贴 Key → **测试连接**。
+3. Key 只存在她这台手机里，不会进 GitHub。
+
+### 方案 B：自建中转（要藏 Key，或想用通义千问 / 智谱 / Kimi）
+1. 注册 Cloudflare → **Workers 和 Pages → 创建 Worker** → 把 `worker/ai-proxy.js` 的内容粘进去 → 部署。
+2. Worker **设置 → 变量和机密**：
+   - `UPSTREAM_URL`：例 `https://api.deepseek.com` 或 `https://dashscope.aliyuncs.com/compatible-mode/v1`
+   - `UPSTREAM_KEY`（机密）：上游的真实 Key
+   - `ACCESS_TOKEN`（机密）：自己编一串口令
+   - `ALLOWED_ORIGINS`：`https://你的用户名.github.io`
+3. **建议绑定自己的域名**（`workers.dev` 在国内经常连不上）。
+4. App 里：接入方式选「自建中转」，接口地址填 `https://你的中转域名/v1`，Key 填 `ACCESS_TOKEN`，模型填上游的模型名。
+
+## 四、以后怎么更新
+
+1. 改 `index.html`（可以继续让 Claude 改）。
+2. **三处版本号改成同一个新号**（例如 `1.0.0` → `1.1.0`）：
+   - `index.html` 里的 `const APP_VERSION="…"`
+   - `index.html` 里 `CHANGELOG` 顶部加一行更新说明（她打开后会弹出这句话）
+   - `sw.js` 第一行的 `const VERSION = "…"`
+3. GitHub 仓库里 **Add file → Upload files**，上传改过的文件覆盖 → Commit。
+4. 1–2 分钟后生效。她联网打开 App 就是新版；也可以点「更多 → 检查更新」。
+
+## 五、隐私提醒
+
+- 免费 GitHub Pages 必须是公开仓库，**知道网址的人都能看到页面内容**（包括预产期、胎盘情况等）。页面已设置不让搜索引擎收录；网址别公开转发即可。
+- 喝水、问卷、胎盘记录、AI 对话都只存在她手机本地。
+- 用 AI 时，问题和勾选的孕期信息会发送给所选的大模型服务商。
