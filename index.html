@@ -517,7 +517,7 @@ input[type=password],input[type=url],input[type=search]{width:100%;background:va
 
 /* 今天 */
 .hero{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 12px 10px 8px}
-.hero svg{flex:none;width:108px;height:108px}
+.hero #miniRing{flex:none;width:108px;height:108px}
 .hero-tx{flex:1;min-width:0}
 .hero-wk{display:flex;align-items:baseline;color:var(--pink)}
 .hero-wk b{font-size:34px;line-height:1.1;font-weight:700}
@@ -549,7 +549,7 @@ input[type=password],input[type=url],input[type=search]{width:100%;background:va
 .ti-dots{display:flex;gap:4px;align-items:center}
 .ti-dots i{width:11px;height:11px;border-radius:50%;background:var(--line)}
 .tipcard{padding:4px 14px}
-@media (max-height:900px){.hero{padding:6px 12px 6px 6px}.hero svg{width:92px;height:92px}.hero-wk b{font-size:30px}.tile{padding:9px 11px;gap:4px}.tip-r{padding:7px 0}.h-head{margin-top:12px!important}#vHome>*+*{margin-top:9px}.tip-r[data-tip="ai"]{display:none}}
+@media (max-height:900px){.hero{padding:6px 12px 6px 6px}.hero #miniRing{width:92px;height:92px}.hero-wk b{font-size:30px}.tile{padding:9px 11px;gap:4px}.tip-r{padding:7px 0}.h-head{margin-top:12px!important}#vHome>*+*{margin-top:9px}.tip-r[data-tip="ai"]{display:none}}
 .tip-r{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 0;font-size:12.5px;color:var(--ink2);line-height:1.5}
 .tip-r+.tip-r{border-top:1px solid var(--line)}
 .tip-r .ic{flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center}
@@ -1939,8 +1939,9 @@ window._day=fmtYMD(bjToday());
    App 外壳 v1.0.1：分页视图 / 今日概览与记录 / 医生小冰 / 小冰推荐菜 / 我的统计 / PWA
    发布新版本：改 APP_VERSION + CHANGELOG 顶部加一行 + sw.js 的 VERSION 改成同一个号
    ══════════════════════════════════════════════════════════ */
-const APP_VERSION="1.0.2";
+const APP_VERSION="1.0.3";
 const CHANGELOG=[
+  ["1.0.3","2026-12-07","修复：屏幕较矮的手机（如华为 Pura 70、部分 iPhone）首页箭头过大挤乱文字；安卓/鸿蒙选到 HEIF 照片时给出明确提示。"],
   ["1.0.2","2026-12-07","医生小冰：重写提示词，直接给判断、不再保守，也不再拿打卡记录当已知条件；可以发图片、PDF、Word 和文本（检查单拍照即可）；右上角图标一键开新对话，历史对话在头像侧栏；禁止误触放大，「…」里新增文字大小；编辑文字时底部栏不再被顶起。"],
   ["1.0.1","2026-12-07","改成分页 App：底部「今天 / 护航 / 医生小冰 / 吃喝 / 我」各自一页；首页一屏看孕周、产检和今日概览；新增饮食、运动、睡姿记录与统计；AI 改名「医生小冰」，会记住你说过的情况；吃喝里可以让小冰按忌口推荐菜、一步步教做；设置收进左上角头像。"],
   ["1.0.0","2026-12-07","做成可安装到主屏幕的 App：AI 助手、数据备份、联网自动更新。"]
@@ -2437,7 +2438,9 @@ const MAX_IMG=6,MAX_TXT=30000;
 const loadImg=src=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error("这张图片读不出来"));i.src=src});
 function toJpeg(src,w,h,max,q){const s=Math.min(1,max/Math.max(w,h)),c=document.createElement("canvas");c.width=Math.max(1,Math.round(w*s));c.height=Math.max(1,Math.round(h*s));
   const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(src,0,0,c.width,c.height);return c.toDataURL("image/jpeg",q)}
-async function imgFile(file){const u=URL.createObjectURL(file);try{const i=await loadImg(u);return toJpeg(i,i.naturalWidth,i.naturalHeight,1600,.85)}finally{URL.revokeObjectURL(u)}}
+async function imgFile(file){const u=URL.createObjectURL(file);try{const i=await loadImg(u);return toJpeg(i,i.naturalWidth,i.naturalHeight,1600,.85)}
+  catch(e){if(/\.(heic|heif)$/i.test(file.name)||/hei[cf]/i.test(file.type))throw new Error("这张是 HEIF/HEIC 格式照片，这个浏览器读不出来：截个屏再发，或把相机格式改成 JPG");throw e}
+  finally{URL.revokeObjectURL(u)}}
 async function thumbOf(dataURL){const i=await loadImg(dataURL);return toJpeg(i,i.naturalWidth,i.naturalHeight,180,.72)}
 let pdfjsP=null;
 function loadPdfjs(){return pdfjsP||(pdfjsP=import(new URL("vendor/pdfjs/pdf.min.mjs",location.href).href).then(m=>{m.GlobalWorkerOptions.workerSrc=new URL("vendor/pdfjs/pdf.worker.min.mjs",location.href).href;return m}).catch(e=>{pdfjsP=null;throw new Error("PDF 解析组件加载失败，请联网后再试")}))}
