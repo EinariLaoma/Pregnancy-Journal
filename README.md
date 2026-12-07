@@ -26,13 +26,13 @@
 2. 点底部 **分享** 按钮 → **添加到主屏幕**（iOS 26 里确认「作为网页 App 打开」是开着的）→ 添加。
 3. 以后从桌面图标打开。
 
-> ⚠️ iOS 里「Safari 打开的网页」和「主屏幕 App」的数据是**分开存**的。之前在 Safari 里记的数据，要先在 Safari 里点「更多 → 备份与版本 → 导出备份」，再到主屏幕 App 里「导入备份」。
+> ⚠️ iOS 里「Safari 打开的网页」和「主屏幕 App」的数据是**分开存**的。之前在 Safari 里记的数据，要先在 Safari 里点「左上角头像 → 数据备份 → 导出备份」，再到主屏幕 App 里「导入备份」。
 
 ## 三、设置 AI（二选一）
 
 ### 方案 A：DeepSeek 直连（推荐先用这个）
 1. 在 [platform.deepseek.com](https://platform.deepseek.com) 注册 → 充少量余额 → **API Keys** 创建一个 Key。
-2. App 里：底部 **AI 助手** → **11.2 AI 接口设置** → 接入方式选「DeepSeek 官方」→ 粘贴 Key → **测试连接**。
+2. App 里：点**左上角头像** → **小冰设置** → 接入方式选「DeepSeek 官方」→ 粘贴 Key → **测试连接**。
 3. Key 只存在她这台手机里，不会进 GitHub。
 
 ### 方案 B：自建中转（要藏 Key，或想用通义千问 / 智谱 / Kimi）
@@ -43,7 +43,7 @@
    - `ACCESS_TOKEN`（机密）：自己编一串口令
    - `ALLOWED_ORIGINS`：`https://你的用户名.github.io`
 3. **建议绑定自己的域名**（`workers.dev` 在国内经常连不上）。
-4. App 里：接入方式选「自建中转」，接口地址填 `https://你的中转域名/v1`，Key 填 `ACCESS_TOKEN`，模型填上游的模型名。
+4. App 里（左上角头像 → 小冰设置）：接入方式选「自建中转」，接口地址填 `https://你的中转域名/v1`，Key 填 `ACCESS_TOKEN`，模型填上游的模型名。
 
 ## 四、以后怎么更新
 
@@ -53,7 +53,7 @@
    - `index.html` 里 `CHANGELOG` 顶部加一行更新说明（她打开后会弹出这句话）
    - `sw.js` 第一行的 `const VERSION = "…"`
 3. GitHub 仓库里 **Add file → Upload files**，上传改过的文件覆盖 → Commit。
-4. 1–2 分钟后生效。她联网打开 App 就是新版；也可以点「更多 → 检查更新」。
+4. 1–2 分钟后生效。她联网打开 App 就是新版；也可以点右上角「… → 检查更新」。
 
 ## 五、隐私提醒
 
