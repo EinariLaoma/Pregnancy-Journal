@@ -2,7 +2,7 @@
  * 每次发布新版本：把下面的 VERSION 改一下（与 index.html 里的 APP_VERSION 保持一致），
  * 浏览器检测到 sw.js 字节变化就会安装新版本，App 里会弹出「有新版本」提示。
  */
-const VERSION = "1.0.4";
+const VERSION = "1.0.3";
 const CACHE = "pk-diary-" + VERSION;
 const CORE = [
   "./",
