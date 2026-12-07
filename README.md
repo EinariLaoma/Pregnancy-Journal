@@ -34,6 +34,7 @@
 1. 在 [platform.deepseek.com](https://platform.deepseek.com) 注册 → 充少量余额 → **API Keys** 创建一个 Key。
 2. App 里：点**左上角头像** → **小冰设置** → 接入方式选「DeepSeek 官方」→ 粘贴 Key → **测试连接**。
 3. Key 只存在她这台手机里，不会进 GitHub。
+4. 想让小冰看检查单照片 / PDF，模型要用 `deepseek-flash`（支持看图）；`deepseek-v4-pro` 只能看文字。
 
 ### 方案 B：自建中转（要藏 Key，或想用通义千问 / 智谱 / Kimi）
 1. 注册 Cloudflare → **Workers 和 Pages → 创建 Worker** → 把 `worker/ai-proxy.js` 的内容粘进去 → 部署。
