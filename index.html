@@ -1939,8 +1939,9 @@ window._day=fmtYMD(bjToday());
    App 外壳 v1.0.1：分页视图 / 今日概览与记录 / 医生小冰 / 小冰推荐菜 / 我的统计 / PWA
    发布新版本：改 APP_VERSION + CHANGELOG 顶部加一行 + sw.js 的 VERSION 改成同一个号
    ══════════════════════════════════════════════════════════ */
-const APP_VERSION="1.0.5";
+const APP_VERSION="1.0.6";
 const CHANGELOG=[
+  ["1.0.6","2026-12-08","返回手势先关闭弹出的面板、再回到上一页，不会一下退出 App；超过 30 天没备份时首页会提醒一次；小冰回答的「复制」在鸿蒙 App 里也能用。"],
   ["1.0.5","2026-12-08","适配鸿蒙原生 App：App 里「导出备份」改为一键复制备份文字（粘贴到备忘录保存），「导入备份」支持粘贴导入或选文件；浏览器里仍是导出文件。"],
   ["1.0.3","2026-12-07","修复：屏幕较矮的手机（如华为 Pura 70、部分 iPhone）首页箭头过大挤乱文字；安卓/鸿蒙选到 HEIF 照片时给出明确提示。"],
   ["1.0.2","2026-12-07","医生小冰：重写提示词，直接给判断、不再保守，也不再拿打卡记录当已知条件；可以发图片、PDF、Word 和文本（检查单拍照即可）；右上角图标一键开新对话，历史对话在头像侧栏；禁止误触放大，「…」里新增文字大小；编辑文字时底部栏不再被顶起。"],
@@ -2123,10 +2124,13 @@ function drawTiles(){
 function drawTips(){
   const g=gest(bjToday()),kbs=DATA.kb.filter(k=>g.w>=k[0]&&g.w<=k[1]&&k[2]!=="警示");
   const k=kbs.length?kbs[g.days%kbs.length]:null;
-  $("tipCard").innerHTML=`<button class="tip-r" data-tip="care"><span class="ic" style="background:var(--coral-s);color:var(--coral)">${ico("i-shield")}</span><span class="sp"><b>护航</b>胎盘低置期：不深蹲、不提重物、不憋气用力；任何鲜红出血当天就医</span></button>`+
+  const bkLast=+ls.get("bk_last",0),bkSn=+ls.get("bk_snooze",0),rdT=recordDays().total,now=Date.now();
+  const bkDue=rdT>=3&&now-bkLast>30*DAY&&now-bkSn>7*DAY;
+  $("tipCard").innerHTML=(bkDue?`<div class="tip-r tip-bk"><button class="sp" data-bk="go" style="display:flex;align-items:center;gap:10px;text-align:left;flex:1;min-width:0;color:inherit"><span class="ic" style="background:var(--amber-s,#FFF3DC);color:var(--amber,#B7791F)">${ico("i-shield")}</span><span><b>备份提醒</b>${bkLast?`已经 ${Math.floor((now-bkLast)/DAY)} 天没备份了`:"记录都只存在这台手机里，还没备份过"}，点这里导出一份</span></button><button data-bk="x" aria-label="7 天内不再提醒" style="padding:4px 2px 4px 8px;color:var(--ink3,#999);font-size:16px;line-height:1">×</button></div>`:"")+`<button class="tip-r" data-tip="care"><span class="ic" style="background:var(--coral-s);color:var(--coral)">${ico("i-shield")}</span><span class="sp"><b>护航</b>胎盘低置期：不深蹲、不提重物、不憋气用力；任何鲜红出血当天就医</span></button>`+
     (k?`<button class="tip-r" data-tip="kb"><span class="ic" style="background:var(--lav-s);color:var(--lav)">${ico("i-book")}</span><span class="sp"><b>今日知识</b>${esc(k[3])}</span></button>`:"")+
     `<button class="tip-r" data-tip="ai"><span class="ic" style="background:var(--pink-s);color:var(--pink)">${ico("i-chat")}</span><span class="sp"><b>问小冰</b>有不舒服或拿不准的，直接问医生小冰</span></button>`;
   $("tipCard").querySelectorAll("[data-tip]").forEach(b=>b.onclick=()=>show(b.dataset.tip,b.dataset.tip==="kb"));
+  $("tipCard").querySelectorAll("[data-bk]").forEach(b=>b.onclick=()=>{if(b.dataset.bk==="x"){ls.set("bk_snooze",Date.now());toast("好的，7 天内不再提醒")}else exportData();drawTips()});
 }
 document.querySelectorAll("#vCare [data-log]").forEach(b=>b.onclick=()=>openLog(b.dataset.log));
 
@@ -2551,7 +2555,7 @@ function drawChat(){
   log.querySelectorAll("[data-vi]").forEach(b=>b.onclick=()=>viewImg(b.dataset.vi));
   log.querySelectorAll("[data-pol]").forEach(b=>b.onclick=()=>{const i=+b.dataset.pol;polOpen.has(i)?polOpen.delete(i):polOpen.add(i);drawChat()});
   log.querySelectorAll("[data-cp]").forEach(b=>b.onclick=()=>{const t=cleanAns(aiHist()[+b.dataset.cp].c);
-    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast("已复制"),()=>toast("复制失败，可长按文字复制"))});
+    copyText(t).then(ok=>toast(ok?"已复制":"复制失败，可长按文字复制"),()=>toast("复制失败，可长按文字复制"))});
   log.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{
     const h2=aiHist(),i=+b.dataset.del;let a=i;while(a>0&&h2[a].r!=="user")a--;
     if(h2[a].r!=="user")a=i;let z=i+1;while(z<h2.length&&h2[z].r!=="user")z++;
@@ -2869,6 +2873,28 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState!==
 buildTabs();drawTop();fillCfgForm();aiStatus();drawTaboo();drawWant();restoreRec();
 careTab(ls.get("care_tab","pl"));foodTab(ls.get("food_tab","ai"));
 show("home",true);
+/* 返回手势：先关面板 / 子页面，再回首页，最后才退出 */
+let navSentinel=false,navIgnore=false;
+function hasClosable(){return !$("imgView").hidden||$("logSheet").classList.contains("on")||$("drawer").classList.contains("on")||!$("moreMenu").hidden||curView!=="home"}
+function navSync(){const need=hasClosable();
+  if(need&&!navSentinel){history.pushState({pk:1},"");navSentinel=true}
+  else if(!need&&navSentinel){navSentinel=false;navIgnore=true;history.back()}}
+addEventListener("popstate",()=>{
+  if(navIgnore){navIgnore=false;return}
+  navSentinel=false;
+  if(!$("imgView").hidden)$("imgView").click();
+  else if($("logSheet").classList.contains("on"))closeSheet();
+  else if($("drawer").classList.contains("on"))closeDrawer();
+  else if(!$("moreMenu").hidden)closeMenu();
+  else if(VIEWS[curView].page)show(lastTab);
+  else if(curView!=="home")show("home");
+  setTimeout(navSync,0)});
+{const mo=new MutationObserver(()=>setTimeout(navSync,0));
+ mo.observe($("imgView"),{attributes:true,attributeFilter:["hidden"]});
+ mo.observe($("moreMenu"),{attributes:true,attributeFilter:["hidden"]});
+ mo.observe($("logSheet"),{attributes:true,attributeFilter:["class"]});
+ mo.observe($("drawer"),{attributes:true,attributeFilter:["class"]});
+ mo.observe(root,{attributes:true,attributeFilter:["data-view"]});}
 setInterval(()=>{drawTop();if(curView==="home")drawHero()},60000);
 </script>
 </body>
