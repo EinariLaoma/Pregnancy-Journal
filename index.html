@@ -621,10 +621,12 @@ details.dr-sec[open]>summary::after{transform:rotate(90deg)}
 .ver-list b{color:var(--ink)}
 
 /* 医生小冰 */
+/* v1.1.0：小冰页挂在 <body> 下（不再嵌在 #app 的层叠上下文里），不做任何入场动画，页面也不再设 overflow:hidden */
 #vAi.on{display:flex;flex-direction:column;position:fixed;left:0;right:0;top:calc(var(--sat) + 56px);bottom:calc(64px + var(--sab));
-  max-width:720px;margin:0 auto;padding:0 12px;animation:aiin .2s ease both;z-index:2}
-@keyframes aiin{from{opacity:.01}to{opacity:1}}
-:root[data-anim="off"] #vAi.on{animation:none!important}
+  max-width:720px;margin:0 auto;padding:0 12px;animation:none!important;opacity:1;z-index:2;background:transparent}
+/* 兼容显示：自检发现固定定位没画出来时切到这里（绝对定位 + JS 算好的高度） */
+:root.ai-safe #vAi.on{position:absolute;top:calc(var(--sat) + 56px);bottom:auto;height:calc(var(--appH,100vh) - var(--sat) - 120px - var(--sab))}
+:root.ai-safe.typing[data-view="ai"] #vAi.on{position:absolute;top:calc(var(--vvTop,0px) + var(--sat) + 56px);height:calc(var(--vvH,100vh) - var(--sat) - 56px)}
 :root.kb #vAi.on{bottom:var(--kb,0px)}
 .chat-log{flex:1 1 auto;min-height:0;overflow-y:auto;padding:12px 2px 8px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
 .chat-bar{flex:none;padding:6px 0 10px}
@@ -674,7 +676,7 @@ input,textarea,select{font-size:max(16px,calc(16px*var(--tf,1)))!important}
 #apNew{display:none}
 :root[data-view="ai"] #apNew{display:grid}
 :root[data-view="ai"] #apWater{display:none}
-:root[data-view="ai"],:root[data-view="ai"] body{overflow:hidden}
+/* v1.1.0：去掉小冰页 html/body overflow:hidden（iOS 上会把 body 变成高度只有一两百像素的裁剪容器） */
 :root.typing #tabbar{visibility:hidden}
 :root.typing #logSheet.on{bottom:var(--kbB,0px);max-height:calc(var(--vvH,100vh) - var(--sat) - 12px);transition:none}
 :root.typing[data-view="ai"] #vAi.on{top:calc(var(--vvTop,0px) + var(--sat) + 56px);bottom:auto;height:calc(var(--vvH,100vh) - var(--sat) - 56px)}
@@ -930,7 +932,7 @@ input,textarea,select{font-size:max(16px,calc(16px*var(--tf,1)))!important}
   <details class="dr-sec" id="drAbout">
     <summary><span class="dr-ic" style="color:var(--lav)"><svg><use href="#i-refresh"/></svg></span><span>版本与更新<br><small id="verNow"></small></span></summary>
     <div class="dr-body">
-      <button class="btn ghost sm" id="verCheck">检查更新</button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost sm" id="verCheck">检查更新</button><button class="btn ghost sm" id="diagCopy">复制诊断信息</button></div>
       <label class="sw-row"><input type="checkbox" id="animSw" checked> 动画效果</label>
       <div class="ver-list" id="verList"></div>
     </div>
@@ -1946,8 +1948,9 @@ window._day=fmtYMD(bjToday());
    App 外壳 v1.0.1：分页视图 / 今日概览与记录 / 医生小冰 / 小冰推荐菜 / 我的统计 / PWA
    发布新版本：改 APP_VERSION + CHANGELOG 顶部加一行 + sw.js 的 VERSION 改成同一个号
    ══════════════════════════════════════════════════════════ */
-const APP_VERSION="1.0.9";
+const APP_VERSION="1.1.0";
 const CHANGELOG=[
+  ["1.1.0","2026-12-08","修复：iPhone 打开小冰仍是空白（小冰页改为独立图层、去掉页面锁定，并加自检：没显示出来会自动切换兼容显示）；网络慢时也能在下次打开时收到更新；「版本与更新」里可复制诊断信息。"],
   ["1.0.9","2026-12-08","修复：鸿蒙 App 里小冰误报「未联网」；iPhone 打开小冰白屏；记录面板输入框打字不显示、被键盘挡住；关闭动画后页面空白。文字大小改为直接放大字号（不再整体缩放）。"],
   ["1.0.6","2026-12-08","返回手势先关闭弹出的面板、再回到上一页，不会一下退出 App；超过 30 天没备份时首页会提醒一次；小冰回答的「复制」在鸿蒙 App 里也能用。"],
   ["1.0.5","2026-12-08","适配鸿蒙原生 App：App 里「导出备份」改为一键复制备份文字（粘贴到备忘录保存），「导入备份」支持粘贴导入或选文件；浏览器里仍是导出文件。"],
@@ -2011,7 +2014,7 @@ function show(v,top){
   try{
     if(v==="home")drawHome();
     if(v==="me")drawMe();
-    if(v==="ai"){drawChat();setTimeout(chatBottom,40)}
+    if(v==="ai"){drawChat();setTimeout(chatBottom,40);setTimeout(aiSelfCheck,450)}
   }catch(e){showErr(e)}
 }
 function buildTabs(){
@@ -2892,6 +2895,31 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState!==
   drawTop();if(curView==="home")drawHome();if(curView==="me")drawMe()});
 
 /* ═════════ 启动 ═════════ */
+document.body.appendChild($("vAi"));   // v1.1.0：脱离 #app（z-index 层叠上下文 + 极矮高度），直接挂在 body 下，和顶栏/底栏同级
+function setAppH(){root.style.setProperty("--appH",innerHeight+"px")}
+setAppH();addEventListener("resize",setAppH);
+if(ls.get("ai_safe",0))root.classList.add("ai-safe");
+/* 小冰页自检：打开后看输入框是否真的画在屏幕上；没有就切到兼容显示 */
+function aiProbe(){
+  const t=$("aiText"),r=t.getBoundingClientRect(),x=Math.round(r.left+r.width/2),y=Math.round(r.top+r.height/2);
+  const el=(x>0&&y>0&&y<innerHeight)?document.elementFromPoint(x,y):null;
+  return {ok:!!el&&(el===t||!!(el.closest&&el.closest("#vAi"))),cover:!!(el&&el.closest&&el.closest("#toast,#moreMenu,#drawer,#logSheet,#imgView")),
+    tag:el?(el.id||el.className||el.tagName):"none",rect:[r.left,r.top,r.width,r.height].map(Math.round)};
+}
+function aiSelfCheck(){
+  if(curView!=="ai"||root.classList.contains("typing"))return;
+  const p=aiProbe();window._aiProbe=p;
+  if(p.ok||p.cover)return;
+  if(!root.classList.contains("ai-safe")){root.classList.add("ai-safe");ls.set("ai_safe",1);setTimeout(()=>{window._aiProbe2=aiProbe();chatBottom()},120)}
+}
+function diagText(){
+  const vv=window.visualViewport,v=$("vAi"),cs=getComputedStyle(v),r=v.getBoundingClientRect();
+  return JSON.stringify({ver:APP_VERSION,ua:navigator.userAgent,view:curView,cls:root.className,anim:root.dataset.anim||"",fz:ls.get("fz",1),
+    inner:[innerWidth,innerHeight],vv:vv?[Math.round(vv.width),Math.round(vv.height),Math.round(vv.offsetTop)]:null,scrollY:Math.round(scrollY),
+    vAi:{parent:v.parentNode&&v.parentNode.tagName,disp:cs.display,pos:cs.position,op:cs.opacity,vis:cs.visibility,rect:[r.left,r.top,r.width,r.height].map(Math.round)},
+    probe:curView==="ai"?aiProbe():window._aiProbe||null,probe2:window._aiProbe2||null,online:navigator.onLine,sw:!!(navigator.serviceWorker&&navigator.serviceWorker.controller)});
+}
+$("diagCopy").onclick=()=>copyText(diagText()).then(ok=>toast(ok?"诊断信息已复制，粘贴发给我":"复制失败"),()=>toast("复制失败"));
 buildTabs();drawTop();fillCfgForm();aiStatus();drawTaboo();drawWant();restoreRec();
 careTab(ls.get("care_tab","pl"));foodTab(ls.get("food_tab","ai"));
 show("home",true);
