@@ -12,6 +12,7 @@
 | `icons/` | 主屏幕图标（iOS 用 `apple-touch-icon.png`） |
 | `.nojekyll` | 让 GitHub Pages 原样发布文件 |
 | `worker/ai-proxy.js` | （可选）AI 中转，Cloudflare Worker 用 |
+| `harmony/` | 鸿蒙原生 App 外壳（DevEco Studio）的 `Index.ets` 和权限说明，见 `harmony/README.md` |
 
 ## 一、第一次部署（只用网页版 GitHub，约 5 分钟）
 
