@@ -914,7 +914,7 @@ input,textarea,select{font-size:16px!important}
   <details class="dr-sec" id="drData">
     <summary><span class="dr-ic" style="color:var(--mint)"><svg><use href="#i-download"/></svg></span><span>数据备份<br><small>换手机或从 Safari 搬到主屏幕时用</small></span></summary>
     <div class="dr-body">
-      <p class="tiny">所有记录都只存在本机。备份文件不含 API Key。</p>
+      <p class="tiny">所有记录都只存在本机。备份不含 API Key。重装 App 或换手机前，记得先导出。</p>
       <div style="display:flex;gap:8px"><button class="btn" id="bkExport">导出备份</button><button class="btn ghost" id="bkImport">导入备份</button></div>
       <input type="file" id="bkFile" accept="application/json,.json" hidden>
     </div>
@@ -1939,8 +1939,9 @@ window._day=fmtYMD(bjToday());
    App 外壳 v1.0.1：分页视图 / 今日概览与记录 / 医生小冰 / 小冰推荐菜 / 我的统计 / PWA
    发布新版本：改 APP_VERSION + CHANGELOG 顶部加一行 + sw.js 的 VERSION 改成同一个号
    ══════════════════════════════════════════════════════════ */
-const APP_VERSION="1.0.3";
+const APP_VERSION="1.0.5";
 const CHANGELOG=[
+  ["1.0.5","2026-12-08","适配鸿蒙原生 App：App 里「导出备份」改为一键复制备份文字（粘贴到备忘录保存），「导入备份」支持粘贴导入或选文件；浏览器里仍是导出文件。"],
   ["1.0.3","2026-12-07","修复：屏幕较矮的手机（如华为 Pura 70、部分 iPhone）首页箭头过大挤乱文字；安卓/鸿蒙选到 HEIF 照片时给出明确提示。"],
   ["1.0.2","2026-12-07","医生小冰：重写提示词，直接给判断、不再保守，也不再拿打卡记录当已知条件；可以发图片、PDF、Word 和文本（检查单拍照即可）；右上角图标一键开新对话，历史对话在头像侧栏；禁止误触放大，「…」里新增文字大小；编辑文字时底部栏不再被顶起。"],
   ["1.0.1","2026-12-07","改成分页 App：底部「今天 / 护航 / 医生小冰 / 吃喝 / 我」各自一页；首页一屏看孕周、产检和今日概览；新增饮食、运动、睡姿记录与统计；AI 改名「医生小冰」，会记住你说过的情况；吃喝里可以让小冰按忌口推荐菜、一步步教做；设置收进左上角头像。"],
@@ -2718,28 +2719,71 @@ $("aiProfile").value=ls.get("ai_profile",AI_DEFAULT_PROFILE);
 $("profSave").onclick=()=>{ls.set("ai_profile",$("aiProfile").value.trim());toast("已保存，小冰之后会参考")};
 $("profReset").onclick=()=>{$("aiProfile").value=AI_DEFAULT_PROFILE;ls.set("ai_profile",AI_DEFAULT_PROFILE);toast("已恢复默认")};
 
-function exportData(){
+/* ═════════ 数据备份：浏览器里存文件；鸿蒙 App 内（ArkWeb 网页窗口）存不了文件 → 复制成文字保存、粘贴导入 ═════════ */
+const inAppWeb=/ArkWeb/i.test(navigator.userAgent)&&!/HuaweiBrowser/i.test(navigator.userAgent);
+function backupText(){
   const o={app:"pk-diary",ver:APP_VERSION,at:new Date().toISOString(),data:{}};
   for(let i=0;i<localStorage.length;i++){
     const k=localStorage.key(i);if(!k||!k.startsWith(LS))continue;let v=localStorage.getItem(k);
     if(k===LS+"ai_cfg"){try{const c=JSON.parse(v);delete c.key;v=JSON.stringify(c)}catch(e){continue}}
     o.data[k]=v;
   }
-  const name=`孕期日记备份-${fmtYMD(bjToday())}.json`,blob=new Blob([JSON.stringify(o,null,1)],{type:"application/json"});
-  try{const f=new File([blob],name,{type:"application/json"});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:name}).catch(()=>{});return}}catch(e){}
-  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();
-  setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast("备份已导出："+name);
+  ls.set("bk_last",Date.now());
+  return{name:`孕期日记备份-${fmtYMD(bjToday())}.json`,text:JSON.stringify(o)};
+}
+async function copyText(t){
+  try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(t);return true}}catch(e){}
+  const ta=document.createElement("textarea");ta.value=t;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;left:-9999px;top:0;opacity:0";
+  document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,t.length);let ok=false;try{ok=document.execCommand("copy")}catch(e){}ta.remove();return ok;
+}
+function openBkSheet(html,bind){
+  closeMenu();closePops();closeDrawer();logType="bk";
+  $("logSheet").innerHTML=`<div class="sh-grab"></div>`+html;$("logSheet").querySelector("[data-close]").onclick=closeSheet;bind($("logSheet"));
+  $("sheetScrim").hidden=false;requestAnimationFrame(()=>$("logSheet").classList.add("on"));
+}
+const bkHead=t=>`<div class="lg-h"><span class="ic" style="background:var(--mint-s);color:var(--mint)">${ico("i-download")}</span><b>${t}</b><button class="link" data-close>完成</button></div>`;
+function exportData(){
+  const {name,text}=backupText();
+  if(!inAppWeb){
+    const blob=new Blob([text],{type:"application/json"});
+    try{const f=new File([blob],name,{type:"application/json"});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:name}).catch(()=>{});return}}catch(e){}
+    const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast("备份已导出："+name);return;
+  }
+  const kb=Math.max(1,Math.round(new Blob([text]).size/1024));
+  openBkSheet(bkHead("导出备份")+`
+    <p class="lg-note" style="font-size:12.5px;color:var(--ink2)">App 里没法直接存文件，备份会变成一段文字：<b>点下面按钮复制</b>，然后粘贴到「备忘录」或微信「文件传输助手」保存。以后在「导入备份 → 粘贴导入」里粘回来即可。</p>
+    <button class="btn lg-save" id="bkCopy">复制备份（约 ${kb} KB）</button>
+    <div class="lg-lbl">复制不成功时：长按下面文字 → 全选 → 复制</div>
+    <textarea id="bkTxt" rows="4" readonly style="font-size:12px!important;width:100%">${esc(text)}</textarea>
+    <div class="lg-note">备份不含 API Key。图片和文件附件不在备份里。</div>`,
+    sh=>{sh.querySelector("#bkCopy").onclick=async()=>{const ok=await copyText(text);
+      sh.querySelector("#bkCopy").textContent=ok?"已复制 ✓ 去备忘录粘贴保存":"复制失败，请长按下面文字手动复制";if(ok)toast("备份已复制到剪贴板")}});
+}
+function importText(t){
+  let o;try{o=JSON.parse(String(t).trim())}catch(e){throw new Error("内容不完整或不是备份文字，请重新复制完整的一段")}
+  if(!o||o.app!=="pk-diary"||!o.data)throw new Error("不是孕期日记的备份");
+  if(!confirm(`备份时间 ${String(o.at||"").slice(0,10)}，共 ${Object.keys(o.data).length} 项。导入会覆盖当前同名记录（API Key 保留），继续？`))return;
+  const keep=aiCfg().key;Object.entries(o.data).forEach(([k,v])=>{if(k.startsWith(LS))localStorage.setItem(k,v)});
+  if(keep){const c=aiCfg();c.key=keep;ls.set("ai_cfg",c)}
+  toast("导入完成，正在刷新…");setTimeout(()=>location.reload(),800);
 }
 $("bkExport").onclick=exportData;
-$("bkImport").onclick=()=>$("bkFile").click();
+$("bkImport").onclick=()=>{
+  if(!inAppWeb){$("bkFile").click();return}
+  openBkSheet(bkHead("导入备份")+`
+    <div class="lg-lbl">方法一：粘贴备份文字</div>
+    <textarea id="bkPaste" rows="5" placeholder="长按 → 粘贴，从备忘录或文件传输助手复制来的备份文字" style="width:100%"></textarea>
+    <button class="btn lg-save" id="bkPasteGo">导入</button>
+    <div class="lg-lbl">方法二：选择备份文件（.json）</div>
+    <button class="btn ghost" id="bkPick" style="width:100%">选择文件</button>`,
+    sh=>{sh.querySelector("#bkPasteGo").onclick=()=>{const v=sh.querySelector("#bkPaste").value;if(!v.trim()){toast("先粘贴备份文字");return}
+        try{importText(v)}catch(err){toast("导入失败："+esc(err.message||err))}};
+      sh.querySelector("#bkPick").onclick=()=>$("bkFile").click()});
+};
 $("bkFile").onchange=async e=>{
   const f=e.target.files&&e.target.files[0];e.target.value="";if(!f)return;
-  try{const o=JSON.parse(await f.text());if(o.app!=="pk-diary"||!o.data)throw new Error("不是孕期日记的备份文件");
-    if(!confirm(`备份时间 ${String(o.at||"").slice(0,10)}，共 ${Object.keys(o.data).length} 项。导入会覆盖当前同名记录（API Key 保留），继续？`))return;
-    const keep=aiCfg().key;Object.entries(o.data).forEach(([k,v])=>{if(k.startsWith(LS))localStorage.setItem(k,v)});
-    if(keep){const c=aiCfg();c.key=keep;ls.set("ai_cfg",c)}
-    toast("导入完成，正在刷新…");setTimeout(()=>location.reload(),800);
-  }catch(err){toast("导入失败："+esc(err.message||err))}
+  try{importText(await f.text())}catch(err){toast("导入失败："+esc(err.message||err))}
 };
 $("verNow").textContent="当前 v"+APP_VERSION;
 $("verList").innerHTML=CHANGELOG.map(([v,d,t])=>`<div><b>v${esc(v)}</b> · ${esc(d)}<br>${esc(t)}</div>`).join("");
