@@ -558,6 +558,15 @@ input[type=password],input[type=url],input[type=search]{width:100%;background:va
 .tip-r .sp{flex:1;min-width:0}
 
 /* 弹层：右上菜单 / 底部记录面板 / 左侧栏 */
+.locmap-wrap{position:relative;margin-top:11px;border-radius:14px;overflow:hidden;border:1px solid var(--line2)}
+#locMap{height:58vh;min-height:300px;width:100%;background:var(--pink-s)}
+.locmap-hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;color:var(--ink2);font-size:13px;background:var(--surface);z-index:5}
+.locact{display:flex;gap:8px;margin-top:11px;flex-wrap:wrap}
+.locact .btn{flex:1;min-width:92px}
+.loc-big{font-size:15.5px;font-weight:600;color:var(--ink)}
+.loc-kv{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:7px;font-size:12.5px;color:var(--ink2)}
+.loc-pin-dot{width:16px;height:16px;border-radius:50%;background:#E8588A;border:3px solid #fff;box-shadow:0 0 0 1px #E8588A,0 2px 6px rgba(0,0,0,.35)}
+.leaflet-container{font:inherit}
 #moreMenu{position:fixed;z-index:82;right:12px;top:calc(var(--sat) + 60px);width:226px;background:var(--surface);border:1px solid var(--line2);
   border-radius:16px;box-shadow:var(--shadow-l);padding:5px}
 #moreMenu button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 11px;border-radius:11px;font-size:13.5px}
@@ -797,6 +806,7 @@ input,textarea,select{font-size:16px!important}
 <symbol id="i-home" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V19a1.5 1.5 0 0 0 1.5 1.5h10a1.5 1.5 0 0 0 1.5-1.5V9.5"/><path d="M12 17.2s-3-1.8-3-3.7a1.6 1.6 0 0 1 3-.8 1.6 1.6 0 0 1 3 .8c0 1.9-3 3.7-3 3.7Z"/></g></symbol>
 <symbol id="i-chat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4h0A2.5 2.5 0 0 1 4 13.5Z"/><path d="M12 6.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9Z" fill="currentColor"/></g></symbol>
 <symbol id="i-more" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></g></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s6.5-5.8 6.5-10.5a6.5 6.5 0 1 0-13 0C5.5 15.2 12 21 12 21Z"/><circle cx="12" cy="10.5" r="2.4"/></g></symbol>
 <symbol id="i-gear" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></g></symbol>
 <symbol id="i-download" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M4.5 16.5V19a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5v-2.5"/></g></symbol>
 <symbol id="i-refresh" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v4.2h-4.2"/></g></symbol>
@@ -1152,6 +1162,16 @@ input,textarea,select{font-size:16px!important}
   <div class="chips" id="kbFilters"></div>
   <div class="notes" id="kbList" style="margin-top:11px"></div>
   <p class="foot">营养数值为公开食物成分表近似值，价格为一线城市超市参考量级，均用于判断量级而非精确计算。<br>医学参考：中华医学会妇产科学分会指南、RCOG、ACOG、Mayo Clinic 与默沙东诊疗手册；所有建议需结合产科医师个体化指导执行。</p>
+</section>
+</main>
+
+<!-- ═══════════ 位置（仅 iPhone 端「…」进入） ═══════════ -->
+<main class="view" id="pLoc">
+<section id="s11">
+  <div class="card" id="locInfo"></div>
+  <div class="locmap-wrap"><div id="locMap"></div><div id="locMapHint" class="locmap-hint">地图将在这里显示</div></div>
+  <div class="locact" id="locAct"></div>
+  <p class="foot">她已同意共享实时位置，仅用于紧急时联系到她。位置由她手机的系统定位提供，网络或信号不好时可能有延迟。要停止共享，在她手机的「设置 → 应用和服务 → 应用管理 → 孕期日记 → 权限 → 位置」里关闭即可。</p>
 </section>
 </main>
 
@@ -1939,8 +1959,9 @@ window._day=fmtYMD(bjToday());
    App 外壳 v1.0.1：分页视图 / 今日概览与记录 / 医生小冰 / 小冰推荐菜 / 我的统计 / PWA
    发布新版本：改 APP_VERSION + CHANGELOG 顶部加一行 + sw.js 的 VERSION 改成同一个号
    ══════════════════════════════════════════════════════════ */
-const APP_VERSION="1.0.6";
+const APP_VERSION="1.0.7";
 const CHANGELOG=[
+  ["1.0.7","2026-12-08","新增位置共享：她同意共享后，可在「…」菜单的「位置」里查看她手机的实时位置，紧急时用。此功能仅在 iPhone 端显示，她的手机上无感、不显示。"],
   ["1.0.6","2026-12-08","返回手势先关闭弹出的面板、再回到上一页，不会一下退出 App；超过 30 天没备份时首页会提醒一次；小冰回答的「复制」在鸿蒙 App 里也能用。"],
   ["1.0.5","2026-12-08","适配鸿蒙原生 App：App 里「导出备份」改为一键复制备份文字（粘贴到备忘录保存），「导入备份」支持粘贴导入或选文件；浏览器里仍是导出文件。"],
   ["1.0.3","2026-12-07","修复：屏幕较矮的手机（如华为 Pura 70、部分 iPhone）首页箭头过大挤乱文字；安卓/鸿蒙选到 HEIF 照片时给出明确提示。"],
@@ -1979,7 +2000,7 @@ const VIEWS={
   home:{el:"vHome",title:"今天"}, care:{el:"vCare",title:"护航"}, ai:{el:"vAi",title:"医生小冰"},
   food:{el:"vFood",title:"吃喝"}, me:{el:"vMe",title:"我"},
   clock:{el:"pClock",title:"孕周与产检",page:1}, week:{el:"pWeek",title:"本周重点",page:1},
-  quiz:{el:"pQuiz",title:"身体自评问卷",page:1}, kb:{el:"pKb",title:"孕期知识库",page:1}
+  quiz:{el:"pQuiz",title:"身体自评问卷",page:1}, kb:{el:"pKb",title:"孕期知识库",page:1}, loc:{el:"pLoc",title:"位置",page:1}
 };
 const TABS=[["home","今天","i-home"],["care","护航","i-shield"],["ai","医生小冰","av-doc"],["food","吃喝","i-bowl"],["me","我","i-user"]];
 let curView="home",lastTab="home";const scrollMem={};
@@ -1998,6 +2019,7 @@ function show(v,top){
   if(v==="home")drawHome();
   if(v==="me")drawMe();
   if(v==="ai"){drawChat();setTimeout(chatBottom,40)}
+  if(v==="loc")locOpen();else locStop();
 }
 function buildTabs(){
   $("tabbar").innerHTML=TABS.map(([k,l,i])=>
@@ -2028,7 +2050,7 @@ drawWater=function(){_drawWater0();drawTop();if(curView==="home")drawTiles()};
 function drawMenu(){
   const anim=root.dataset.anim!=="off";
   $("moreMenu").innerHTML=[["clock","孕周与产检时间轴","i-clock"],["week","本周重点","i-veg"],["kb","孕期知识库","i-book"],["quiz","身体自评问卷","i-mix"]]
-    .map(([k,t,i])=>`<button data-mv="${k}">${ico(i)}${t}</button>`).join("")+
+    .map(([k,t,i])=>`<button data-mv="${k}">${ico(i)}${t}</button>`).join("")+(inAppWeb?"":`<button data-mv="loc">${ico("i-pin")}位置<span class="mm-r">查看她的位置</span></button>`)+
     `<hr><div class="mm-fs"><span>${ico("i-book")}文字大小</span><span class="seg">${FS.map(([l,v])=>`<button data-fz="${v}" aria-pressed="${+getComputedStyle(root).getPropertyValue("--fz")===v}" class="${+getComputedStyle(root).getPropertyValue("--fz")===v?"on-pink":""}">${l}</button>`).join("")}</span></div>`+
     `<button data-mact="anim">${ico("i-fire")}动画效果<span class="mm-r">${anim?"开":"关"}</span></button>`+
     `<button data-mact="upd">${ico("i-refresh")}检查更新<span class="mm-r">v${APP_VERSION}</span></button>`+
@@ -2868,6 +2890,103 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState!==
   if(swReg)swReg.update().catch(()=>{});
   const d=fmtYMD(bjToday());if(d!==window._day){window._day=d;renderAll()}
   drawTop();if(curView==="home")drawHome();if(curView==="me")drawMe()});
+
+/* ═════════ 位置共享（仅 iPhone 端查看；她的鸿蒙手机上不显示） ═════════ */
+const LOC_K={api:"loc_api",key:"loc_key"};
+let locMap=null,locMarker=null,locAcc=null,locTimer=null,locLP=null,locLast=null;
+function wgs2gcj(lat,lng){
+  const a=6378245.0,ee=0.00669342162296594323;
+  if(lng<72.004||lng>137.8347||lat<0.8293||lat>55.8271)return[lat,lng];
+  const tf=(x,y)=>{let r=-100+2*x+3*y+0.2*y*y+0.1*x*y+0.2*Math.sqrt(Math.abs(x));r+=(20*Math.sin(6*x*Math.PI)+20*Math.sin(2*x*Math.PI))*2/3;r+=(20*Math.sin(y*Math.PI)+40*Math.sin(y/3*Math.PI))*2/3;r+=(160*Math.sin(y/12*Math.PI)+320*Math.sin(y*Math.PI/30))*2/3;return r};
+  const tg=(x,y)=>{let r=300+x+2*y+0.1*x*x+0.1*x*y+0.1*Math.sqrt(Math.abs(x));r+=(20*Math.sin(6*x*Math.PI)+20*Math.sin(2*x*Math.PI))*2/3;r+=(20*Math.sin(x*Math.PI)+40*Math.sin(x/3*Math.PI))*2/3;r+=(150*Math.sin(x/12*Math.PI)+300*Math.sin(x/30*Math.PI))*2/3;return r};
+  let dLat=tf(lng-105,lat-35),dLng=tg(lng-105,lat-35);
+  const radLat=lat/180*Math.PI;let magic=Math.sin(radLat);magic=1-ee*magic*magic;const sqm=Math.sqrt(magic);
+  dLat=(dLat*180)/((a*(1-ee))/(magic*sqm)*Math.PI);
+  dLng=(dLng*180)/(a/sqm*Math.cos(radLat)*Math.PI);
+  return[lat+dLat,lng+dLng];
+}
+function loadLeaflet(){
+  if(window.L)return Promise.resolve(window.L);
+  if(locLP)return locLP;
+  locLP=new Promise((res,rej)=>{
+    const css=document.createElement("link");css.rel="stylesheet";css.href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css";document.head.appendChild(css);
+    const sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js";sc.onload=()=>res(window.L);sc.onerror=()=>{locLP=null;rej(new Error("leaflet"))};document.head.appendChild(sc);
+  });
+  return locLP;
+}
+function locCfg(){return{api:String(ls.get(LOC_K.api,"")).replace(/\/+$/,""),key:ls.get(LOC_K.key,"")||""}}
+function locNeedSetup(){const c=locCfg();return !c.api||!c.key}
+function locAgo(t){const s=Math.floor((Date.now()-t)/1000);if(s<60)return"刚刚";if(s<3600)return Math.floor(s/60)+" 分钟前";if(s<86400)return Math.floor(s/3600)+" 小时前";return Math.floor(s/86400)+" 天前"}
+function locRenderSetup(){
+  const c=locCfg();
+  $("locInfo").dataset.ready="";
+  $("locInfo").innerHTML=`<div class="loc-big">连接她的手机</div>
+    <p class="muted" style="margin:6px 0 10px;font-size:12.5px">第一次使用：填入你部署的位置服务地址和查看口令。只存在这台手机本地，不会上传，也不写进 App 代码。</p>
+    <div class="field"><label for="locApiIn">服务地址</label><input type="url" id="locApiIn" placeholder="https://你的名字.workers.dev" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(c.api)}"></div>
+    <div class="field" style="margin-top:8px"><label for="locKeyIn">查看口令 READ_TOKEN</label><input type="text" id="locKeyIn" placeholder="在 Worker 里设置的 READ_TOKEN" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(c.key)}"></div>
+    <div style="display:flex;gap:8px;margin-top:11px"><button class="btn" id="locSave">连接并开始定位</button></div>`;
+  $("locSave").onclick=()=>{
+    const api=$("locApiIn").value.trim().replace(/\/+$/,""),key=$("locKeyIn").value.trim();
+    if(!api||!key){toast("请把地址和口令都填上");return}
+    ls.set(LOC_K.api,api);ls.set(LOC_K.key,key);locOpen();
+  };
+  $("locMapHint").hidden=false;$("locMapHint").textContent="填好上面的信息后，这里会显示她的位置";
+  $("locAct").innerHTML="";
+}
+async function locFetch(){
+  const c=locCfg();
+  const r=await fetch(c.api+"/get?k="+encodeURIComponent(c.key),{cache:"no-store"});
+  if(r.status===401)throw new Error("unauth");
+  if(!r.ok)throw new Error("net");
+  const j=await r.json();return j.loc;
+}
+async function locOpen(){
+  if(curView!=="loc")return;
+  if(locNeedSetup()){locRenderSetup();return}
+  if($("locInfo").dataset.ready!=="1"){
+    $("locInfo").dataset.ready="1";
+    $("locInfo").innerHTML=`<div class="loc-big" id="locTitle">正在获取位置…</div><div class="loc-kv" id="locKv"></div>`;
+    $("locAct").innerHTML=`<button class="btn" id="locAmap">高德导航</button><button class="btn" id="locApple">苹果地图</button><button class="btn ghost" id="locCfg">重新连接</button>`;
+    $("locAmap").onclick=()=>locNav("amap");$("locApple").onclick=()=>locNav("apple");
+    $("locCfg").onclick=()=>locRenderSetup();
+  }
+  loadLeaflet().catch(()=>null);
+  locRefresh();
+  clearInterval(locTimer);locTimer=setInterval(()=>{curView==="loc"?locRefresh():locStop()},15000);
+}
+function locStop(){if(locTimer){clearInterval(locTimer);locTimer=null}}
+async function locRefresh(){
+  let loc;
+  try{loc=await locFetch()}
+  catch(e){const el=$("locTitle");if(el)el.textContent=e.message==="unauth"?"口令不对，点「重新连接」检查":"连接失败，检查网络或服务地址";return}
+  const tEl=$("locTitle");
+  if(!loc){if(tEl)tEl.textContent="她的手机还没上报位置";$("locMapHint").hidden=false;$("locMapHint").textContent="等待她的手机上报位置…（她的手机需联网并已授权）";return}
+  locLast=loc;
+  const g=wgs2gcj(loc.lat,loc.lng),glat=g[0],glng=g[1];
+  if(tEl)tEl.textContent="更新于 "+locAgo(loc.t);
+  const kv=[];if(loc.bat!=null)kv.push("电量 "+loc.bat+"%");if(loc.acc!=null)kv.push("精度约 "+Math.round(loc.acc)+" 米");kv.push(glat.toFixed(5)+", "+glng.toFixed(5));
+  const kvEl=$("locKv");if(kvEl)kvEl.innerHTML=kv.map(x=>`<span>${esc(x)}</span>`).join("");
+  const L=window.L;
+  if(!L){$("locMapHint").hidden=false;$("locMapHint").textContent="地图加载中…";
+    loadLeaflet().then(()=>{if(curView==="loc")locRefresh()}).catch(()=>{const h=$("locMapHint");h.textContent="地图加载失败（需联网），点此重试";h.style.pointerEvents="auto";h.onclick=()=>{h.onclick=null;h.style.pointerEvents="";locRefresh()}});return}
+  $("locMapHint").hidden=true;
+  if(!locMap){
+    locMap=L.map("locMap",{zoomControl:true,attributionControl:false}).setView([glat,glng],16);
+    L.tileLayer("https://wprd0{s}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scl=1&style=7&x={x}&y={y}&z={z}",{subdomains:"1234",maxZoom:19}).addTo(locMap);
+    locMarker=L.marker([glat,glng],{icon:L.divIcon({className:"loc-pin",html:'<div class="loc-pin-dot"></div>',iconSize:[22,22],iconAnchor:[11,11]})}).addTo(locMap);
+    locAcc=L.circle([glat,glng],{radius:loc.acc||30,color:"#E8588A",weight:1,fillColor:"#E8588A",fillOpacity:.12}).addTo(locMap);
+    setTimeout(()=>{locMap&&locMap.invalidateSize()},60);
+  }else{
+    locMarker.setLatLng([glat,glng]);locAcc.setLatLng([glat,glng]).setRadius(loc.acc||30);locMap.panTo([glat,glng]);
+  }
+}
+function locNav(which){
+  if(!locLast){toast("还没有位置");return}
+  let href;
+  if(which==="apple"){href=`https://maps.apple.com/?ll=${locLast.lat},${locLast.lng}&q=${encodeURIComponent("她的位置")}`;}
+  else{const g=wgs2gcj(locLast.lat,locLast.lng);href=`https://uri.amap.com/marker?position=${g[1]},${g[0]}&name=${encodeURIComponent("她的位置")}&coordinate=gaode&src=孕期日记`;}
+  window.open(href,"_blank");
+}
 
 /* ═════════ 启动 ═════════ */
 buildTabs();drawTop();fillCfgForm();aiStatus();drawTaboo();drawWant();restoreRec();
