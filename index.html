@@ -750,6 +750,9 @@ input,textarea,select{font-size:max(16px,calc(16px*var(--tf,1)))!important}
 .dish ol li::before{content:counter(st);position:absolute;left:10px;top:9px;width:20px;height:20px;border-radius:50%;background:var(--pink);color:#fff;
   font-size:calc(11px*var(--tf,1));font-weight:700;display:grid;place-items:center}
 .dish .ate{margin-top:10px}
+.dish-plan{background:var(--mint-s);border-color:transparent}
+.dish-plan h4{color:var(--mint)}
+.dish-plan p{color:var(--ink)}
 .srch{position:relative}
 .srch svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--ink3)}
 .srch input{padding-left:34px!important;border-radius:999px!important}
@@ -2024,8 +2027,9 @@ window._day=fmtYMD(bjToday());
    App 外壳 v1.0.1：分页视图 / 今日概览与记录 / 医生小冰 / 小冰推荐菜 / 我的统计 / PWA
    发布新版本：改 APP_VERSION + CHANGELOG 顶部加一行 + sw.js 的 VERSION 改成同一个号
    ══════════════════════════════════════════════════════════ */
-const APP_VERSION="1.3.0";
+const APP_VERSION="1.3.1";
 const CHANGELOG=[
+  ["1.3.1","2026-12-09","小冰推荐菜修复一直转圈：关掉模型的长时间思考、放宽长度，等待时显示秒数，可随时停止，60 秒没反应会提示；推荐会结合你的孕周、最近 7 天饮食和睡眠不适、体重情况、今天定量还差多少和想吃的口味，先给「今天怎么搭」，每道菜写清 1 人份克数、调料用量和一步一步的做法（用什么锅、加多少水、什么火、多久、怎么看熟了）。"],
   ["1.3.0","2026-12-09","新增「吃喝 → 定量」：按孕期膳食指南给每天主食、蔬菜、水果、肉蛋奶、甜点的克数，一键打卡；新增体重增重曲线（按孕前 BMI 算推荐范围），每周六提醒称体重；睡姿增加 C 型枕、侧卧抬腿、午休靠坐和翻身起床方法；修复 iPhone 上小冰打字时看不到输入框。"],
   ["1.2.0","2026-12-08","睡姿全新改版：6 种睡姿（新增 30° 半侧卧、前倾半俯卧、U 型孕妇枕、右侧卧换边），每种都有真人比例示意图和枕头摆放位置，可按「哪里不舒服」直接选；医生小冰默认结合你最近 3–7 天（问题需要时 14–30 天）的饮食、喝水、运动、睡姿记录来回答，说「不参考我的数据」即可关闭；小冰推荐菜会避开最近吃过的。"],
   ["1.1.0","2026-12-08","修复：iPhone 打开小冰仍是空白（小冰页改为独立图层、去掉页面锁定，并加自检：没显示出来会自动切换兼容显示）；网络慢时也能在下次打开时收到更新；「版本与更新」里可复制诊断信息。"],
@@ -2363,12 +2367,13 @@ function drawWant(){
   $("cntSeg").innerHTML=[3,4,5].map(n=>`<button data-cnt="${n}" aria-pressed="${recCnt===n}" class="${recCnt===n?"on-pink":""}">${n} 道</button>`).join("");
   $("cntSeg").querySelectorAll("[data-cnt]").forEach(b=>b.onclick=()=>{recCnt=+b.dataset.cnt;ls.set("rec_cnt",recCnt);drawWant()});
 }
-function renderDishes(text,live){
+function renderDishes(text,live,status){
   const parts=text.split(/^#{2,3}\s+/m);parts.shift();
-  if(!parts.length)return `<div class="card dish">${text?md(text):`<span class="dots"><i></i><i></i><i></i></span> <span class="tiny">小冰正在想菜单…</span>`}</div>`;
+  if(!parts.length)return `<div class="card dish">${text?md(text):`<span class="dots"><i></i><i></i><i></i></span> <span class="tiny" id="recStatus">${esc(status||"小冰正在想菜单…")}</span>`}</div>`;
   return parts.map((p,i)=>{const nl=p.indexOf("\n"),title=(nl<0?p:p.slice(0,nl)).replace(/^\d+[.、]\s*/,"").trim(),body=nl<0?"":p.slice(nl+1);
-    const done=!live||i<parts.length-1;
-    return `<article class="card dish"><h4>${esc(title)}</h4>${md(body)}${done?`<button class="btn ghost sm ate" data-ate="${esc(title.replace(/[（(].*$/,""))}">今天吃了这个</button>`:""}</article>`}).join("");
+    const done=!live||i<parts.length-1,plan=/^今天怎么搭|^搭配思路/.test(title);
+    return `<article class="card dish${plan?" dish-plan":""}"><h4>${esc(title)}</h4>${md(body)}${done&&!plan?`<button class="btn ghost sm ate" data-ate="${esc(title.replace(/[（(].*$/,""))}">今天吃了这个</button>`:""}</article>`}).join("")+
+    (live?`<div class="tiny" style="padding:2px 4px"><span class="dots"><i></i><i></i><i></i></span> 还在写…</div>`:"");
 }
 function recHeader(q){return `<div class="row-h" style="padding:0 2px"><b>小冰推荐${q?` · 「${esc(q.slice(0,16))}」`:""}</b><button class="link" data-redo>换一批</button></div>`}
 function bindDish(){
@@ -2377,40 +2382,69 @@ function bindDish(){
   const r=o.querySelector("[data-redo]");if(r)r.onclick=()=>recAi(true);
 }
 function restoreRec(){const r=ls.get("rec_ai",null);if(r&&r.text){$("recAiOut").innerHTML=recHeader(r.q)+renderDishes(r.text,false);bindDish()}}
-let recBusy=false;
+let recBusy=false,recCtl=null;
+/* 推荐菜用的个人情况：孕周、身体自评、近 7 天饮食/定量/睡眠/体重（复用小冰的数据整理）+ 今天定量还差多少 */
+function recContext(){
+  const P=ptTargets(),d=ptGet(bjToday()),gap=[];
+  PT_G.forEach(g=>{if(g.lim)return;const v=ptSum(d[g.k]),rg=P.T[g.k];if(v<rg[0])gap.push(`${g.n}还差 ${rg[0]-v} ${g.u}`)});
+  const sug=ptSum(d.sugar);
+  let t=aiData("最近一周").text;
+  if(t.length>3200)t=t.slice(0,3200)+"…";
+  const any=PT_G.some(g=>ptSum(d[g.k])>0);
+  return `${t}\n今天定量打卡：${!any?"今天还没打卡（不代表没吃，按全天目标搭配即可）":gap.length?"已打卡部分里，"+gap.join("、"):"各类都已达标"}${sug?`；已吃添加糖 ${sug} g（上限 ${P.T.sugar[1]} g）`:""}。`;
+}
 async function recAi(again){
-  if(recBusy)return;
+  if(recBusy){if(recCtl)recCtl.abort("stop");return}
   const cfg=aiCfg();
   if(!aiReady(cfg)){toast("先完成小冰设置","去设置",()=>openDrawer("drAi"));return}
   const want=[$("wantIn").value.trim(),...wantSel].filter(Boolean).join("，");
-  const g=gest(bjToday());
+  const g=gest(bjToday()),P=ptTargets(),wi=wtInfo();
   const taboo=TABOO_BASE.concat(tabooMine()).join("；");
   const prev=again?(ls.get("rec_ai",{}).text||"").match(/^#{2,3}\s+(.+)$/gm):null;
-  const sys=`你是一位很会带新手下厨的家常菜厨师，同时是懂孕期营养的营养师。对象是一位孕 ${g.w} 周 + ${g.d} 天的准妈妈，她是完全的厨房小白。
-要求：
-1. 推荐 ${recCnt} 道菜，必须严格避开忌口：${taboo}。肉、蛋、海鲜必须全熟；去腥用姜和柠檬，不用料酒。
-2. 尽量满足她想吃的口味；兼顾孕中期营养（优质蛋白、铁、钙、叶酸、膳食纤维），用家常好买的食材，单道菜总时间尽量 ≤40 分钟，步骤不超过 8 步。
-3. 已知情况：${String(ls.get("ai_profile",AI_DEFAULT_PROFILE)||"")}${(()=>{const P=ptTargets(),wi=wtInfo();return `\n   今天定量目标（${P.why}）：主食 ${rgTxt(P.T.grain,"g")}、鱼禽蛋肉 ${rgTxt(P.T.prot,"g")}、蔬菜 ${rgTxt(P.T.veg,"g")}，添加糖≤${P.T.sugar[1]} g。食材用量按 1 人份写清克数（主食、肉为生重），整道菜要能放进这个定量；不推荐甜品和勾芡加糖的做法。${wi&&wi.last?`体重：${(WT_ST[wi.st]||WT_ST.ok)[1]}。`:""}`})()}
-4. 严格按下面格式输出，不要开场白和结尾总结：
+  const sys=`你是一位资深孕期营养师，同时是会手把手带新手下厨的家常菜厨师。对象是一位孕 ${g.w} 周 + ${g.d} 天（${g.w<14?"孕早期":g.w<28?"孕中期":"孕晚期"}）的准妈妈，厨房小白。
+# 任务
+推荐 ${recCnt} 道菜，组成一天里能吃的均衡搭配：先满足她「想吃的」，再用她最近的饮食记录、今天还缺的份量、身体状况和体重情况去补短板、控风险。
+# 硬性要求
+1. 严格避开忌口：${taboo}。肉、蛋、海鲜必须全熟，去腥用姜片、柠檬或白胡椒，不用料酒；少油少盐，不放糖或只放极少量（写克数）。
+2. 定量（${P.why}）：主食每天 ${rgTxt(P.T.grain,"g")}（生重，⅓ 以上粗粮杂豆）、鱼禽蛋肉 ${rgTxt(P.T.prot,"g")}、蔬菜 ${rgTxt(P.T.veg,"g")}、奶 ${rgTxt(P.T.milk,"mL")}，添加糖 ≤${P.T.sugar[1]} g，烹调油全天 25 g。每道菜的用量按 1 人份写，所有菜加起来要放得进这个定量。${wi&&wi.last?`体重${(WT_ST[wi.st]||WT_ST.ok)[1]}（${(WT_ST[wi.st]||WT_ST.ok)[2]}），据此调整主食、水果和油的量。`:""}
+3. 用家常好买的食材，单道菜总时间 ≤40 分钟。
+4. 做法必须细到小白照着做不会错：每一步只做一件事，写清楚①用什么锅/工具 ②加多少（克、毫升、个、勺，勺写「小勺≈5 mL」）③什么火（大/中/小火）④多长时间 ⑤怎么判断好了（颜色、声音、气泡、筷子能否戳透、切开无血水、蛋黄凝固）。例如：「1. 洗净铁锅，加清水 800 mL，大火烧开（约 5 分钟，锅底冒大泡）」。每道菜 6–10 步。
+# 输出格式（严格照抄标题，不要开场白和结尾总结）
+## 今天怎么搭
+2–3 行：结合她的记录说清这组菜补了什么、控了什么（点名具体数据，如「最近 3 天蔬菜只记了 1 次」「今天奶还差 300 mL」），以及主食和水果怎么配（写克数）。
 ## 菜名
-⏱ 约 X 分钟 · 难度 ★☆☆ · 一句话说为什么适合现在吃
-**食材（1–2 人份）**
-- 食材 用量（写克数，或「1 个 / 1 勺」这样的家用量）
+⏱ 约 X 分钟 · 难度 ★☆☆ · 1 人份约 X kcal、蛋白质约 X g（估算）
+**为什么适合你**：一句话，点名她的情况（孕周、想吃的口味、最近吃了什么/缺什么、身体不适、体重）。
+**食材（1 人份，生重）**
+- 食材 克数（家用量说明，如「约半根」）
+**调料**
+- 调料 克数或毫升（如：盐 1 g≈¼ 小勺）
 **步骤**
-1. 一步只做一件事：写清楚用什么锅、什么火（大/中/小火）、多长时间、怎么判断好了（颜色、声音、筷子能不能戳透）
-**小白提醒**：最容易翻车的一个点`;
-  const ate=[];for(let i=2;i>=0;i--){const t=bjToday()-i*86400000,d=dayGet(t);if(d.meals.length)ate.push(md5(t)+" "+d.meals.map(m=>m[1]).join("、"))}
-  const user=`我今天想吃：${want||"没特别想法，你按现在的孕周帮我搭配"}。${ate.length?"我最近 3 天记录的饮食："+ate.join("；")+"。请避开重复的菜，补上这几天明显缺的营养。":""}${prev&&prev.length?"上一批推荐过："+prev.map(s=>s.replace(/^#+\s*/,"")).join("、")+"，这次换不一样的。":""}`;
-  recBusy=true;$("recAiBtn").disabled=true;$("recAiBtn").textContent="小冰在想…";
-  const o=$("recAiOut");o.innerHTML=recHeader(want)+renderDishes("",true);
-  let text="",raf=0;
+1. ……
+**小白提醒**：最容易翻车的一个点和补救办法。
+**这顿怎么配**：配多少主食（克）、还可以加什么。`;
+  const user=`我今天想吃：${want||"没有特别想法，按我的情况帮我搭配"}。${prev&&prev.length?"上一批推荐过："+prev.map(x=>x.replace(/^#+\s*/,"")).join("、")+"，这次换不一样的。":""}
+下面是我在 App 里的记录（漏记不代表没吃）：
+${recContext()}`;
+  recBusy=true;recCtl=new AbortController();const btn=$("recAiBtn");btn.textContent="停止";btn.classList.add("ghost");
+  const o=$("recAiOut"),t0=Date.now();let text="",raf=0,think=false,last=Date.now(),why="",fin=false;
+  const paint=()=>{raf=0;if(fin)return;o.innerHTML=recHeader(want)+renderDishes(text,true,think?"小冰在想怎么搭配…":"小冰正在想菜单…");bindDish()};
+  paint();
+  const tick=setInterval(()=>{const st=$("recStatus");if(st&&!text)st.textContent=`${think?"小冰在想怎么搭配":"小冰正在想菜单"}… ${Math.round((Date.now()-t0)/1000)} 秒`;
+    if(Date.now()-last>60000){why="timeout";recCtl.abort("timeout")}},1000);
   try{
-    await aiCall(cfg,[{role:"system",content:sys},{role:"user",content:user}],d=>{text+=d;if(!raf)raf=requestAnimationFrame(()=>{raf=0;o.innerHTML=recHeader(want)+renderDishes(text,true)})},undefined,3200);
+    await aiCall(cfg,[{role:"system",content:sys},{role:"user",content:user}],(d,th)=>{last=Date.now();if(th)think=true;if(d)text+=d;if(!raf)raf=requestAnimationFrame(paint)},recCtl.signal,8000,{noThink:true});
+    fin=true;cancelAnimationFrame(raf);
+    if(!text.trim())throw new Error("模型这次没有给出内容，再点一次「让小冰推荐」重试。");
     ls.set("rec_ai",{q:want,text,at:Date.now()});
     o.innerHTML=recHeader(want)+renderDishes(text,false);bindDish();
   }catch(e){
-    o.innerHTML=`<div class="flag crit"><div><b>没拿到推荐</b>${esc(e instanceof TypeError?NET_ERR:e.message)}</div></div>`;
-  }finally{recBusy=false;$("recAiBtn").disabled=false;$("recAiBtn").textContent="让小冰推荐"}
+    fin=true;cancelAnimationFrame(raf);
+    const aborted=e&&(e.name==="AbortError"||recCtl.signal.aborted);
+    const msg=aborted?(why==="timeout"?"超过 60 秒没有收到任何内容，可能是网络不稳，换个网络再试。":"已停止。"):(e instanceof TypeError?NET_ERR:e.message);
+    if(text.trim()){ls.set("rec_ai",{q:want,text,at:Date.now()});o.innerHTML=recHeader(want)+renderDishes(text,false)+`<div class="flag warn"><div><b>没写完</b>${esc(msg)}</div></div>`;bindDish()}
+    else o.innerHTML=`<div class="flag crit"><div><b>没拿到推荐</b>${esc(msg)}</div></div>`;
+  }finally{clearInterval(tick);recBusy=false;recCtl=null;btn.textContent="让小冰推荐";btn.classList.remove("ghost")}
 }
 $("recAiBtn").onclick=()=>recAi(false);
 
@@ -2748,10 +2782,13 @@ async function aiErr(res){
   return `${map[res.status]||(res.status>=500?"服务商暂时繁忙，稍后再试":"请求失败")}（${res.status}${m?"："+String(m).slice(0,120):""}）`;
 }
 const NET_ERR="连不上 AI 接口。可能原因：① 手机没联网或网络不稳，换 Wi-Fi/流量再试；② 该服务商不允许网页直接调用（如通义千问/百炼），请改用「自建中转」；③ 接口地址填错。";
-async function aiCall(cfg,messages,onDelta,signal,maxTokens){
+async function aiCall(cfg,messages,onDelta,signal,maxTokens,opts){
+  const body={model:cfg.model,messages,stream:!!onDelta,temperature:0.6,max_tokens:maxTokens||2000};
+  /* DeepSeek 默认开思考模式，思考内容也计入 max_tokens；写菜谱这类任务关掉思考：出字快、不会被思考吃光长度 */
+  if(opts&&opts.noThink&&/deepseek/i.test(cfg.model||""))body.thinking={type:"disabled"};
   const res=await fetch(aiEndpoint(cfg.base),{method:"POST",signal,
     headers:{"Content-Type":"application/json","Authorization":"Bearer "+cfg.key},
-    body:JSON.stringify({model:cfg.model,messages,stream:!!onDelta,temperature:0.6,max_tokens:maxTokens||2000})});
+    body:JSON.stringify(body)});
   if(!res.ok)throw new Error(await aiErr(res));
   const ct=res.headers.get("content-type")||"";
   if(!onDelta)onDelta=()=>{};
@@ -2821,7 +2858,7 @@ async function aiSend(text){
   aiCtrl=new AbortController();let raf=0;
   const paint=()=>{raf=0;const b=$("aiLiveB");if(b){b.innerHTML=liveHTML();chatBottom()}};
   try{
-    await aiCall(cfg,msgs,(d,think)=>{if(d)aiLive.text+=d;if(think)aiLive.think=true;if(!raf)raf=requestAnimationFrame(paint)},aiCtrl.signal,2400);
+    await aiCall(cfg,msgs,(d,think)=>{if(d)aiLive.text+=d;if(think)aiLive.think=true;if(!raf)raf=requestAnimationFrame(paint)},aiCtrl.signal,8000);
     const full=aiLive.text,mi=full.indexOf("【记忆】");
     const n=mi>=0?memAdd(full.slice(mi+4)):0;
     const h2=aiHist();h2.push({r:"a",c:cleanAns(full)||"（没有收到回复内容，请再试一次）",mem:n||undefined});aiSaveHist(h2);
