@@ -2027,8 +2027,9 @@ window._day=fmtYMD(bjToday());
    App 外壳 v1.0.1：分页视图 / 今日概览与记录 / 医生小冰 / 小冰推荐菜 / 我的统计 / PWA
    发布新版本：改 APP_VERSION + CHANGELOG 顶部加一行 + sw.js 的 VERSION 改成同一个号
    ══════════════════════════════════════════════════════════ */
-const APP_VERSION="1.3.1";
+const APP_VERSION="1.3.2";
 const CHANGELOG=[
+  ["1.3.2","2026-12-09","华为 App 里的「版本与更新」只显示当前版本号和是否最新，不再列出更新记录；iPhone 保留完整更新记录。"],
   ["1.3.1","2026-12-09","小冰推荐菜修复一直转圈：关掉模型的长时间思考、放宽长度，等待时显示秒数，可随时停止，60 秒没反应会提示；推荐会结合你的孕周、最近 7 天饮食和睡眠不适、体重情况、今天定量还差多少和想吃的口味，先给「今天怎么搭」，每道菜写清 1 人份克数、调料用量和一步一步的做法（用什么锅、加多少水、什么火、多久、怎么看熟了）。"],
   ["1.3.0","2026-12-09","新增「吃喝 → 定量」：按孕期膳食指南给每天主食、蔬菜、水果、肉蛋奶、甜点的克数，一键打卡；新增体重增重曲线（按孕前 BMI 算推荐范围），每周六提醒称体重；睡姿增加 C 型枕、侧卧抬腿、午休靠坐和翻身起床方法；修复 iPhone 上小冰打字时看不到输入框。"],
   ["1.2.0","2026-12-08","睡姿全新改版：6 种睡姿（新增 30° 半侧卧、前倾半俯卧、U 型孕妇枕、右侧卧换边），每种都有真人比例示意图和枕头摆放位置，可按「哪里不舒服」直接选；医生小冰默认结合你最近 3–7 天（问题需要时 14–30 天）的饮食、喝水、运动、睡姿记录来回答，说「不参考我的数据」即可关闭；小冰推荐菜会避开最近吃过的。"],
@@ -3028,14 +3029,20 @@ $("bkFile").onchange=async e=>{
   try{importText(await f.text())}catch(err){toast("导入失败："+esc(err.message||err))}
 };
 $("verNow").textContent="当前 v"+APP_VERSION;
-$("verList").innerHTML=CHANGELOG.map(([v,d,t])=>`<div><b>v${esc(v)}</b> · ${esc(d)}<br>${esc(t)}</div>`).join("");
+/* 华为 App 内：只显示当前版本号 + 检查结果，不列历次更新记录；iOS/浏览器保留完整记录 */
+if(inAppWeb)$("verList").innerHTML=`<div id="verState"><b>当前版本 v${APP_VERSION}</b><br>点「检查更新」确认是不是最新版本</div>`;
+else $("verList").innerHTML=CHANGELOG.map(([v,d,t])=>`<div><b>v${esc(v)}</b> · ${esc(d)}<br>${esc(t)}</div>`).join("");
 let swReg=null;
 async function checkUpdate(){
+  const vs=$("verState"),hm=()=>{const d=new Date(Date.now()+8*3600e3);return String(d.getUTCHours()).padStart(2,"0")+":"+String(d.getUTCMinutes()).padStart(2,"0")};
+  const show=h=>{if(vs)vs.innerHTML=h};
+  show(`<b>当前版本 v${APP_VERSION}</b><br>正在检查…`);
   try{if(swReg)swReg.update().catch(()=>{});
     const txt=await (await fetch("./index.html?t="+Date.now(),{cache:"no-store"})).text();
     const m=txt.match(/const APP_VERSION="([^"]+)"/),v=m&&m[1];
-    if(v&&v!==APP_VERSION)toast(`发现新版本 v${esc(v)}`,"立即刷新",()=>location.reload(),15000);else toast(`已是最新版本 v${APP_VERSION}`);
-  }catch(e){toast("检查失败，稍后再试")}
+    if(v&&v!==APP_VERSION){show(`<b>当前版本 v${APP_VERSION}</b><br>有新版本 v${esc(v)}，点「立即刷新」更新`);toast(`发现新版本 v${esc(v)}`,"立即刷新",()=>location.reload(),15000)}
+    else{show(`<b>当前版本 v${APP_VERSION}</b><br>✓ 已是最新版本（${hm()} 检查）`);toast(`已是最新版本 v${APP_VERSION}`)}
+  }catch(e){show(`<b>当前版本 v${APP_VERSION}</b><br>检查失败，联网后再点一次`);toast("检查失败，稍后再试")}
 }
 $("verCheck").onclick=checkUpdate;
 
