@@ -153,9 +153,71 @@ def pose_semi():
     return svg_wrap(W, H, bg + body, "半坐卧斜坡")
 
 
+# ───────── ⑦ C 型孕妇枕 ─────────
+def pose_c():
+    b, layers, J = side_scene(H=(122, 72), far_leg=(38, 74), near_leg=(52, 86), far_arm=(78, 112), near_arm=(48, 104, 0, 0.8))
+    hc = J["hc"]
+    # C 型：弯头托头 → 沿身前（肚子前面）→ 下端夹在两膝之间
+    K1, K2 = J["fl"]["K"], J["nl"]["K"]
+    kc = ((K1[0] + K2[0]) / 2, (K1[1] + K2[1]) / 2)
+    Cp = tube([(hc[0] + 6, hc[1] + 16), (hc[0] - 10, hc[1] + 6), (hc[0] - 8, hc[1] - 14), (hc[0] + 12, hc[1] - 24),
+               (92, 44), (124, 43), (kc[0] - 2, kc[1] + 3), (kc[0] + 12, kc[1] + 9)], 22, "#FFF1DD", "#E2B472")
+    marks = lbl(hc[0] - 22, hc[1] + 2, 1, "#D99A45") + lbl(104, 30, 2, "#D99A45") + lbl(kc[0] + 22, kc[1] + 4, 3, "#D99A45")
+    body = compose(layers, {"torso": Cp, "end": marks})
+    return svg_wrap(W0, H0, bed() + body, "C型孕妇枕侧卧")
+
+
+# ───────── ⑧ 侧卧抬腿（下肢水肿 / 抽筋） ─────────
+def pose_elev():
+    b, layers, J = side_scene(H=(112, 70), far_leg=(24, 34), near_leg=(34, 46), far_arm=(70, 100), near_arm=(-6, 112, 25, 0.45))
+    hc = J["hc"]
+    head_p = pillow(hc[0] + 2, hc[1] + 3, 46, 70, 0)
+    # 小腿到脚下面的长枕（把小腿垫高 10–15 cm）
+    A1, A2 = J["fl"]["A"], J["nl"]["A"]
+    K1 = J["fl"]["K"]
+    lp = pillow((K1[0] + A1[0]) / 2 + 6, (K1[1] + A1[1]) / 2 + 2, 56, 34, math.degrees(math.atan2(A1[1] - K1[1], A1[0] - K1[0])),
+                fill=C["sky"], stroke=C["skyL"])
+    K2 = J["nl"]["K"]
+    kc = ((K1[0] + K2[0]) / 2, (K1[1] + K2[1]) / 2)
+    knee = pillow(kc[0] - 2, kc[1] + 2, 26, 18, -20, fill=C["butter"], stroke=C["butterL"], seam=False)
+    ix, iy = 180, 22
+    inset = (f'<g><rect x="{ix-28}" y="{iy-16}" width="58" height="34" rx="6" fill="#FFFFFF" stroke="{C["bedL"]}"/>'
+             f'<text x="{ix+1}" y="{iy-8.5}" font-size="4.6" fill="{C["line"]}" text-anchor="middle" font-family="Microsoft YaHei,PingFang SC,sans-serif">侧面看：小腿略高于膝</text>'
+             f'<path d="M{ix-24} {iy+13} H{ix+26}" stroke="{C["pilL"]}" stroke-width="1.1"/>'
+             f'<rect x="{ix+2}" y="{iy+3}" width="22" height="10" rx="4" fill="{C["sky"]}" stroke="{C["skyL"]}" stroke-width=".9"/>'
+             f'<path d="M{ix-22} {iy+9} L{ix+2} {iy+5} L{ix+24} {iy-0.5}" fill="none" stroke="{C["skin2"]}" stroke-width="4.2" stroke-linecap="round"/>'
+             f'<path d="M{ix-22} {iy+9} L{ix+2} {iy+5} L{ix+24} {iy-0.5}" fill="none" stroke="{C["line"]}" stroke-width=".6" stroke-linecap="round" opacity=".6"/>'
+             f'<text x="{ix+13}" y="{iy+10.4}" font-size="4.2" fill="{C["skyL"]}" text-anchor="middle" font-family="Microsoft YaHei,PingFang SC,sans-serif">10–15 cm</text></g>')
+    marks = lbl(hc[0] - 6, hc[1] + 30, 1, C["skyL"]) + lbl(A1[0] + 4, A1[1] + 16, 2, C["skyL"]) + lbl(kc[0] - 12, kc[1] - 12, 3, C["butterL"])
+    body = compose(layers, {"shadow": head_p + lp, "torso": knee, "end": marks + inset})
+    return svg_wrap(W0, H0, bed() + body, "侧卧抬腿")
+
+
+# ───────── ⑨ 午休 · 沙发靠坐抬脚（侧面看） ─────────
+def pose_nap():
+    bx, by, bw, bh = box()
+    x0, y0, x1, y1 = bx + 1, by + 1, bx + bw - 1, by + bh - 1
+    bg = ('<g data-bg="1">'
+          f'<rect x="{f2(x0)}" y="{f2(y0)}" width="{f2(x1-x0)}" height="{f2(y1-y0)}" rx="8" fill="#F6F4FA" stroke="{C["bedL"]}"/>'
+          f'<path d="M{f2(x0+4)} 112 H{f2(x1-4)}" stroke="{C["pilL"]}" stroke-width="1.2"/></g>')
+    sofa = (f'<path d="M30 112 L30 96 L112 96 L112 112 Z" fill="#DCD0EE" stroke="#B9A9D6" stroke-width="1.2" stroke-linejoin="round"/>'
+            f'<path d="M30 98 L12 36 Q11 30 17 29 L24 28 Q29 28 30 33 L50 92 Z" fill="#E9E1F4" stroke="#B9A9D6" stroke-width="1.2" stroke-linejoin="round"/>'
+            f'<rect x="42" y="86" width="68" height="13" rx="5" fill="#E9E1F4" stroke="#B9A9D6" stroke-width="1.2"/>'
+            f'<rect x="148" y="88" width="40" height="24" rx="5" fill="#E9E1F4" stroke="#B9A9D6" stroke-width="1.2"/>')
+    b = Body((70, 78), 238, neck=8, front=1)
+    layers, J = draw_body(b, (58, 14), (64, 18), (20, 70), (6, 96, -70, 0.55), show_far_arm=False)
+    hc = J["hc"]
+    lumbar = pillow(52, 72, 22, 12, 58, fill=C["butter"], stroke=C["butterL"], seam=False, n=3)
+    Nk = J["N"]; bkn = b.tn(b.trunk); neckp = pillow(Nk[0] - bkn[0] * 6.5, Nk[1] - bkn[1] * 6.5, 17, 10, 58, fill="#FFFFFF", stroke=C["pilL"], seam=False, n=3)
+    marks = lbl(44, 66, 1, C["butterL"]) + lbl(Nk[0] - 18, Nk[1] - 2, 2, C["skyL"]) + lbl(168, 100, 3, "#9C87CC")
+    body = compose(layers, {"shadow": sofa + lumbar + neckp, "end": marks})
+    return svg_wrap(W0, H0, bg + body, "午休靠坐抬脚")
+
+
+
 if __name__ == "__main__":
     figs = {}
-    for k, fn in [("tri", pose_tri), ("tilt", pose_tilt), ("right", pose_right), ("front", pose_front), ("u", pose_u), ("semi", pose_semi)]:
+    for k, fn in [("tri", pose_tri), ("tilt", pose_tilt), ("right", pose_right), ("front", pose_front), ("u", pose_u), ("semi", pose_semi), ("c", pose_c), ("elev", pose_elev), ("nap", pose_nap)]:
         start("p" + k + "_"); CTX["box"] = BOX.get(k)
         figs[k] = fn()
     html = "<html><body style='margin:0;background:#fff'>" + "".join(
