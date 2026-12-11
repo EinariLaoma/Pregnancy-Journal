@@ -7,13 +7,36 @@ import { common, ConfigurationConstant } from '@kit.AbilityKit';
 const APP_URL: string = 'https://einarilaoma.github.io/Pregnancy-Journal/';
 const BG: string = '#FFF6FA';
 
+/* ★v1.4.0：给网页用的小桥（网页里叫 window.pjShell）
+   网页切到夜间/白天主题时调用 setBar(true/false)，状态栏和底部手势条的图标跟着变白/变黑 */
+class ShellBridge {
+  ctx: common.UIAbilityContext | null = null;
+
+  setBar(dark: boolean): void {
+    if (this.ctx === null) {
+      return;
+    }
+    const c: string = dark ? '#FFFFFF' : '#000000';
+    window.getLastWindow(this.ctx).then((win: window.Window) => {
+      win.setWindowSystemBarProperties({
+        statusBarColor: '#00000000',
+        statusBarContentColor: c,
+        navigationBarColor: '#00000000',
+        navigationBarContentColor: c
+      });
+    }).catch(() => {});
+  }
+}
+
 @Entry
 @Component
 struct Index {
   controller: webview.WebviewController = new webview.WebviewController();
+  bridge: ShellBridge = new ShellBridge();
 
   aboutToAppear(): void {
     const ctx = getContext(this) as common.UIAbilityContext;
+    this.bridge.ctx = ctx;
     // ★v1.1.0：系统深色模式时状态栏图标用白色，浅色模式用黑色
     let dark: boolean = false;
     try {
@@ -77,6 +100,16 @@ struct Index {
         .domStorageAccess(true)
         .databaseAccess(true)
         .fileAccess(false)
+        // ★v1.4.0：网页能读到手机的深浅色设置（主题选「自动」时跟着手机变），不做强制反色
+        .darkMode(WebDarkMode.Auto)
+        .forceDarkAccess(false)
+        // ★v1.4.0：注册 window.pjShell，让网页切主题时同步状态栏图标颜色
+        .javaScriptProxy({
+          object: this.bridge,
+          name: 'pjShell',
+          methodList: ['setBar'],
+          controller: this.controller
+        })
         // ★v1.1.0：网页铺满到状态栏和底部手势条下面（网页用 env(safe-area-inset-*) 自己留白）
         .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM])
         // ★v1.1.0：键盘弹出时网页高度跟着缩短，记录面板/小冰输入框停在键盘上方

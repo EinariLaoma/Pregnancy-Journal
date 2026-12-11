@@ -6,6 +6,7 @@
 <meta name="format-detection" content="telephone=no">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#FFF6FA">
+<script>/* 首帧前套用主题（与 applyTheme 同逻辑） */(function(){try{var r=document.documentElement,t=JSON.parse(localStorage.getItem("pk2theme")||"null")||{},m=t.mode||"auto",d=m==="night"||(m==="auto"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);r.setAttribute("data-theme",d?"dark":"light");r.setAttribute("data-pal",d?(t.night||"candyN"):(t.day||"candy"))}catch(e){}})()</script>
 <meta name="description" content="孕期日记：精准孕周时钟、产检时间轴、睡姿与脐带绕颈指南、胎盘低置护航、免葱食谱与离线食材库。">
 <title>孕期日记</title>
 <meta name="robots" content="noindex,nofollow">
@@ -49,6 +50,8 @@ html,body{margin:0;padding:0}
   --f:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC","HarmonyOS Sans SC","MiSans","Source Han Sans SC","Noto Sans CJK SC","Heiti SC",sans-serif;
   --sat:env(safe-area-inset-top,0px); --sab:env(safe-area-inset-bottom,0px);
   --bar:54px; --side:clamp(190px,16vw,250px);
+  --avg:linear-gradient(135deg,#FFB3CF,#FF8FB8 55%,#B9A4F0); --glow:rgba(255,143,184,.38);
+  --bgA:var(--pink-s); --bgB:var(--mint-s); --bgC:var(--lav-s);
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --pink:#FF9FC4; --pink-s:#3D2330;
@@ -84,14 +87,26 @@ html,body{margin:0;padding:0}
   --shadow-l:0 2px 6px rgba(0,0,0,.35),0 18px 44px rgba(0,0,0,.4);
   color-scheme:dark;
 }
+/* ═════ 主题色板（v1.4.0）：data-theme=light/dark 决定深浅，data-pal 决定配色 ═════ */
+:root[data-theme="light"][data-pal="mint"]{--pink:#1C9A81;--pink-s:#D3F2EA;--bg:#F2FAF7;--bg2:#EEF6FB;--bg3:#F4FAF1;--sunken:#ECF6F2;--ink:#22413A;--ink2:#5A7870;--ink3:#8FA8A1;--line:#D7EBE4;--line2:#C1DCD3;--shadow:0 1px 2px rgba(30,90,75,.05),0 8px 24px rgba(30,90,75,.08);--shadow-l:0 2px 6px rgba(30,90,75,.08),0 18px 44px rgba(30,90,75,.13);--avg:linear-gradient(135deg,#8FE0CB,#3FBFA3 55%,#7CC7E8);--glow:rgba(63,191,163,.36);--bgA:#D3F2EA;--bgB:#DCEEFA;--bgC:#E8F5DA;}
+:root[data-theme="light"][data-pal="peach"]{--pink:#DD703E;--pink-s:#FDE4D6;--bg:#FFF7F0;--bg2:#FFF8EA;--bg3:#FFF1EE;--sunken:#FBEFE6;--ink:#4C392F;--ink2:#836757;--ink3:#B39C8E;--line:#F2DFD1;--line2:#E5CCBA;--shadow:0 1px 2px rgba(120,70,40,.05),0 8px 24px rgba(120,70,40,.08);--shadow-l:0 2px 6px rgba(120,70,40,.08),0 18px 44px rgba(120,70,40,.13);--avg:linear-gradient(135deg,#FFC9A3,#F09062 55%,#F3B54C);--glow:rgba(240,144,98,.36);--bgA:#FDE1D0;--bgB:#FCEFC9;--bgC:#FBE0E2;}
+:root[data-theme="light"][data-pal="sky"]{--pink:#3A8BDA;--pink-s:#DCEBFB;--bg:#F4F8FD;--bg2:#EFF8F7;--bg3:#F4F2FD;--sunken:#ECF2FA;--ink:#273A51;--ink2:#5B6F87;--ink3:#93A3B7;--line:#DAE5F1;--line2:#C5D4E6;--shadow:0 1px 2px rgba(40,70,120,.05),0 8px 24px rgba(40,70,120,.08);--shadow-l:0 2px 6px rgba(40,70,120,.08),0 18px 44px rgba(40,70,120,.13);--avg:linear-gradient(135deg,#A9D3FA,#4C9BE8 55%,#8E9CF0);--glow:rgba(76,155,232,.36);--bgA:#D8E9FB;--bgB:#D6F1EC;--bgC:#E4E1FB;}
+:root[data-theme="light"][data-pal="lilac"]{--pink:#8A6BDE;--pink-s:#ECE5FD;--bg:#F9F6FF;--bg2:#F3F5FF;--bg3:#FDF3F9;--sunken:#F2EDFB;--ink:#3E3457;--ink2:#73688D;--ink3:#A59CB9;--line:#E6DFF4;--line2:#D5CAEB;--shadow:0 1px 2px rgba(70,50,120,.05),0 8px 24px rgba(70,50,120,.08);--shadow-l:0 2px 6px rgba(70,50,120,.08),0 18px 44px rgba(70,50,120,.13);--avg:linear-gradient(135deg,#D2C2FA,#9B80EA 55%,#F0A6CF);--glow:rgba(155,128,234,.36);--bgA:#E7DFFC;--bgB:#DCE6FB;--bgC:#FAE0EE;}
+:root[data-theme="light"][data-pal="oat"]{--pink:#B3824F;--pink-s:#F1E4D5;--bg:#FAF6F0;--bg2:#F5F4EB;--bg3:#F8F0EA;--sunken:#F2EBE1;--ink:#45382E;--ink2:#78695C;--ink3:#A99A8C;--line:#E9DED0;--line2:#DACBB9;--shadow:0 1px 2px rgba(90,65,40,.05),0 8px 24px rgba(90,65,40,.08);--shadow-l:0 2px 6px rgba(90,65,40,.08),0 18px 44px rgba(90,65,40,.13);--avg:linear-gradient(135deg,#E6CBA8,#C0905F 55%,#A3B78C);--glow:rgba(185,135,90,.34);--bgA:#EEE1D0;--bgB:#E5EDD9;--bgC:#F3E4DD;}
+:root[data-theme="dark"][data-pal="star"]{--pink:#8FB6FF;--pink-s:#1C2A48;--bg:#0E1424;--bg2:#0E1923;--bg3:#141529;--surface:#172036;--surface-t:rgba(30,40,66,.72);--glass:rgba(23,31,52,.7);--pop:rgba(22,30,50,.985);--sunken:#121A2C;--ink:#E6EDFF;--ink2:#A7B4D3;--ink3:#7584A5;--line:#25304A;--line2:#33405E;--avg:linear-gradient(135deg,#A8C6FF,#6F95F2 55%,#B49CF5);--glow:rgba(111,149,242,.4);--bgA:#1A2647;--bgB:#0F2638;--bgC:#221C45;}
+:root[data-theme="dark"][data-pal="amber"]{--pink:#F0B068;--pink-s:#3A2A17;--sky:#8DBBCB;--sky-s:#1C2A2D;--lav:#C9A6D6;--lav-s:#2E2330;--bg:#16110D;--bg2:#17130C;--bg3:#1B130F;--surface:#231B15;--surface-t:rgba(44,34,26,.72);--glass:rgba(38,29,22,.72);--pop:rgba(35,27,21,.985);--sunken:#1D1712;--ink:#F4E6D4;--ink2:#C4AE95;--ink3:#8F7C68;--line:#362A20;--line2:#47382A;--avg:linear-gradient(135deg,#F6CB8E,#E79B55 55%,#D9785E);--glow:rgba(231,155,85,.38);--bgA:#3A2716;--bgB:#2E2614;--bgC:#3A1E19;}
+:root[data-theme="dark"][data-pal="forest"]{--pink:#6FD1A4;--pink-s:#173326;--bg:#0D1613;--bg2:#0D1717;--bg3:#111A14;--surface:#15221D;--surface-t:rgba(26,40,34,.72);--glass:rgba(21,34,29,.72);--pop:rgba(20,32,27,.985);--sunken:#111C18;--ink:#E2F2EA;--ink2:#A3C1B3;--ink3:#6E8D7F;--line:#22352D;--line2:#2E463C;--avg:linear-gradient(135deg,#9BE5C2,#4FBF8F 55%,#7FC4D6);--glow:rgba(79,191,143,.38);--bgA:#16382A;--bgB:#12303A;--bgC:#1E3320;}
+:root[data-theme="dark"][data-pal="oled"]{--pink:#FF9FC4;--pink-s:#2A1520;--bg:#000000;--bg2:#000000;--bg3:#000000;--surface:#121014;--surface-t:rgba(24,22,27,.82);--glass:rgba(16,15,18,.8);--pop:rgba(18,17,20,.99);--sunken:#0A090B;--ink:#F1ECF3;--ink2:#ABA2B0;--ink3:#77707C;--line:#252128;--line2:#332E37;--avg:linear-gradient(135deg,#FFB3CF,#FF8FB8 55%,#B9A4F0);--glow:rgba(255,143,184,.3);--bgA:#000000;--bgB:#000000;--bgC:#000000;}
+:root[data-theme="dark"]{--avg:linear-gradient(135deg,#FFB3CF,#FF8FB8 55%,#B9A4F0)}
+:root[data-pal="oled"] body{background-image:none}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{
   margin:0;font-family:var(--f);color:var(--ink);font-size:calc(14px*var(--tf,1));line-height:1.7;
   background:var(--bg);
   background-image:
-    radial-gradient(900px 620px at 12% -8%, var(--pink-s) 0%, transparent 62%),
-    radial-gradient(760px 540px at 92% 6%, var(--mint-s) 0%, transparent 60%),
-    radial-gradient(820px 600px at 50% 104%, var(--lav-s) 0%, transparent 62%);
+    radial-gradient(900px 620px at 12% -8%, var(--bgA) 0%, transparent 62%),
+    radial-gradient(760px 540px at 92% 6%, var(--bgB) 0%, transparent 60%),
+    radial-gradient(820px 600px at 50% 104%, var(--bgC) 0%, transparent 62%);
   background-attachment:fixed;
   font-variant-numeric:tabular-nums;
   -webkit-text-size-adjust:100%;
@@ -487,7 +502,7 @@ input[type=password],input[type=url],input[type=search]{width:100%;background:va
   background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(165%);backdrop-filter:blur(18px) saturate(165%);
   border-bottom:1px solid var(--line)}
 .ap-av{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;
-  background:linear-gradient(135deg,#FFB3CF,#FF8FB8 55%,#B9A4F0);box-shadow:0 3px 10px rgba(255,143,184,.35);transition:transform .15s}
+  background:var(--avg);box-shadow:0 3px 10px var(--glow);transition:transform .15s}
 .ap-av:active{transform:scale(.9)}
 .ap-av svg{width:32px;height:32px}
 .ap-av.back{background:var(--surface-t);border:1px solid var(--line2);box-shadow:none;color:var(--ink)}
@@ -516,7 +531,7 @@ input[type=password],input[type=url],input[type=search]{width:100%;background:va
 .tab[aria-current="true"]{color:var(--pink)}
 .tab[aria-current="true"] .tab-ic{background:var(--pink-s)}
 .tab-ai .tab-ic,.tab-ai[aria-current="true"] .tab-ic{width:56px;height:56px;margin-top:-26px;border-radius:50%;
-  background:linear-gradient(135deg,#FFB3CF,#FF8FB8 55%,#B9A4F0);box-shadow:0 6px 16px rgba(255,143,184,.45);border:3px solid var(--bg)}
+  background:var(--avg);box-shadow:0 6px 16px var(--glow);border:3px solid var(--bg)}
 .tab-ai svg{width:40px;height:40px}
 :root.kb #tabbar{display:none}
 
@@ -527,7 +542,7 @@ input[type=password],input[type=url],input[type=search]{width:100%;background:va
 .segf{display:flex;gap:2px;padding:3px;border-radius:14px;background:var(--glass);border:1px solid var(--line);
   -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);position:sticky;top:calc(var(--sat) + 62px);z-index:20}
 .segf button{flex:1;padding:8px 2px;border-radius:11px;font-size:calc(13px*var(--tf,1));font-weight:700;color:var(--ink2);white-space:nowrap}
-.segf button[aria-pressed="true"]{background:var(--pink);box-shadow:0 2px 8px rgba(255,143,184,.35)}
+.segf button[aria-pressed="true"]{background:var(--pink);box-shadow:0 2px 8px var(--glow)}
 .panel{display:none}
 .panel.on{display:block;animation:vin .2s ease}
 .seg{display:inline-flex;background:var(--surface);border-radius:999px;padding:3px;border:1px solid var(--line)}
@@ -609,7 +624,7 @@ input[type=password],input[type=url],input[type=search]{width:100%;background:va
   overflow-y:auto;padding:calc(16px + var(--sat)) 14px calc(24px + var(--sab));overscroll-behavior:contain}
 #drawer.on{transform:none;visibility:visible;transition:transform .28s cubic-bezier(.2,.8,.2,1)}
 .dr-head{display:flex;align-items:center;gap:12px;padding:2px 2px 14px;border-bottom:1px solid var(--line)}
-.dr-av{flex:none;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#FFB3CF,#FF8FB8 55%,#B9A4F0)}
+.dr-av{flex:none;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:var(--avg)}
 .dr-av svg{width:44px;height:44px}
 .dr-head input{font-size:calc(16px*var(--tf,1));font-weight:700;border:0;background:none;padding:2px 0;border-bottom:1px dashed var(--line2);border-radius:0;width:100%}
 .dr-head .sub{font-size:calc(12px*var(--tf,1));color:var(--ink3)}
@@ -649,7 +664,7 @@ details.dr-sec[open]>summary::after{transform:rotate(90deg)}
 .chat-bar{flex:none;padding:6px 0 10px}
 .chat-empty{margin:auto 0;text-align:center;padding:8px 6px}
 .chat-empty .big{width:82px;height:82px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;
-  background:linear-gradient(135deg,#FFB3CF,#FF8FB8 55%,#B9A4F0);box-shadow:0 8px 22px rgba(255,143,184,.35)}
+  background:var(--avg);box-shadow:0 8px 22px var(--glow)}
 .chat-empty .big svg{width:66px;height:66px}
 .chat-empty b{font-size:calc(17px*var(--tf,1))}
 .chat-empty p{font-size:calc(12.5px*var(--tf,1));color:var(--ink2);margin:6px auto 12px;max-width:300px;line-height:1.65}
@@ -658,7 +673,7 @@ details.dr-sec[open]>summary::after{transform:rotate(90deg)}
 .msg.u{align-self:flex-end;background:var(--pink);border-bottom-right-radius:5px;white-space:pre-wrap}
 .ma{display:flex;gap:7px;align-items:flex-start;max-width:96%}
 .ma>div{min-width:0}
-.bot-av{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#FFB3CF,#FF8FB8 55%,#B9A4F0)}
+.bot-av{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--avg)}
 .bot-av svg{width:25px;height:25px}
 .msg.a{max-width:100%;background:var(--surface);border:1px solid var(--line);border-bottom-left-radius:5px}
 .msg.a p+p,.msg.a p+ul,.msg.a p+ol,.msg.a ul+p,.msg.a ol+p,.msg.a h4+p{margin-top:6px}
@@ -756,10 +771,51 @@ input,textarea,select{font-size:max(16px,calc(16px*var(--tf,1)))!important}
 .srch{position:relative}
 .srch svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--ink3)}
 .srch input{padding-left:34px!important;border-radius:999px!important}
+/* 头像：图片头像 + 可点击的小相机角标 */
+.ap-av,.dr-av,.me-av{position:relative}
+.av-img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.dr-av,.me-av{cursor:pointer;border:0;padding:0}
+.av-cam{position:absolute;right:-2px;bottom:-2px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;
+  background:var(--surface);color:var(--pink);box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.av-cam svg{width:12px!important;height:12px!important}
+/* 主题与头像 */
+.lk-lbl{font-size:calc(12.5px*var(--tf,1));color:var(--ink2);font-weight:700;margin:14px 2px 7px}
+.lk-lbl small{font-weight:400;color:var(--ink3)}
+.lk-av{display:flex;align-items:center;gap:12px}
+.lk-av .dr-av{width:58px;height:58px}
+.lk-mode{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.lk-mode button{padding:8px 4px;border-radius:12px;background:var(--sunken);border:1.5px solid transparent;font-size:calc(12.5px*var(--tf,1));line-height:1.35;color:var(--ink2)}
+.lk-mode button small{display:block;font-size:calc(10.5px*var(--tf,1));color:var(--ink3)}
+.lk-mode button[aria-pressed="true"]{border-color:var(--pink);color:var(--ink);background:var(--pink-s)}
+.lk-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.th-card{position:relative;text-align:left;border-radius:14px;padding:6px;background:var(--sunken);border:2px solid transparent}
+.th-card[aria-pressed="true"]{border-color:var(--pink)}
+.th-card[aria-pressed="true"]::after{content:"✓";position:absolute;top:10px;right:10px;width:18px;height:18px;border-radius:50%;
+  background:var(--pink);color:var(--surface);font-size:11px;line-height:18px;text-align:center;font-weight:700}
+.th-card.live[aria-pressed="true"]::before{content:"使用中";position:absolute;top:10px;left:10px;font-size:9.5px;line-height:1;padding:3px 5px;border-radius:6px;background:rgba(0,0,0,.45);color:#fff}
+.th-prev{display:block;width:100%;height:auto;border-radius:9px}
+.th-card b{display:block;font-size:calc(12.5px*var(--tf,1));margin:5px 2px 0;color:var(--ink)}
+.th-card small{display:block;font-size:calc(10.5px*var(--tf,1));color:var(--ink3);margin:0 2px 1px;line-height:1.35}
+.lk-note{font-size:calc(11.5px*var(--tf,1));color:var(--ink3);margin:7px 2px 0;line-height:1.55}
+.lk-note.warn{color:var(--ink2);background:var(--butter-s);border-radius:10px;padding:7px 9px}
+/* 换头像面板 */
+.av-stage{position:relative;width:min(260px,72vw);aspect-ratio:1;margin:10px auto 6px;border-radius:16px;overflow:hidden;background:#111;touch-action:none;user-select:none;-webkit-user-select:none}
+.av-stage canvas{width:100%;height:100%;display:block}
+.av-stage .ring{position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 999px rgba(0,0,0,.5);border:2px solid rgba(255,255,255,.9);pointer-events:none}
+.av-zoom{display:flex;align-items:center;gap:10px;margin:6px 4px 2px;color:var(--ink3);font-size:13px}
+.av-zoom input{flex:1;accent-color:var(--pink)}
+.av-pre{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.av-pre button{aspect-ratio:1;border-radius:50%;background:var(--avg);display:grid;place-items:center;border:2.5px solid transparent;padding:0}
+.av-pre button svg{width:82%;height:82%}
+.av-pre button[aria-pressed="true"]{border-color:var(--ink)}
+.av-pick{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:4px;padding:11px}
+.av-pick input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.av-pick{position:relative;overflow:hidden}
+.av-pick svg{width:20px;height:20px;flex:none}
 
 /* 我 */
 .me-head{display:flex;align-items:center;gap:12px}
-.me-av{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#FFB3CF,#FF8FB8 55%,#B9A4F0)}
+.me-av{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--avg)}
 .me-av svg{width:48px;height:48px}
 .me-name{font-size:calc(17px*var(--tf,1));font-weight:700}
 .me-sub{font-size:calc(12px*var(--tf,1));color:var(--ink2)}
@@ -882,6 +938,13 @@ input,textarea,select{font-size:max(16px,calc(16px*var(--tf,1)))!important}
 <symbol id="i-run" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="4.5" r="2"/><path d="M9 21l2.5-5.5L14 17v4M7 12.5l2.5-3.5 4 1.5 2.5 3H19"/><path d="M11.5 15.5 13.5 10"/></g></symbol>
 <symbol id="i-trash" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></g></symbol>
 <symbol id="av-egg" viewBox="0 0 40 40"><path d="M20 5c6 0 11 8 11 15a11 11 0 0 1-22 0C9 13 14 5 20 5Z" fill="#fff"/><circle cx="16.2" cy="20" r="1.7" fill="#4B3A54"/><circle cx="23.8" cy="20" r="1.7" fill="#4B3A54"/><path d="M17.6 24.2a3.2 3.2 0 0 0 4.8 0" stroke="#4B3A54" stroke-width="1.5" fill="none" stroke-linecap="round"/><ellipse cx="12.8" cy="23.2" rx="2" ry="1.3" fill="#FF8FB8" opacity=".6"/><ellipse cx="27.2" cy="23.2" rx="2" ry="1.3" fill="#FF8FB8" opacity=".6"/></symbol>
+<symbol id="i-palette" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5a8.5 8.5 0 0 0 0 17c1.4 0 2-.9 2-1.8 0-1.3-1.2-1.6-1.2-2.8 0-1 .8-1.6 1.9-1.6h2.1a3.7 3.7 0 0 0 3.7-3.7C20.5 6.9 16.7 3.5 12 3.5Z"/><circle cx="7.6" cy="11.2" r="1" fill="currentColor"/><circle cx="10.4" cy="7.6" r="1" fill="currentColor"/><circle cx="14.9" cy="7.7" r="1" fill="currentColor"/></g></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5h3l1.6-2.5h6.8L17 8.5h3v10H4z"/><circle cx="12" cy="13.2" r="3.2"/></g></symbol>
+<symbol id="av-bunny" viewBox="0 0 40 40"><ellipse cx="15" cy="12" rx="3.6" ry="8.5" fill="#fff" transform="rotate(-10 15 12)"/><ellipse cx="25" cy="12" rx="3.6" ry="8.5" fill="#fff" transform="rotate(10 25 12)"/><ellipse cx="15" cy="12.5" rx="1.6" ry="6" fill="#FFC2D6" transform="rotate(-10 15 12)"/><ellipse cx="25" cy="12.5" rx="1.6" ry="6" fill="#FFC2D6" transform="rotate(10 25 12)"/><ellipse cx="20" cy="25" rx="11" ry="9.6" fill="#fff"/><circle cx="16" cy="24" r="1.6" fill="#4B3A54"/><circle cx="24" cy="24" r="1.6" fill="#4B3A54"/><path d="M19 27.2h2l-1 1.1z" fill="#FF8FB8"/><path d="M18 29.3q2 1.3 4 0" stroke="#4B3A54" stroke-width="1.2" fill="none" stroke-linecap="round"/><ellipse cx="12.6" cy="27.4" rx="1.9" ry="1.2" fill="#FF8FB8" opacity=".5"/><ellipse cx="27.4" cy="27.4" rx="1.9" ry="1.2" fill="#FF8FB8" opacity=".5"/></symbol>
+<symbol id="av-cat" viewBox="0 0 40 40"><path d="M9.5 9.5 16 15h8l6.5-5.5L31 22H9z" fill="#fff"/><path d="M11.6 12.4 14.6 15h-2.8zM28.4 12.4 25.4 15h2.8z" fill="#FFC2D6"/><ellipse cx="20" cy="23.5" rx="12" ry="10" fill="#fff"/><path d="M14.4 22.6q1.6-1.6 3.2 0M22.4 22.6q1.6-1.6 3.2 0" stroke="#4B3A54" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M19 25.6h2l-1 1.1z" fill="#FF8FB8"/><path d="M17.8 27.6q1.1 1 2.2 0 1.1 1 2.2 0" stroke="#4B3A54" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M8 25.5l5-.6M8.4 28.4l4.8-1.4M32 25.5l-5-.6M31.6 28.4l-4.8-1.4" stroke="#C9BDD1" stroke-width=".9" stroke-linecap="round"/></symbol>
+<symbol id="av-bear" viewBox="0 0 40 40"><circle cx="11.5" cy="13" r="5" fill="#fff"/><circle cx="28.5" cy="13" r="5" fill="#fff"/><circle cx="11.5" cy="13" r="2.4" fill="#F3D9C4"/><circle cx="28.5" cy="13" r="2.4" fill="#F3D9C4"/><circle cx="20" cy="23" r="12" fill="#fff"/><ellipse cx="20" cy="27" rx="5.4" ry="4" fill="#F7E6D8"/><circle cx="15.4" cy="21.4" r="1.6" fill="#4B3A54"/><circle cx="24.6" cy="21.4" r="1.6" fill="#4B3A54"/><ellipse cx="20" cy="25.6" rx="1.8" ry="1.3" fill="#4B3A54"/><path d="M18.4 28.4q1.6 1.2 3.2 0" stroke="#4B3A54" stroke-width="1.1" fill="none" stroke-linecap="round"/><ellipse cx="11.8" cy="25.4" rx="1.9" ry="1.2" fill="#FF8FB8" opacity=".45"/><ellipse cx="28.2" cy="25.4" rx="1.9" ry="1.2" fill="#FF8FB8" opacity=".45"/></symbol>
+<symbol id="av-chick" viewBox="0 0 40 40"><path d="M18.5 9.5q1.5-4 3.5-1 1.8-2.2 2.6 1.2" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="20" cy="22" r="12.5" fill="#fff"/><circle cx="15.6" cy="20" r="1.7" fill="#4B3A54"/><circle cx="24.4" cy="20" r="1.7" fill="#4B3A54"/><path d="M17.4 23.6h5.2l-2.6 2.8z" fill="#F5A43C"/><ellipse cx="12.4" cy="24.6" rx="2" ry="1.3" fill="#FF8FB8" opacity=".5"/><ellipse cx="27.6" cy="24.6" rx="2" ry="1.3" fill="#FF8FB8" opacity=".5"/><path d="M8.2 25q-2 2.6.4 4.6M31.8 25q2 2.6-.4 4.6" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="av-moon" viewBox="0 0 40 40"><path d="M25.5 7.5A13 13 0 1 0 32.5 27 11 11 0 0 1 25.5 7.5Z" fill="#fff"/><path d="M12.8 21.6q1.6 1.4 3.2 0M19.6 21.6q1.6 1.4 3.2 0" stroke="#4B3A54" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M15.6 25.8q1.8 1.3 3.6 0" stroke="#4B3A54" stroke-width="1.2" fill="none" stroke-linecap="round"/><ellipse cx="11.6" cy="24.8" rx="1.9" ry="1.2" fill="#FF8FB8" opacity=".5"/><path d="M30.5 9.5l.8 1.8 1.8.8-1.8.8-.8 1.8-.8-1.8-1.8-.8 1.8-.8z" fill="#fff"/><circle cx="33" cy="17" r="1" fill="#fff"/></symbol>
 <symbol id="av-doc" viewBox="0 0 40 40"><path d="M20 5c6 0 11 8 11 15a11 11 0 0 1-22 0C9 13 14 5 20 5Z" fill="#fff"/><path d="M13.5 10.5h13" stroke="#53AEE8" stroke-width="2.6" stroke-linecap="round"/><circle cx="20" cy="10.5" r="2.6" fill="#fff" stroke="#53AEE8" stroke-width="1.6"/><circle cx="16.2" cy="20" r="1.7" fill="#4B3A54"/><circle cx="23.8" cy="20" r="1.7" fill="#4B3A54"/><path d="M17.6 24.2a3.2 3.2 0 0 0 4.8 0" stroke="#4B3A54" stroke-width="1.5" fill="none" stroke-linecap="round"/><ellipse cx="12.8" cy="23.2" rx="2" ry="1.3" fill="#FF8FB8" opacity=".6"/><ellipse cx="27.2" cy="23.2" rx="2" ry="1.3" fill="#FF8FB8" opacity=".6"/><circle cx="29.5" cy="30" r="5" fill="#FF8FB8" stroke="#fff" stroke-width="1.4"/><path d="M29.5 27.6v4.8M27.1 30h4.8" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></symbol>
 <symbol id="i-scale" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M8 9.5a5 5 0 0 1 8 0"/><path d="M12 9.6 13.4 7.6"/></g></symbol><symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v6c0 4.5 3 7.8 7 9 4-1.2 7-4.5 7-9V6l-7-3Z"/><path d="M9.5 12.2 11.2 14 15 10"/></g></symbol>
 </svg>
@@ -938,10 +1001,14 @@ input,textarea,select{font-size:max(16px,calc(16px*var(--tf,1)))!important}
 <div id="dScrim" hidden></div>
 <aside id="drawer" aria-label="设置">
   <div class="dr-head">
-    <div class="dr-av"><svg><use href="#av-egg"/></svg></div>
+    <button class="dr-av" id="drAv" aria-label="更换头像"><svg><use href="#av-egg"/></svg></button>
     <div style="flex:1;min-width:0"><input id="nickIn" maxlength="12" aria-label="昵称"><div class="sub" id="drSub"></div></div>
   </div>
 
+  <details class="dr-sec" id="drLook">
+    <summary><span class="dr-ic" style="color:var(--pink)"><svg><use href="#i-palette"/></svg></span><span>主题与头像<br><small id="lookSub"></small></span></summary>
+    <div class="dr-body" id="lookBody"></div>
+  </details>
   <details class="dr-sec" id="drAi">
     <summary><span class="dr-ic" style="color:var(--sky)"><svg><use href="#i-gear"/></svg></span><span>小冰设置<br><small id="aiCfgSub">首次使用需填写</small></span></summary>
     <div class="dr-body">
@@ -2027,8 +2094,9 @@ window._day=fmtYMD(bjToday());
    App 外壳 v1.0.1：分页视图 / 今日概览与记录 / 医生小冰 / 小冰推荐菜 / 我的统计 / PWA
    发布新版本：改 APP_VERSION + CHANGELOG 顶部加一行 + sw.js 的 VERSION 改成同一个号
    ══════════════════════════════════════════════════════════ */
-const APP_VERSION="1.3.2";
+const APP_VERSION="1.4.0";
 const CHANGELOG=[
+  ["1.4.0","2026-12-11","新增「主题与头像」（左上角头像或「…」菜单进入）：11 套配色，白天 6 套（樱花糖果、薄荷清晨、杏桃奶油、晴空雾蓝、薰衣草、燕麦奶茶）、夜间 5 套（糖果夜、星空深蓝、暖夜琥珀、墨绿森林、极夜纯黑），可选自动跟随手机深浅色、一直白天或一直夜间；头像可从相册选照片并拖动、缩放裁成圆形，也可用 6 个卡通头像。"],
   ["1.3.2","2026-12-09","华为 App 里的「版本与更新」只显示当前版本号和是否最新，不再列出更新记录；iPhone 保留完整更新记录。"],
   ["1.3.1","2026-12-09","小冰推荐菜修复一直转圈：关掉模型的长时间思考、放宽长度，等待时显示秒数，可随时停止，60 秒没反应会提示；推荐会结合你的孕周、最近 7 天饮食和睡眠不适、体重情况、今天定量还差多少和想吃的口味，先给「今天怎么搭」，每道菜写清 1 人份克数、调料用量和一步一步的做法（用什么锅、加多少水、什么火、多久、怎么看熟了）。"],
   ["1.3.0","2026-12-09","新增「吃喝 → 定量」：按孕期膳食指南给每天主食、蔬菜、水果、肉蛋奶、甜点的克数，一键打卡；新增体重增重曲线（按孕前 BMI 算推荐范围），每周六提醒称体重；睡姿增加 C 型枕、侧卧抬腿、午休靠坐和翻身起床方法；修复 iPhone 上小冰打字时看不到输入框。"],
@@ -2089,7 +2157,7 @@ function show(v,top){
   root.dataset.view=v;
   $("apCur").textContent=o.title;
   const av=$("apAv");av.classList.toggle("back",!!o.page);
-  av.innerHTML=ico(o.page?"i-back":"av-egg");av.setAttribute("aria-label",o.page?"返回":"打开侧边栏");
+  av.innerHTML=o.page?ico("i-back"):avatarHtml();if(o.page)av.dataset.page="1";else delete av.dataset.page;av.setAttribute("aria-label",o.page?"返回":"打开侧边栏");
   $("tabbar").querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-current",String(b.dataset.tab===lastTab)));
   closeAll();
   if(typeof clearTyping==="function")clearTyping();
@@ -2132,11 +2200,13 @@ function drawMenu(){
     .map(([k,t,i])=>`<button data-mv="${k}">${ico(i)}${t}</button>`).join("")+
     `<hr><div class="mm-fs"><span>${ico("i-book")}文字大小</span><span class="seg">${FS.map(([l,v])=>`<button data-fz="${v}" aria-pressed="${+getComputedStyle(root).getPropertyValue("--fz")===v}" class="${+getComputedStyle(root).getPropertyValue("--fz")===v?"on-pink":""}">${l}</button>`).join("")}</span></div>`+
     `<button data-mact="anim">${ico("i-fire")}动画效果<span class="mm-r">${anim?"开":"关"}</span></button>`+
+    `<button data-mact="look">${ico("i-palette")}主题与头像<span class="mm-r">${esc(palOf(root.dataset.pal).n)}</span></button>`+
     `<button data-mact="upd">${ico("i-refresh")}检查更新<span class="mm-r">v${APP_VERSION}</span></button>`+
     `<button data-mact="set">${ico("i-gear")}设置与备份</button>`;
   $("moreMenu").querySelectorAll("[data-mv]").forEach(b=>b.onclick=()=>show(b.dataset.mv,true));
   $("moreMenu").querySelector('[data-mact="anim"]').onclick=()=>{$("animBtn").click();$("animSw").checked=root.dataset.anim!=="off";drawMenu()};
   $("moreMenu").querySelectorAll("[data-fz]").forEach(b=>b.onclick=()=>{applyFs(+b.dataset.fz);drawMenu()});
+  $("moreMenu").querySelector('[data-mact="look"]').onclick=()=>{closeMenu();openDrawer("drLook")};
   $("moreMenu").querySelector('[data-mact="upd"]').onclick=()=>{closeMenu();checkUpdate()};
   $("moreMenu").querySelector('[data-mact="set"]').onclick=()=>{closeMenu();openDrawer()};
 }
@@ -2161,11 +2231,151 @@ function drawDrawer(){
   const g=gest(bjToday());
   $("nickIn").value=nick();
   $("drSub").textContent=`孕 ${g.w} 周 + ${g.d} 天 · 预产期 ${fmtMD(EDD)}`;
-  drawMem();aiStatus();
+  drawMem();aiStatus();drawLook();refreshAvatars();
   $("animSw").checked=root.dataset.anim!=="off";
 }
 $("nickIn").onchange=()=>{ls.set("nick",$("nickIn").value.trim()||"准妈妈");if(curView==="me")drawMe()};
 $("animSw").onchange=()=>{if($("animSw").checked===(root.dataset.anim==="off"))$("animBtn").click()};
+
+/* ═════════ 主题与头像（v1.4.0） ═════════ */
+const PALS={"day": [{"id": "candy", "n": "樱花糖果", "d": "默认 · 粉嫩温柔", "c": ["#FFF6FA", "#FF8FB8", "#FFFFFF", "#4B3A54", "#FFE3EE", "#F0DFEA"]}, {"id": "mint", "n": "薄荷清晨", "d": "清爽 · 早上醒脑", "c": ["#F2FAF7", "#1C9A81", "#FFFFFF", "#22413A", "#D3F2EA", "#D7EBE4"]}, {"id": "peach", "n": "杏桃奶油", "d": "暖橘 · 胃口好", "c": ["#FFF7F0", "#DD703E", "#FFFFFF", "#4C392F", "#FDE1D0", "#F2DFD1"]}, {"id": "sky", "n": "晴空雾蓝", "d": "冷静 · 看得清楚", "c": ["#F4F8FD", "#3A8BDA", "#FFFFFF", "#273A51", "#D8E9FB", "#DAE5F1"]}, {"id": "lilac", "n": "薰衣草", "d": "淡紫 · 安静放松", "c": ["#F9F6FF", "#8A6BDE", "#FFFFFF", "#3E3457", "#E7DFFC", "#E6DFF4"]}, {"id": "oat", "n": "燕麦奶茶", "d": "米咖 · 低调耐看", "c": ["#FAF6F0", "#B3824F", "#FFFFFF", "#45382E", "#EEE1D0", "#E9DED0"]}], "night": [{"id": "candyN", "n": "糖果夜", "d": "默认深色 · 柔和粉紫", "c": ["#1A1420", "#FF9FC4", "#241C2D", "#F2E9F6", "#3D2330", "#352A40"]}, {"id": "star", "n": "星空深蓝", "d": "深蓝 · 夜里不刺眼", "c": ["#0E1424", "#8FB6FF", "#172036", "#E6EDFF", "#1A2647", "#25304A"]}, {"id": "amber", "n": "暖夜琥珀", "d": "暖光 · 少蓝光助眠", "c": ["#16110D", "#F0B068", "#231B15", "#F4E6D4", "#3A2716", "#362A20"]}, {"id": "forest", "n": "墨绿森林", "d": "深绿 · 护眼沉静", "c": ["#0D1613", "#6FD1A4", "#15221D", "#E2F2EA", "#16382A", "#22352D"]}, {"id": "oled", "n": "极夜纯黑", "d": "纯黑 · OLED 省电", "c": ["#000000", "#FF9FC4", "#121014", "#F1ECF3", "#000000", "#252128"]}]};
+const isIOSApp=!!navigator.standalone;
+const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):{matches:false};
+const themeCfg=()=>Object.assign({mode:"auto",day:"candy",night:"candyN"},ls.get("theme",{}));
+const palOf=id=>PALS.day.concat(PALS.night).find(x=>x.id===id)||PALS.day[0];
+function themeDark(t){t=t||themeCfg();return t.mode==="night"||(t.mode==="auto"&&!!mqDark.matches)}
+function applyTheme(){
+  const t=themeCfg(),dark=themeDark(t);
+  if(!PALS.day.some(x=>x.id===t.day))t.day="candy";
+  if(!PALS.night.some(x=>x.id===t.night))t.night="candyN";
+  root.dataset.theme=dark?"dark":"light";root.dataset.pal=dark?t.night:t.day;
+  const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=palOf(root.dataset.pal).c[0];
+  /* 华为 App 新外壳（可选）提供 pjShell：让状态栏图标颜色跟着深浅色走 */
+  try{if(window.pjShell&&pjShell.setBar)pjShell.setBar(dark)}catch(e){}
+  if($("lookBody")&&$("drawer").classList.contains("on"))drawLook();
+}
+if(mqDark.addEventListener)mqDark.addEventListener("change",applyTheme);else if(mqDark.addListener)mqDark.addListener(applyTheme);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)applyTheme()});
+applyTheme();
+
+/* 主题小预览：顶栏 + 一张卡片 + 主按钮 + 底部栏，用该主题的真实颜色画 */
+function thPrev(P){const[bg,acc,sf,ink,soft,line]=P.c;
+  return `<svg class="th-prev" viewBox="0 0 120 74" aria-hidden="true"><rect width="120" height="74" rx="8" fill="${bg}"/>
+  <circle cx="14" cy="-4" r="40" fill="${soft}" opacity=".75"/>
+  <rect x="7" y="7" width="12" height="12" rx="6" fill="${acc}"/><rect x="24" y="9" width="40" height="4" rx="2" fill="${ink}" opacity=".85"/><rect x="24" y="15" width="26" height="3" rx="1.5" fill="${ink}" opacity=".35"/>
+  <rect x="7" y="25" width="106" height="27" rx="6" fill="${sf}" stroke="${line}"/>
+  <rect x="13" y="31" width="44" height="4" rx="2" fill="${ink}" opacity=".8"/><rect x="13" y="38" width="70" height="3" rx="1.5" fill="${ink}" opacity=".3"/><rect x="13" y="44" width="50" height="3" rx="1.5" fill="${ink}" opacity=".3"/>
+  <rect x="86" y="32" width="21" height="13" rx="6.5" fill="${acc}"/>
+  <rect x="7" y="58" width="106" height="11" rx="5.5" fill="${sf}" stroke="${line}"/><circle cx="25" cy="63.5" r="2.6" fill="${acc}"/><circle cx="48" cy="63.5" r="2.2" fill="${ink}" opacity=".3"/><circle cx="72" cy="63.5" r="2.2" fill="${ink}" opacity=".3"/><circle cx="95" cy="63.5" r="2.2" fill="${ink}" opacity=".3"/></svg>`}
+function lookSub(){const t=themeCfg();return t.mode==="auto"?`自动 · 白天「${palOf(t.day).n}」/ 夜间「${palOf(t.night).n}」`:t.mode==="day"?`一直白天 · ${palOf(t.day).n}`:`一直夜间 · ${palOf(t.night).n}`}
+function drawLook(){
+  const t=themeCfg(),dark=themeDark(t),sysDark=!!mqDark.matches;
+  $("lookSub").textContent=lookSub();
+  let note="";
+  if(t.mode==="auto")note=inAppWeb&&!window.pjShell?"华为 App 目前的外壳读不到手机的深浅色设置，「自动」会一直用白天主题；想晚上自动变深，可以手动选「一直夜间」，或按说明更新一次 App 外壳。":
+    `跟着手机的深色模式切换（现在是${sysDark?"深色，用夜间主题":"浅色，用白天主题"}）。手机设置里把深色模式设成「自动」，就能日落后自动变暗。`;
+  else if(isIOSApp&&dark!==sysDark)note=`<span class="lk-note warn" style="display:block">iPhone 顶部状态栏（时间、电量那一条）的颜色由系统决定，网页改不了：现在手机是${sysDark?"深色":"浅色"}模式，顶部会有一条${sysDark?"黑":"白"}边。选「自动」并打开手机的自动深色模式就不会有这条边。</span>`;
+  else if(inAppWeb&&!window.pjShell&&dark)note=`<span class="lk-note warn" style="display:block">华为 App 外壳按手机深浅色决定顶部时间、电量的颜色：手机是浅色模式时用夜间主题，顶部图标会偏暗看不清。更新一次 App 外壳后会自动跟随主题。</span>`;
+  const card=(P,grp)=>{const on=(grp==="day"?t.day:t.night)===P.id,live=root.dataset.pal===P.id;
+    return `<button class="th-card${live?" live":""}" data-th="${grp}:${P.id}" aria-pressed="${on}">${thPrev(P)}<b>${esc(P.n)}</b><small>${esc(P.d)}</small></button>`};
+  $("lookBody").innerHTML=`
+    <div class="lk-lbl">头像</div>
+    <div class="lk-av"><button class="dr-av" data-lk="av" aria-label="更换头像">${avatarHtml()}<span class="av-cam">${ico("i-camera")}</span></button>
+      <div style="flex:1"><button class="btn sm" data-lk="av">更换头像</button><div class="lk-note" style="margin-top:4px">可从相册选照片，或用卡通头像</div></div></div>
+    <div class="lk-lbl">什么时候用夜间主题</div>
+    <div class="lk-mode">${[["auto","自动","跟随手机"],["day","一直白天",""],["night","一直夜间",""]].map(([k,a,b])=>`<button data-tm="${k}" aria-pressed="${t.mode===k}">${a}${b?`<small>${b}</small>`:""}</button>`).join("")}</div>
+    ${note?`<div class="lk-note">${note}</div>`:""}
+    <div class="lk-lbl">白天主题 <small>· 适合光线充足时</small></div>
+    <div class="lk-grid">${PALS.day.map(P=>card(P,"day")).join("")}</div>
+    <div class="lk-lbl">夜间主题 <small>· 适合晚上和睡前</small></div>
+    <div class="lk-grid">${PALS.night.map(P=>card(P,"night")).join("")}</div>
+    <div class="lk-note">主题只改变颜色，记录和设置都不受影响。</div>`;
+  $("lookBody").querySelectorAll("[data-lk=av]").forEach(b=>b.onclick=()=>{closeDrawer();openLog("avatar")});
+  $("lookBody").querySelectorAll("[data-tm]").forEach(b=>b.onclick=()=>{const c=themeCfg();c.mode=b.dataset.tm;ls.set("theme",c);applyTheme();drawLook()});
+  $("lookBody").querySelectorAll("[data-th]").forEach(b=>b.onclick=()=>{
+    const[grp,id]=b.dataset.th.split(":"),c=themeCfg();c[grp]=id;
+    let msg="";
+    if(c.mode!=="auto"){c.mode=grp}                       /* 固定模式下点哪组就用哪组 */
+    else if(themeDark(c)!==(grp==="night"))msg=grp==="night"?`已设为夜间主题，手机切到深色模式时使用`:`已设为白天主题，手机切回浅色模式时使用`;
+    ls.set("theme",c);applyTheme();drawLook();
+    if(msg)toast(msg,"现在看看",()=>{const d=themeCfg();d.mode=grp;ls.set("theme",d);applyTheme();drawLook()});
+  });
+}
+
+/* ── 头像 ── */
+const AV_PRE=[["egg","蛋宝宝"],["bunny","小兔"],["cat","小猫"],["bear","小熊"],["chick","小鸡"],["moon","月亮"]];
+const avGet=()=>ls.get("avatar",{t:"pre",id:"egg"})||{t:"pre",id:"egg"};
+function avatarHtml(){const a=avGet();
+  if(a.t==="img"&&/^data:image\//.test(a.src||""))return `<img class="av-img" src="${a.src}" alt="头像">`;
+  return ico("av-"+(AV_PRE.some(x=>x[0]===a.id)?a.id:"egg"))}
+function refreshAvatars(){
+  const ap=$("apAv");if(ap&&!ap.dataset.page)ap.innerHTML=avatarHtml();
+  $("drAv").innerHTML=avatarHtml()+`<span class="av-cam">${ico("i-camera")}</span>`;
+  if(curView==="me")drawMe();
+}
+$("drAv").onclick=()=>{closeDrawer();openLog("avatar")};
+function avSheetHtml(){
+  const S=lgState,a=avGet();
+  if(S.img)return lgHead("pink","i-camera","调整头像")+
+    `<div class="av-stage" id="avStage"><canvas id="avCv"></canvas><div class="ring"></div></div>
+     <div class="av-zoom"><span>小</span><input type="range" id="avZ" min="1" max="4" step="0.01" value="${S.z}" aria-label="缩放"><span>大</span></div>
+     <div class="lg-note" style="text-align:center">拖动照片调整位置，双指或滑块缩放；圆圈里的部分就是头像</div>
+     <button class="btn lg-save" id="avOk">用这张做头像</button>
+     <button class="btn ghost lg-save" id="avCancel" style="margin-top:8px">重新选</button>`;
+  return lgHead("pink","i-camera","更换头像")+
+    `<label class="btn av-pick">${ico("i-camera")}从相册选照片<input type="file" accept="image/*" id="avFile"></label>
+     ${S.err?`<div class="flag warn" style="margin-top:10px"><div>${S.err}</div></div>`:""}
+     <div class="lg-lbl">或者用卡通头像</div>
+     <div class="av-pre">${AV_PRE.map(([id,n])=>`<button data-avp="${id}" aria-pressed="${a.t==="pre"&&a.id===id}" aria-label="${n}">${ico("av-"+id)}</button>`).join("")}</div>
+     ${a.t==="img"?`<button class="btn ghost lg-save" id="avReset">换回默认的蛋宝宝</button>`:""}
+     <div class="lg-note">照片只裁成小圆图存在这台手机里，不会上传；备份数据时会一起带上。</div>`;
+}
+function avSave(o,msg){
+  try{localStorage.setItem(LS+"avatar",JSON.stringify(o))}catch(e){return false}
+  refreshAvatars();closeSheet();toast(msg||"头像已更新");return true;
+}
+function avSheetBind(sh){
+  const S=lgState;
+  sh.querySelectorAll("[data-avp]").forEach(b=>b.onclick=()=>avSave({t:"pre",id:b.dataset.avp}));
+  const rs=$("avReset");if(rs)rs.onclick=()=>avSave({t:"pre",id:"egg"},"已换回默认头像");
+  const f=$("avFile");
+  if(f)f.onchange=()=>{const file=f.files&&f.files[0];if(!file)return;
+    const url=URL.createObjectURL(file),img=new Image();
+    img.onload=()=>{if(!img.naturalWidth){img.onerror();return}
+      Object.assign(S,{img,url,z:1,ox:0,oy:0,err:""});drawLog()};
+    img.onerror=()=>{URL.revokeObjectURL(url);
+      S.err=/hei[cf]/i.test(file.type+file.name)?"这张照片是 HEIF/HEIC 格式，当前内核读不出来。换一张，或者先截个图再选截图。":"这张图片读不出来，换一张试试（支持 JPG、PNG、WebP）。";drawLog()};
+    img.src=url};
+  if(!S.img)return;
+  const st=$("avStage"),cv=$("avCv"),zr=$("avZ"),img=S.img,W=img.naturalWidth,H=img.naturalHeight;
+  const D=()=>st.clientWidth||240;
+  const clamp=()=>{const d=D(),sc=d/Math.min(W,H)*S.z,mx=Math.max(0,(W*sc-d)/2),my=Math.max(0,(H*sc-d)/2);
+    S.ox=Math.max(-mx,Math.min(mx,S.ox));S.oy=Math.max(-my,Math.min(my,S.oy))};
+  const draw=(c,size)=>{const d=D(),k=size/d,sc=d/Math.min(W,H)*S.z*k,x=ctx=>0;const g=c.getContext("2d");
+    g.fillStyle="#fff";g.fillRect(0,0,size,size);g.imageSmoothingQuality="high";
+    g.drawImage(img,size/2-W*sc/2+S.ox*k,size/2-H*sc/2+S.oy*k,W*sc,H*sc)};
+  const paint=()=>{const d=D(),r=Math.min(3,window.devicePixelRatio||2);cv.width=Math.round(d*r);cv.height=Math.round(d*r);clamp();draw(cv,cv.width)};
+  paint();
+  zr.oninput=()=>{S.z=+zr.value;paint()};
+  const P=new Map();let pinch=null;
+  st.onpointerdown=e=>{e.preventDefault();try{st.setPointerCapture(e.pointerId)}catch(_){}P.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(P.size===2){const[a,b]=[...P.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y)||1,z:S.z}}};
+  st.onpointermove=e=>{const q=P.get(e.pointerId);if(!q)return;
+    if(P.size===1){S.ox+=e.clientX-q.x;S.oy+=e.clientY-q.y}
+    q.x=e.clientX;q.y=e.clientY;
+    if(P.size===2&&pinch){const[a,b]=[...P.values()];S.z=Math.max(1,Math.min(4,pinch.z*Math.hypot(a.x-b.x,a.y-b.y)/pinch.d));zr.value=S.z}
+    paint()};
+  st.onpointerup=st.onpointercancel=e=>{P.delete(e.pointerId);if(P.size<2)pinch=null};
+  $("avCancel").onclick=()=>{URL.revokeObjectURL(S.url);lgState={};drawLog()};
+  $("avOk").onclick=()=>{
+    const out=(size,q)=>{const c=document.createElement("canvas");c.width=c.height=size;draw(c,size);return c.toDataURL("image/jpeg",q)};
+    let ok=avSave({t:"img",src:out(320,.86)});
+    if(!ok)ok=avSave({t:"img",src:out(200,.72)});
+    if(!ok){toast("手机存储空间不足，头像没存上");return}
+    URL.revokeObjectURL(S.url);
+  };
+}
+
 
 /* ═════════ ① 今天 ═════════ */
 function drawHome(){drawHero();drawCheck();drawTiles();drawTips()}
@@ -2262,6 +2472,7 @@ function openLog(type,init){
   if(type==="sleep")lgState=d.sleep?JSON.parse(JSON.stringify(d.sleep)):{p:[],q:"一般",wk:1,bad:[]};
   if(type==="portion")lgState={};
   if(type==="weight")lgState=Object.assign({},init||{});
+  if(type==="avatar")lgState={};
   drawLog();
   $("sheetScrim").hidden=false;requestAnimationFrame(()=>$("logSheet").classList.add("on"));
 }
@@ -2269,7 +2480,7 @@ function closeSheet(){const sh=$("logSheet"),ae=document.activeElement;if(ae&&sh
   sh.classList.remove("on");$("sheetScrim").hidden=true;logType=null;setTimeout(clearTyping,0)}
 $("sheetScrim").onclick=closeSheet;
 (()=>{let y0=null;const sh=$("logSheet");
-  sh.addEventListener("touchstart",e=>{y0=sh.scrollTop<=0?e.touches[0].clientY:null},{passive:true});
+  sh.addEventListener("touchstart",e=>{y0=sh.scrollTop<=0&&!(e.target.closest&&e.target.closest(".av-stage,input[type=range]"))?e.touches[0].clientY:null},{passive:true});
   sh.addEventListener("touchmove",e=>{if(y0!=null&&e.touches[0].clientY-y0>80){y0=null;closeSheet()}},{passive:true});})();
 const chip=(on,attr,txt)=>`<button class="chip" aria-pressed="${!!on}" ${attr}>${esc(txt)}</button>`;
 function lgHead(c,ic,t){return `<div class="sh-grab"></div><div class="lg-h"><span class="ic" style="background:var(--${c}-s);color:var(--${c})">${ico(ic)}</span><b>${t}</b><button class="link" data-close>完成</button></div>`}
@@ -2310,11 +2521,13 @@ function drawLog(){
        <div class="lg-note">醒来发现自己平躺不用慌，翻回侧卧就好。具体垫枕方法见「护航 → 睡姿」。</div>`;
   }
   if(logType==="weight")h=wtSheetHtml();
+  if(logType==="avatar")h=avSheetHtml();
   if(logType==="portion")h=ptSheetHtml();
   const sh=$("logSheet"),ae=document.activeElement;
   if(ae&&sh.contains(ae)&&isEditable(ae))ae.blur();
   sh.innerHTML=h;setTimeout(clearTyping,0);
   if(logType==="weight")wtSheetBind(sh);
+  if(logType==="avatar")avSheetBind(sh);
   if(logType==="portion")ptSheetBind(sh);
   sh.querySelector("[data-close]").onclick=closeSheet;
   const day=()=>dayGet(bjToday()),save=o=>{daySet(bjToday(),o);drawLog();drawTop();if(curView==="home")drawTiles();if(curView==="me")drawMe()};
@@ -3066,7 +3279,7 @@ function recordDays(){
 }
 function drawMe(){
   const g=gest(bjToday()),rd=recordDays(),days7=lastDays(7),lbl=days7.map((t,i)=>i===6?"今天":"周"+WD[new Date(t).getUTCDay()]);
-  $("meHead").innerHTML=`<div class="me-head"><div class="me-av">${ico("av-egg")}</div><div style="flex:1;min-width:0"><div class="me-name">${esc(nick())}</div>
+  $("meHead").innerHTML=`<div class="me-head"><button class="me-av" data-me="av" aria-label="更换头像">${avatarHtml()}<span class="av-cam">${ico("i-camera")}</span></button><div style="flex:1;min-width:0"><div class="me-name">${esc(nick())}</div>
     <div class="me-sub">孕 ${g.w} 周 + ${g.d} 天 · 预产期 ${fmtMD(EDD)}</div></div><button class="link" data-me="set">设置 ›</button></div>
     <div class="me-kv"><div class="kv"><div class="k">记录天数</div><div class="v">${rd.total}</div></div><div class="kv"><div class="k">连续记录</div><div class="v">${rd.streak} 天</div></div><div class="kv"><div class="k">小冰记忆</div><div class="v">${memGet().length} 条</div></div></div>`;
   {const i=wtInfo();$("meWeight").innerHTML=`<div class="stat-h"><b>体重 · 增重曲线</b><span>${i&&i.last?`${i.logs.length} 次记录`:""}</span></div>${wtSummaryHtml(i,true)}${i&&i.last?`<button class="btn ghost sm" data-wt="add" style="margin-top:8px">记体重</button>`:""}`;
@@ -3099,7 +3312,7 @@ function drawMe(){
   document.querySelectorAll("#vMe [data-me]").forEach(b=>b.onclick=()=>{const k=b.dataset.me;
     if(k==="set")openDrawer();else if(k==="sleep"||k==="meal")openLog(k);else if(k==="quiz")show("quiz",true);
     else if(k==="pl"){show("care");careTab("pl");setTimeout(()=>$("s4c").scrollIntoView({behavior:"smooth"}),60)}
-    else if(k==="mem")openDrawer("drMem");else if(k==="data")openDrawer("drData")});
+    else if(k==="mem")openDrawer("drMem");else if(k==="data")openDrawer("drData");else if(k==="av")openLog("avatar")});
 }
 
 /* ═════════ PWA：Service Worker / 版本提示 / 持久存储 ═════════ */
