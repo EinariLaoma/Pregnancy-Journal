@@ -1064,6 +1064,63 @@ input,textarea,select{font-size:max(16px,calc(16px*var(--tf,1)))!important}
    iPhone 主屏 App 的状态栏由系统按 theme-color 纯色绘制，所以顶栏也用同一个纯色底，交界处看不出来 */
 #apptop{background:var(--bg)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-bottom:.5px solid transparent!important;transition:border-color .25s,box-shadow .25s}
 :root.scrolled #apptop{border-bottom-color:var(--line)!important;box-shadow:0 6px 18px -14px rgba(0,0,0,.35)}
+
+/* ═════ v1.5.2 医生小冰：参考 ChatGPT / Claude App 的对话界面 ═════ */
+:root[data-view="ai"] #stickers{display:none}
+:root[data-view="ai"] body{background-image:none}
+#vAi .chat-log{padding:14px 4px 10px;gap:14px}
+/* 空状态 */
+.chat-empty{margin:0;flex:1;display:flex;flex-direction:column;text-align:left;padding:0}
+.ce-mid{margin:auto 0;padding:0 8px}
+.ce-logo{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--avg);box-shadow:var(--hl),0 8px 20px -8px var(--glow)}
+.ce-logo svg{width:36px;height:36px}
+.ce-hi{font-size:calc(28px*var(--tf,1));font-weight:800;line-height:1.25;margin:16px 0 0;color:var(--ink)}
+.chat-empty .ce-sub{max-width:none;font-size:calc(14px*var(--tf,1));color:var(--ink3);line-height:1.7;margin:8px 0 0}
+.ce-set{margin-top:14px;font-size:calc(13.5px*var(--tf,1));font-weight:700;color:var(--pink);padding:0}
+.ce-sug{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:6px 2px 2px;margin:0 -12px;padding-left:12px;padding-right:12px;scroll-snap-type:x mandatory}
+.ce-sug::-webkit-scrollbar{display:none}
+.ce-sug button{flex:none;scroll-snap-align:start;text-align:left;min-width:148px;padding:11px 14px;border-radius:18px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--hl);transition:transform .3s var(--spring),background .2s}
+.ce-sug button:active{transform:scale(.96);background:var(--sunken)}
+.ce-sug b{display:block;font-size:calc(14px*var(--tf,1));font-weight:700;color:var(--ink)}
+.ce-sug span{display:block;font-size:calc(12.5px*var(--tf,1));color:var(--ink3);margin-top:1px}
+/* 消息：用户灰色气泡，小冰不加框（正文直接铺开） */
+#vAi .msg{font-size:calc(15.5px*var(--tf,1));line-height:1.75}
+#vAi .msg.u{background:var(--sunken);color:var(--ink);border-radius:22px;padding:10px 15px;max-width:82%;box-shadow:none}
+#vAi .ma{display:block;max-width:100%}
+#vAi .bot-av{display:none}
+#vAi .msg.a{background:none;border:0;padding:0 4px;box-shadow:none;border-radius:0}
+#vAi .msg.a h4{color:var(--ink);font-size:calc(16px*var(--tf,1));font-weight:800;margin:14px 0 4px}
+#vAi .msg.a strong,#vAi .msg.a b{font-weight:700;color:var(--ink)}
+#vAi .msg.a p+p{margin-top:10px}
+#vAi .msg.a ul,#vAi .msg.a ol{padding-left:20px;margin:6px 0}
+#vAi .msg.a li+li{margin-top:5px}
+#vAi .msg.a li::marker{color:var(--ink3)}
+#vAi .msg.err{border-radius:16px;padding:11px 14px;background:var(--coral-s)}
+#vAi .mt{gap:4px;margin-top:6px;padding-left:0}
+#vAi .mt button{width:32px;height:30px;border-radius:9px;display:grid;place-items:center;color:var(--ink3)}
+#vAi .mt button:active{background:var(--sunken)}
+#vAi .mt button svg{width:17px;height:17px}
+#vAi .mt .mt-mem{align-self:center;font-size:calc(11.5px*var(--tf,1));color:var(--ink3);margin-left:4px}
+#vAi .mt.r{margin-top:-8px}
+#vAi .mt.r button{width:auto;height:auto;font-size:calc(11.5px*var(--tf,1));padding:2px 4px}
+.shimmer{font-size:calc(14.5px*var(--tf,1));font-weight:600;background:linear-gradient(90deg,var(--ink3) 0%,var(--ink3) 40%,var(--ink) 50%,var(--ink3) 60%,var(--ink3) 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shim 1.6s linear infinite}
+@keyframes shim{from{background-position:100% 0}to{background-position:-50% 0}}
+.caret{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ink);margin-left:4px;vertical-align:middle;animation:pulse 1s ease-in-out infinite}
+/* 输入框：一张圆角卡片，上面打字，下面工具 */
+#vAi .chat-bar{padding:4px 0 10px}
+#vAi .ai-input{display:block;padding:10px 10px 8px 16px;border-radius:26px;background:var(--surface);border:1px solid var(--line);
+  box-shadow:var(--hl),0 10px 30px -12px rgba(40,20,60,.22)}
+:root[data-theme="dark"] #vAi .ai-input{box-shadow:var(--hl),0 10px 30px -10px rgba(0,0,0,.6)}
+#vAi .ai-input textarea{display:block;width:100%;padding:4px 0 6px;min-height:28px;color:var(--ink)}
+#vAi .ai-input textarea::placeholder{color:var(--ink3)}
+.ai-tools{display:flex;align-items:center;gap:8px;margin-left:-6px}
+#vAi .ai-att{width:34px;height:34px;margin:0;border-radius:50%;border:1px solid var(--line2);color:var(--ink2)}
+#vAi .ai-att svg{width:18px;height:18px}
+.ai-tip{flex:1;font-size:calc(12px*var(--tf,1));color:var(--ink3)}
+#vAi .ai-send{width:34px;height:34px;background:var(--line2);color:var(--surface);transition:background .2s,transform .3s var(--spring)}
+#vAi .ai-send.ready{background:var(--ink);color:var(--bg)}
+#vAi .ai-send:active{transform:scale(.9)}
+#vAi .ai-send svg{width:18px;height:18px}
 .pt-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:1px}
 /* ── 苹果式细节：图标方块、标签、留白 ── */
 .ti-h .ic2{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;background:var(--c);color:#fff;flex:none}
@@ -1125,6 +1182,9 @@ input,textarea,select{font-size:max(16px,calc(16px*var(--tf,1)))!important}
 <symbol id="i-download" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M4.5 16.5V19a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5v-2.5"/></g></symbol>
 <symbol id="i-refresh" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v4.2h-4.2"/></g></symbol>
 <symbol id="i-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2Z"/><path d="M4 20a2 2 0 0 0 2 2h13v-4"/><path d="M8.5 7.5h6M8.5 11h4"/></g></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></g></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7h15M9.5 7V5h5v2M6.5 7l.8 12a1.5 1.5 0 0 0 1.5 1.4h6.4a1.5 1.5 0 0 0 1.5-1.4l.8-12"/></g></symbol>
+<symbol id="i-add" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
 <symbol id="i-send" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></g></symbol>
 <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2.5" fill="currentColor"/></symbol>
 <symbol id="i-newchat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.5H6.5A2.5 2.5 0 0 0 4 7v10.5A2.5 2.5 0 0 0 6.5 20H17a2.5 2.5 0 0 0 2.5-2.5V12"/><path d="M17.6 3.6a1.9 1.9 0 0 1 2.8 2.8L12.5 14.3 9 15l.7-3.5Z"/></g></symbol>
@@ -1370,9 +1430,12 @@ input,textarea,select{font-size:max(16px,calc(16px*var(--tf,1)))!important}
   <div class="chat-bar">
     <div class="att-row" id="attRow" hidden></div>
     <div class="ai-input">
-      <button class="ai-att" id="aiAtt" aria-label="发图片或文件" title="发图片或文件"><svg><use href="#i-clip"/></svg></button>
-      <textarea id="aiText" rows="1" placeholder="说说你的情况，或发检查单照片…" aria-label="输入问题"></textarea>
-      <button class="ai-send" id="aiSend" aria-label="发送"><svg><use href="#i-send"/></svg></button>
+      <textarea id="aiText" rows="1" placeholder="问问小冰…" aria-label="输入问题"></textarea>
+      <div class="ai-tools">
+        <button class="ai-att" id="aiAtt" aria-label="发图片或文件" title="发图片或文件"><svg><use href="#i-add"/></svg></button>
+        <span class="ai-tip">可发照片、检查单</span>
+        <button class="ai-send" id="aiSend" aria-label="发送"><svg><use href="#i-send"/></svg></button>
+      </div>
     </div>
     <input type="file" id="attFile" multiple accept="image/*,application/pdf,.pdf,.docx,.txt,.md,.csv,.json" hidden>
   </div>
@@ -2287,8 +2350,9 @@ window._day=fmtYMD(bjToday());
    App 外壳 v1.0.1：分页视图 / 今日概览与记录 / 医生小冰 / 小冰推荐菜 / 我的统计 / PWA
    发布新版本：改 APP_VERSION + CHANGELOG 顶部加一行 + sw.js 的 VERSION 改成同一个号
    ══════════════════════════════════════════════════════════ */
-const APP_VERSION="1.5.1";
+const APP_VERSION="1.5.2";
 const CHANGELOG=[
+  ["1.5.2","2026-12-13","医生小冰换成新的对话界面（参考 ChatGPT、Claude App）：按时间问候，常用问题做成底部可左右滑的卡片；你的话是灰色圆角气泡，小冰的回答直接铺开、不加框，标题和列表更清楚；回答下方换成复制、删除小图标；思考中显示一行流光文字；输入框改成圆角卡片，有内容时发送按钮才亮起。"],
   ["1.5.1","2026-12-13","顶部和手机状态栏（灵动岛那一条）连成一片：顶栏改成和状态栏同一种底色，换主题时状态栏颜色也跟着换；往下滑时才出现一条细分隔线。"],
   ["1.5.0","2026-12-13","界面全面改版（参考苹果的设计风格，功能一个没少）：今天页换成新的孕周主卡，用水果对比显示宝宝大小、身长和体重，孕期三段进度一眼可见；今日概览改成大小格子，喝水显示成水位，三餐亮灯，运动显示 7 天小柱、体重显示趋势线、定量显示达标环、睡眠显示 7 晚色点；底部栏改成悬浮的毛玻璃样式；数字会滚动、卡片依次浮现、按下有弹性反馈；护航页的急诊信号改成编号清单，动作红绿灯默认收起成一行，点开看详情；食谱配了菜品小图，「我」页和小冰页也一起改了样式。"],
   ["1.4.0","2026-12-11","新增「主题与头像」（左上角头像或「…」菜单进入）：11 套配色，白天 6 套（樱花糖果、薄荷清晨、杏桃奶油、晴空雾蓝、薰衣草、燕麦奶茶）、夜间 5 套（糖果夜、星空深蓝、暖夜琥珀、墨绿森林、极夜纯黑），可选自动跟随手机深浅色、一直白天或一直夜间；头像可从相册选照片并拖动、缩放裁成圆形，也可用 6 个卡通头像。"],
@@ -3067,6 +3131,7 @@ function md(s){
   close();return h;
 }
 
+const AI_QT=[["肚子有点发紧","正常吗？"],["胎盘低置","平时要注意什么？"],["这周产检","要准备什么？"],["晚上总睡不好","有什么办法？"],["便秘了","怎么缓解？"],["拍张检查单","帮我看看"]];
 const AI_QUICK=["肚子有点发紧，正常吗？","胎盘低置平时要注意什么？","这周产检要准备什么？","晚上总睡不好怎么办？","便秘了怎么办？","拍张检查单帮我看看"];
 
 /* ═════════ 多对话：每个对话单独存，记忆跨对话共享 ═════════ */
@@ -3206,7 +3271,7 @@ $("imgView").onclick=()=>{$("imgView").hidden=true;$("imgView").querySelector("i
 let aiBusy=false,aiCtrl=null,aiLive=null;const polOpen=new Set();
 function aiStatus(){const c=aiCfg();$("aiCfgSub").textContent=aiReady(c)?`已设置 · ${c.model}`:"首次使用需填写"}
 const chatBottom=()=>{const l=$("aiLog");l.scrollTop=l.scrollHeight};
-function liveHTML(){return aiLive.text?md(cleanAns(aiLive.text)):`<span class="dots"><i></i><i></i><i></i></span>${aiLive.think?` <span class="tiny">小冰在思考…</span>`:aiLive.att?` <span class="tiny">小冰在看你发的资料…</span>`:""}`}
+function liveHTML(){return aiLive.text?md(cleanAns(aiLive.text))+`<span class="caret"></span>`:`<span class="shimmer">${aiLive.think?"小冰在思考…":aiLive.att?"小冰在看你发的资料…":"小冰在想…"}</span>`}
 function attHTML(att){
   return `<div class="m-att">${att.map(a=>a.k==="img"&&a.th?`<button class="m-img" data-vi="${a.id}"><img src="${a.th}" alt="${esc(a.n)}"></button>`
     :`<button class="m-doc" data-vi="${a.id}" ${a.th?"":"disabled"}>${ico("i-book")}<span>${esc(a.n)}<small>${esc(a.info||"")}</small></span></button>`).join("")}</div>`;
@@ -3215,10 +3280,12 @@ function drawChat(){
   const h=aiHist(),c=aiCfg(),av=`<span class="bot-av">${ico("av-doc")}</span>`;
   let s="";
   if(!h.length&&!aiLive){
-    s=`<div class="chat-empty"><div class="big">${ico("av-doc")}</div><b>你好，我是医生小冰</b>
-      <p>哪里不舒服、检查单看不懂，直接说或拍照发给我。你说过的情况我会记着，开新对话也不用重复。</p>
-      ${aiReady(c)?"":`<p><button class="btn sm" data-set>先完成小冰设置（1 分钟）</button></p>`}
-      <div class="qk">${AI_QUICK.map(q=>`<button class="chip" data-q="${esc(q)}">${esc(q)}</button>`).join("")}</div></div>`;
+    const hr=new Date(Date.now()+8*3600e3).getUTCHours(),hi=hr<5?"夜深了":hr<11?"早上好":hr<13?"中午好":hr<18?"下午好":"晚上好";
+    s=`<div class="chat-empty"><div class="ce-mid"><div class="ce-logo">${ico("av-doc")}</div>
+      <h2 class="ce-hi">${hi}，${esc(nick())}</h2>
+      <p class="ce-sub">哪里不舒服、检查单看不懂，直接问我。<br>你说过的情况我会记着，开新对话也不用重复。</p>
+      ${aiReady(c)?"":`<button class="ce-set" data-set>先完成小冰设置 · 约 1 分钟 ›</button>`}</div>
+      <div class="ce-sug">${AI_QUICK.map((q,i)=>{const t=AI_QT[i]||[q,""];return `<button data-q="${esc(q)}"><b>${esc(t[0])}</b><span>${esc(t[1])}</span></button>`}).join("")}</div></div>`;
   }
   h.forEach((m,i)=>{
     if(m.r==="user"){
@@ -3229,7 +3296,7 @@ function drawChat(){
     }else if(m.r==="err"){
       s+=`<div class="msg err"><span>${esc(m.c)}</span><button data-del="${i}" aria-label="删除">×</button></div>`;
     }else{
-      s+=`<div class="ma">${av}<div><div class="msg a">${md(cleanAns(m.c))}</div><div class="mt"><button data-cp="${i}">复制</button><button data-del="${i}">删除这条问答</button>${m.mem?`<span>📝 记住了 ${m.mem} 条</span>`:""}</div></div></div>`;
+      s+=`<div class="ma">${av}<div><div class="msg a">${md(cleanAns(m.c))}</div><div class="mt"><button data-cp="${i}" aria-label="复制">${ico("i-copy")}</button><button data-del="${i}" aria-label="删除这条问答">${ico("i-trash")}</button>${m.mem?`<span class="mt-mem">已记住 ${m.mem} 条</span>`:""}</div></div></div>`;
     }
   });
   if(aiLive)s+=`<div class="ma">${av}<div><div class="msg a" id="aiLiveB">${liveHTML()}</div></div></div>`;
@@ -3248,7 +3315,7 @@ function drawChat(){
     h2.splice(a,z-a);aiSaveHist(h2);polOpen.clear();drawChat();
   });
 }
-function aiSetBusy(b){aiBusy=b;$("aiSend").innerHTML=ico(b?"i-stop":"i-send");$("aiSend").setAttribute("aria-label",b?"停止":"发送")}
+function aiSetBusy(b){aiBusy=b;$("aiSend").innerHTML=ico(b?"i-stop":"i-send");$("aiSend").setAttribute("aria-label",b?"停止":"发送");if(typeof sendState==="function")sendState()}
 async function aiErr(res){
   let m="";try{const j=await res.json();m=(j.error&&(j.error.message||j.error))||j.message||""}catch(e){}
   if(res.status===400&&/image/i.test(m))return "当前模型看不了图片：请点左上角头像 → 小冰设置，把模型改成 deepseek-flash（支持看图）。";
@@ -3348,6 +3415,9 @@ function grow(){const t=$("aiText");t.style.height="auto";t.style.height=Math.mi
 $("aiSend").onclick=()=>aiSend($("aiText").value);
 $("apNew").onclick=newChat;
 $("aiText").addEventListener("input",grow);
+function sendState(){const has=$("aiText").value.trim()||($("attRow")&&!$("attRow").hidden&&$("attRow").children.length);$("aiSend").classList.toggle("ready",!!has||aiBusy)}
+$("aiText").addEventListener("input",sendState);
+try{new MutationObserver(sendState).observe($("attRow"),{childList:true,attributes:true})}catch(e){}
 $("aiText").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing&&matchMedia("(pointer:fine)").matches){e.preventDefault();aiSend($("aiText").value)}});
 $("aiText").addEventListener("focus",()=>setTimeout(chatBottom,300));
 
