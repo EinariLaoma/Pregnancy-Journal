@@ -6,7 +6,7 @@
 <meta name="format-detection" content="telephone=no">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#FFF6FA">
-<script>/* 首帧前套用主题（与 applyTheme 同逻辑） */(function(){try{var r=document.documentElement,t=JSON.parse(localStorage.getItem("pk2theme")||"null")||{},m=t.mode||"auto",d=m==="night"||(m==="auto"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);r.setAttribute("data-theme",d?"dark":"light");r.setAttribute("data-pal",d?(t.night||"candyN"):(t.day||"candy"))}catch(e){}})()</script>
+<script>/* 首帧前套用主题（与 applyTheme 同逻辑） */(function(){try{var r=document.documentElement,t=JSON.parse(localStorage.getItem("pk2theme")||"null")||{},m=t.mode||"auto",d=m==="night"||(m==="auto"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);r.setAttribute("data-theme",d?"dark":"light");r.setAttribute("data-pal",d?(t.night||"candyN"):(t.day||"candy"));var B={"candy": "#FFF6FA", "mint": "#F2FAF7", "peach": "#FFF7F0", "sky": "#F4F8FD", "lilac": "#F9F6FF", "oat": "#FAF6F0", "candyN": "#1A1420", "star": "#0E1424", "amber": "#16110D", "forest": "#0D1613", "oled": "#000000"},c=B[r.getAttribute("data-pal")]||(d?"#1A1420":"#FFF6FA"),mt=document.querySelector('meta[name="theme-color"]');if(mt)mt.setAttribute("content",c)}catch(e){}})()</script>
 <meta name="description" content="孕期日记：精准孕周时钟、产检时间轴、睡姿与脐带绕颈指南、胎盘低置护航、免葱食谱与离线食材库。">
 <title>孕期日记</title>
 <meta name="robots" content="noindex,nofollow">
@@ -1059,6 +1059,11 @@ input,textarea,select{font-size:max(16px,calc(16px*var(--tf,1)))!important}
 #apptop{border-bottom:.5px solid var(--line)}
 .ap-mid b{font-size:calc(19px*var(--tf,1));font-weight:800}
 .ap-btn{box-shadow:var(--hl);border-color:var(--line)}
+
+/* ── 顶部与状态栏/灵动岛连成一片（v1.5.1） ──
+   iPhone 主屏 App 的状态栏由系统按 theme-color 纯色绘制，所以顶栏也用同一个纯色底，交界处看不出来 */
+#apptop{background:var(--bg)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-bottom:.5px solid transparent!important;transition:border-color .25s,box-shadow .25s}
+:root.scrolled #apptop{border-bottom-color:var(--line)!important;box-shadow:0 6px 18px -14px rgba(0,0,0,.35)}
 .pt-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:1px}
 /* ── 苹果式细节：图标方块、标签、留白 ── */
 .ti-h .ic2{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;background:var(--c);color:#fff;flex:none}
@@ -2282,8 +2287,9 @@ window._day=fmtYMD(bjToday());
    App 外壳 v1.0.1：分页视图 / 今日概览与记录 / 医生小冰 / 小冰推荐菜 / 我的统计 / PWA
    发布新版本：改 APP_VERSION + CHANGELOG 顶部加一行 + sw.js 的 VERSION 改成同一个号
    ══════════════════════════════════════════════════════════ */
-const APP_VERSION="1.5.0";
+const APP_VERSION="1.5.1";
 const CHANGELOG=[
+  ["1.5.1","2026-12-13","顶部和手机状态栏（灵动岛那一条）连成一片：顶栏改成和状态栏同一种底色，换主题时状态栏颜色也跟着换；往下滑时才出现一条细分隔线。"],
   ["1.5.0","2026-12-13","界面全面改版（参考苹果的设计风格，功能一个没少）：今天页换成新的孕周主卡，用水果对比显示宝宝大小、身长和体重，孕期三段进度一眼可见；今日概览改成大小格子，喝水显示成水位，三餐亮灯，运动显示 7 天小柱、体重显示趋势线、定量显示达标环、睡眠显示 7 晚色点；底部栏改成悬浮的毛玻璃样式；数字会滚动、卡片依次浮现、按下有弹性反馈；护航页的急诊信号改成编号清单，动作红绿灯默认收起成一行，点开看详情；食谱配了菜品小图，「我」页和小冰页也一起改了样式。"],
   ["1.4.0","2026-12-11","新增「主题与头像」（左上角头像或「…」菜单进入）：11 套配色，白天 6 套（樱花糖果、薄荷清晨、杏桃奶油、晴空雾蓝、薰衣草、燕麦奶茶）、夜间 5 套（糖果夜、星空深蓝、暖夜琥珀、墨绿森林、极夜纯黑），可选自动跟随手机深浅色、一直白天或一直夜间；头像可从相册选照片并拖动、缩放裁成圆形，也可用 6 个卡通头像。"],
   ["1.3.2","2026-12-09","华为 App 里的「版本与更新」只显示当前版本号和是否最新，不再列出更新记录；iPhone 保留完整更新记录。"],
@@ -2438,11 +2444,12 @@ function applyTheme(){
   if(!PALS.day.some(x=>x.id===t.day))t.day="candy";
   if(!PALS.night.some(x=>x.id===t.night))t.night="candyN";
   root.dataset.theme=dark?"dark":"light";root.dataset.pal=dark?t.night:t.day;
-  const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=palOf(root.dataset.pal).c[0];
+  const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=getComputedStyle(root).getPropertyValue("--bg").trim()||palOf(root.dataset.pal).c[0];
   /* 华为 App 新外壳（可选）提供 pjShell：让状态栏图标颜色跟着深浅色走 */
   try{if(window.pjShell&&pjShell.setBar)pjShell.setBar(dark)}catch(e){}
   if($("lookBody")&&$("drawer").classList.contains("on"))drawLook();
 }
+addEventListener("scroll",()=>{const on=scrollY>4;if(on!==root.classList.contains("scrolled"))root.classList.toggle("scrolled",on)},{passive:true});
 if(mqDark.addEventListener)mqDark.addEventListener("change",applyTheme);else if(mqDark.addListener)mqDark.addListener(applyTheme);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)applyTheme()});
 applyTheme();
