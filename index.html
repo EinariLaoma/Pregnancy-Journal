@@ -883,6 +883,197 @@ input,textarea,select{font-size:max(16px,calc(16px*var(--tf,1)))!important}
 .plate-tx p{margin:0 0 3px}
 .plate-tx b{color:var(--ink)}
 .tiles .tile .ti-v small[style]{font-size:calc(13px*var(--tf,1))}
+/* ═════════════ v1.5.0 设计层：更立体的卡片、圆体数字、浮动玻璃底栏、弹性动效 ═════════════ */
+:root{--r:20px;--r-s:14px;--spring:cubic-bezier(.34,1.56,.64,1);--out:cubic-bezier(.2,.8,.2,1);
+  --num:ui-rounded,"SF Pro Rounded","HarmonyOS Sans SC","HarmonyOS Sans","PingFang SC",system-ui,sans-serif;
+  --hl:inset 0 1px 0 rgba(255,255,255,.8);--on-acc:#fff;--tabb:max(10px,calc(var(--sab) - 8px))}
+:root[data-theme="dark"]{--hl:inset 0 1px 0 rgba(255,255,255,.06);--on-acc:#2A1B2E}
+/* 卡片：顶部高光 + 柔和投影 */
+.card,.tile{box-shadow:var(--hl),var(--shadow)}
+.card{border-radius:var(--r)}
+/* 标题层级 */
+.row-h b{font-size:calc(15.5px*var(--tf,1));font-weight:800;letter-spacing:-.01em}
+.h-head{align-items:center!important}
+.h-head b{font-size:calc(19px*var(--tf,1));font-weight:800;letter-spacing:-.02em}
+.sec-h h2{font-weight:800;letter-spacing:-.02em}
+/* 数字统一圆体等宽 */
+.ti-v,.hero2 .h2-wk,.h2-cd b,.stat b,.me-stat b,[data-tk]{font-family:var(--num);font-variant-numeric:tabular-nums}
+/* 按压弹性反馈 */
+.btn,.chip,.tile,.tab-ic,.segf button,.seg button,.th-card,.act-item,.tip-r,.hero2{transition:transform .32s var(--spring),background-color .2s,box-shadow .2s,color .2s}
+.btn:active,.chip:active{transform:scale(.93)}
+.tile:active,.hero2:active,.th-card:active{transform:scale(.975)}
+.btn:not(.ghost){box-shadow:0 6px 16px -6px var(--glow),inset 0 1px 0 rgba(255,255,255,.28)}
+.segf{border-radius:16px;padding:4px;box-shadow:var(--hl),var(--shadow)}
+.segf button{border-radius:12px}
+.segf button[aria-pressed="true"]{color:var(--on-acc);box-shadow:0 4px 12px -3px var(--glow)}
+.seg button[aria-pressed="true"]{color:var(--on-acc)}
+.chip[aria-pressed="true"]{box-shadow:0 3px 10px -4px var(--glow)}
+/* 浮动玻璃底栏 */
+#tabbar{left:50%;right:auto;transform:translateX(-50%);width:min(560px,calc(100% - 24px));bottom:var(--tabb);
+  height:66px;padding:4px 6px;border-radius:30px;border:1px solid var(--line);
+  box-shadow:var(--hl),0 12px 34px -10px rgba(40,20,60,.28),0 2px 6px rgba(40,20,60,.06)}
+:root[data-theme="dark"] #tabbar{box-shadow:var(--hl),0 12px 34px -8px rgba(0,0,0,.6)}
+.tab{height:58px}
+.tab[aria-current="true"] .tab-ic{animation:tabpop .5s var(--spring)}
+.tab[aria-current="true"]{font-weight:800}
+@keyframes tabpop{0%{transform:scale(.7)}100%{transform:scale(1)}}
+.tab-ai .tab-ic,.tab-ai[aria-current="true"] .tab-ic{margin-top:-30px;border:4px solid var(--bg);box-shadow:0 8px 22px -4px var(--glow)}
+#vAi.on{bottom:calc(var(--tabb) + 72px)}
+#toast{bottom:calc(var(--tabb) + 80px)}
+/* 进场：页面里的卡片依次浮现（关闭动画时不播放） */
+@keyframes rise{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
+:root:not([data-anim="off"]) .view.on>*{animation:rise .6s var(--out) both}
+:root:not([data-anim="off"]) .view.on>*:nth-child(2){animation-delay:.05s}
+:root:not([data-anim="off"]) .view.on>*:nth-child(3){animation-delay:.1s}
+:root:not([data-anim="off"]) .view.on>*:nth-child(4){animation-delay:.15s}
+:root:not([data-anim="off"]) .view.on>*:nth-child(5){animation-delay:.2s}
+:root:not([data-anim="off"]) .view.on>*:nth-child(n+6){animation-delay:.24s}
+:root:not([data-anim="off"]) .panel.on>*{animation:rise .5s var(--out) both}
+:root:not([data-anim="off"]) .panel.on>*:nth-child(2){animation-delay:.05s}
+:root:not([data-anim="off"]) .panel.on>*:nth-child(n+3){animation-delay:.1s}
+#vAi.on>*{animation:none!important}
+
+/* ── 今天：孕周主卡 ── */
+.hero2{position:relative;overflow:hidden;display:block;width:100%;text-align:left;padding:16px 16px 14px;border:0;
+  background:linear-gradient(140deg,var(--bgA) 0%,var(--surface) 55%,var(--bgC) 100%)}
+.hero2::before,.hero2::after{content:"";position:absolute;border-radius:50%;pointer-events:none;filter:blur(2px)}
+.hero2::before{width:220px;height:220px;right:-60px;top:-70px;background:radial-gradient(circle,var(--glow),transparent 68%)}
+.hero2::after{width:160px;height:160px;left:-50px;bottom:-80px;background:radial-gradient(circle,var(--bgB),transparent 70%)}
+.hero2>*{position:relative;z-index:1}
+.h2-top{display:flex;align-items:center;gap:8px;font-size:calc(11.5px*var(--tf,1));color:var(--ink2)}
+.h2-chip{padding:3px 9px;border-radius:999px;background:var(--pink);color:var(--on-acc);font-weight:800;letter-spacing:.04em}
+.h2-top .go{margin-left:auto;display:flex;align-items:center;gap:2px;font-weight:700;color:var(--pink)}
+.h2-top .go svg{width:13px;height:13px;transform:rotate(180deg)}
+.h2-main{display:flex;align-items:center;gap:10px;margin-top:6px}
+.h2-l{flex:1;min-width:0}
+.h2-wk{display:flex;align-items:baseline;color:var(--ink);line-height:1}
+.h2-wk b{font-size:calc(52px*var(--tf,1));font-weight:800;letter-spacing:-.04em;background:linear-gradient(135deg,var(--pink),var(--ink) 140%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.h2-wk b+span{font-size:calc(17px*var(--tf,1));font-weight:800;margin:0 6px 0 2px;color:var(--pink)}
+.h2-wk i{font-style:normal;font-size:calc(24px*var(--tf,1));font-weight:800;color:var(--ink)}
+.h2-wk i+span{font-size:calc(14px*var(--tf,1));font-weight:700;margin-left:2px;color:var(--ink2)}
+.h2-baby{margin-top:9px;font-size:calc(13.5px*var(--tf,1));color:var(--ink2)}
+.h2-baby b{color:var(--ink);font-size:calc(16px*var(--tf,1));margin-left:3px}
+.h2-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.h2-meta span{font-size:calc(11.5px*var(--tf,1));font-weight:700;color:var(--ink2);padding:4px 9px;border-radius:999px;background:var(--surface-t);border:1px solid var(--line);box-shadow:var(--hl)}
+.h2-orb{position:relative;flex:none;width:128px;height:128px}
+.h2-orb svg{position:absolute;inset:0;width:100%;height:100%}
+.h2-fruit{position:absolute;inset:22px;border-radius:50%;display:grid;place-items:center;font-size:48px;line-height:1;
+  background:radial-gradient(circle at 35% 30%,var(--surface),var(--sunken));box-shadow:var(--hl),0 10px 24px -8px var(--glow),inset 0 -6px 14px rgba(0,0,0,.04)}
+.h2-fruit span{display:block;animation:bob 3.2s ease-in-out infinite;filter:drop-shadow(0 4px 4px rgba(0,0,0,.12))}
+.h2-pct{position:absolute;left:50%;bottom:-2px;transform:translateX(-50%);font-family:var(--num);font-size:calc(11px*var(--tf,1));font-weight:800;
+  padding:2px 8px;border-radius:999px;background:var(--pink);color:var(--on-acc);box-shadow:0 4px 10px -3px var(--glow);white-space:nowrap}
+.h2-tri{position:relative;display:grid;grid-template-columns:14fr 14fr 12fr;gap:4px;margin-top:14px}
+.h2-tri i{height:8px;border-radius:4px;background:var(--line);overflow:hidden;position:relative}
+.h2-tri i b{position:absolute;inset:0 auto 0 0;border-radius:4px;background:var(--pink)}
+.h2-tri i:nth-child(2) b{background:var(--lav)}
+.h2-tri i:nth-child(3) b{background:var(--mint)}
+.h2-tl{display:grid;grid-template-columns:14fr 14fr 12fr;gap:4px;margin-top:5px;font-size:calc(10.5px*var(--tf,1));color:var(--ink3);font-weight:700}
+.h2-tl span.on{color:var(--ink)}
+.h2-foot{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding-top:11px;border-top:1px dashed var(--line2);font-size:calc(12.5px*var(--tf,1));color:var(--ink2)}
+.h2-foot b{color:var(--ink)}
+.h2-cd{display:flex;align-items:baseline;gap:3px}
+.h2-cd b{font-size:calc(22px*var(--tf,1));font-weight:800;color:var(--pink)}
+@media (max-height:900px){.hero2{padding:13px 14px 11px}.h2-orb{width:112px;height:112px}.h2-fruit{inset:19px;font-size:42px}.h2-wk b{font-size:calc(46px*var(--tf,1))}.h2-tri{margin-top:10px}.h2-foot{margin-top:9px;padding-top:8px}}
+
+/* ── 今天：概览格子（bento） ── */
+.h-head .hh-r{display:flex;align-items:center;gap:6px;font-size:calc(11.5px*var(--tf,1));color:var(--ink3);font-weight:700}
+.hh-ring{width:22px;height:22px}
+.tiles.bento{grid-template-columns:1fr 1fr;grid-auto-flow:dense}
+.bento .tile{position:relative;overflow:hidden;padding:12px 13px;gap:7px;border-radius:var(--r)}
+.bento .t-water{grid-row:span 2;padding-bottom:0}
+.bento .t-wide{grid-column:span 2}
+.ti-h .emo{width:30px;height:30px;border-radius:11px;display:grid;place-items:center;font-size:17px;line-height:1;box-shadow:var(--hl)}
+.ti-h{font-size:calc(12.5px*var(--tf,1));color:var(--ink2);gap:7px}
+.ti-h .plus{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--sunken);font-size:15px;color:var(--ink2);font-weight:600}
+.bento .ti-v{font-size:calc(24px*var(--tf,1));font-weight:800;letter-spacing:-.02em}
+.bento .ti-v small{font-family:inherit;font-weight:700}
+/* 喝水：水杯波浪 */
+.t-water .wv{position:relative;flex:1;min-height:120px;margin:2px -13px 0;overflow:hidden}
+.t-water .wv-fill{position:absolute;left:0;right:0;bottom:0;transition:height 1s var(--out);background:linear-gradient(180deg,color-mix(in srgb,var(--sky) 55%,transparent),var(--sky))}
+.t-water .wv svg{position:absolute;left:0;width:200%;height:16px;top:-14px;animation:wave 4s linear infinite}
+.t-water .wv svg+svg{animation-duration:6.5s;opacity:.5;top:-12px}
+.t-water .wv-tx{position:absolute;left:13px;right:13px;bottom:12px;z-index:2;font-size:calc(12px*var(--tf,1));font-weight:800;color:var(--ink)}
+.t-water .wv-tx.hi{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.25)}
+.t-water .wv-marks{position:absolute;right:8px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:space-between;padding:10px 0;font-size:9px;color:var(--ink3);font-weight:700;z-index:1}
+@keyframes wave{to{transform:translateX(-50%)}}
+/* 饮食：四餐小灯 */
+.meal-slots{display:flex;gap:5px}
+.meal-slots span{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 0 4px;border-radius:10px;background:var(--sunken);font-size:16px;line-height:1;filter:grayscale(1);opacity:.45}
+.meal-slots span small{font-size:9.5px;font-weight:700;color:var(--ink3)}
+.meal-slots span.on{filter:none;opacity:1;background:var(--mint-s);box-shadow:var(--hl)}
+.meal-slots span.on small{color:var(--mint)}
+/* 迷你柱/折线/环 */
+.mini{display:block;width:100%;height:34px}
+.seg8{width:46px;height:46px;flex:none}
+.ti-row{display:flex;align-items:center;gap:10px}
+.ti-row .ti-col{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.moons{display:flex;justify-content:space-between;gap:4px}
+.moons span{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:var(--ink3);font-weight:700}
+.moons i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:14px;background:var(--sunken)}
+.moons i.q1{background:var(--mint-s)}.moons i.q2{background:var(--butter-s)}.moons i.q3{background:var(--coral-s)}
+.moons span.today{color:var(--ink)}
+.ti-pill{display:inline-flex;align-self:flex-start;font-size:calc(10.5px*var(--tf,1));font-weight:800;padding:2px 8px;border-radius:999px}
+
+/* ── 提示条 ── */
+.tipcard{padding:6px 14px}
+.tip-r .ic{width:34px;height:34px;border-radius:12px;box-shadow:var(--hl)}
+
+/* ── 护航：急诊信号卡 ── */
+.alert2{border-radius:var(--r);padding:13px 14px;background:linear-gradient(150deg,var(--coral-s),var(--surface) 130%);border:1px solid color-mix(in srgb,var(--coral) 30%,transparent);box-shadow:var(--hl),var(--shadow)}
+.alert2 .a-h{display:flex;align-items:center;gap:8px;font-weight:800;color:var(--coral);font-size:calc(14.5px*var(--tf,1))}
+.alert2 .a-h .sos{width:28px;height:28px;border-radius:10px;display:grid;place-items:center;background:var(--coral);color:#fff;font-size:13px;font-weight:900;animation:pulse 2.4s ease-in-out infinite}
+.alert2 .a-g{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.alert2 .a-g span{display:flex;align-items:center;gap:6px;padding:7px 8px;border-radius:11px;background:var(--surface-t);font-size:calc(12px*var(--tf,1));font-weight:700;color:var(--ink);line-height:1.3}
+.alert2 .a-g em{font-style:normal;font-size:16px;flex:none}
+.alert2 .a-f{margin-top:9px;font-size:calc(12px*var(--tf,1));color:var(--ink2)}
+.alert2 .a-f b{color:var(--coral)}
+/* ── 护航：可展开的条目 ── */
+.act-item{position:relative;cursor:pointer;padding:11px 34px 11px 12px;border-left:0!important;border-radius:var(--r-s);box-shadow:var(--hl)}
+.act-item::before{content:"✓";position:absolute;left:12px;top:11px;width:20px;height:20px;border-radius:7px;display:grid;place-items:center;font-size:11px;font-weight:900;background:var(--mint);color:#fff}
+.act-item.no::before{content:"✕";background:var(--coral)}
+.act-item.warn::before{content:"!";background:var(--butter)}
+.act-item.lav::before{content:"♥";background:var(--lav)}
+.act-item .act-t{padding-left:28px;min-height:20px}
+.act-item::after{content:"";position:absolute;right:13px;top:16px;width:7px;height:7px;border-right:2px solid var(--ink3);border-bottom:2px solid var(--ink3);transform:rotate(45deg);transition:transform .3s var(--spring)}
+.act-item.open::after{transform:rotate(-135deg);top:19px}
+.act-item .act-d{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;padding-left:28px}
+.act-item .act-alt{display:none;padding-left:28px}
+.act-item.open .act-d{display:block;-webkit-line-clamp:unset}
+.act-item.open .act-alt{display:block}
+
+
+/* ── 菜谱 emoji / 我 / 小冰 ── */
+.rec-emo{font-size:21px;line-height:1;box-shadow:var(--hl);background:linear-gradient(150deg,var(--mint-s),var(--surface))}
+#meHead{position:relative;overflow:hidden;background:linear-gradient(140deg,var(--bgA) 0%,var(--surface) 60%,var(--bgC) 100%)}
+#meHead::before{content:"";position:absolute;width:200px;height:200px;right:-60px;top:-80px;border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 68%);pointer-events:none}
+#meHead>*{position:relative}
+.me-av{box-shadow:0 8px 20px -6px var(--glow);border:3px solid var(--surface)!important}
+.me-name{font-size:calc(19px*var(--tf,1));font-weight:800}
+.me-kv .kv{background:var(--surface-t);border:1px solid var(--line);box-shadow:var(--hl);padding:9px 6px 8px}
+.kv-e{display:block;font-size:18px;line-height:1.1}
+.me-kv .kv .v{font-family:var(--num);font-size:calc(20px*var(--tf,1));font-weight:800;margin-top:3px}
+.me-kv .kv .v small{font-size:calc(11px*var(--tf,1));color:var(--ink3);font-weight:700}
+.me-kv .kv .k{margin-top:1px}
+#vAi .qk .chip{background:var(--surface);box-shadow:var(--hl),var(--shadow);border-color:var(--line)}
+/* ── 定量：食物 emoji ── */
+#apptop{border-bottom:.5px solid var(--line)}
+.ap-mid b{font-size:calc(19px*var(--tf,1));font-weight:800}
+.ap-btn{box-shadow:var(--hl);border-color:var(--line)}
+.pt-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:1px}
+/* ── 苹果式细节：图标方块、标签、留白 ── */
+.ti-h .ic2{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;background:var(--c);color:#fff;flex:none}
+:root[data-theme="dark"] .ti-h .ic2{color:var(--surface)}
+.ti-h .ic2 svg{width:14px;height:14px}
+.ti-h .lb{color:var(--c);font-weight:800;font-size:calc(13px*var(--tf,1))}
+.ti-h .plus{background:transparent;color:var(--ink3);font-size:18px;font-weight:400}
+.h2-meta em{font-style:normal;color:var(--ink3);font-weight:600;margin-right:4px}
+.alert2 .a-g em{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:var(--coral);color:#fff;font-size:10.5px;font-weight:800}
+.meal-slots span{font-size:calc(11.5px*var(--tf,1));font-weight:800;color:var(--ink3);filter:none;opacity:1;padding:6px 0;background:var(--sunken)}
+.meal-slots span.on{background:var(--mint);color:var(--on-acc);box-shadow:none}
+.moons i{width:22px;height:22px;background:var(--sunken)}
+.moons i.q1{background:var(--mint)}.moons i.q2{background:var(--butter)}.moons i.q3{background:var(--coral)}
+.h-head b,.sec-h h2,.row-h b{letter-spacing:0}
+.h2-wk b{background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -1092,24 +1283,18 @@ input,textarea,select{font-size:max(16px,calc(16px*var(--tf,1)))!important}
 
 <!-- ═══════════ ① 今天 ═══════════ -->
 <main class="view" id="vHome">
-  <button class="card hero" id="heroCard" aria-label="查看孕周与产检详情">
-    <svg id="miniRing" viewBox="0 0 120 120" role="img" aria-label="孕期进度"></svg>
-    <div class="hero-tx">
-      <div class="hero-wk" id="hWk"></div>
-      <div class="hero-sub" id="hSub"></div>
-      <div class="hero-sub2" id="hEdd"></div>
-    </div>
-    <span class="hero-go"><svg><use href="#i-back"/></svg></span>
-  </button>
+  <button class="card hero2" id="heroCard" aria-label="查看孕周与产检详情"></button>
   <div class="card" id="checkCard"></div>
-  <div class="h-head"><b>今日概览</b><span class="tiny">点卡片记一笔</span></div>
-  <div class="tiles" id="tiles"></div>
+  <div class="h-head"><b>今日概览</b><span class="hh-r" id="hhR">点卡片记一笔</span></div>
+  <div class="tiles bento" id="tiles"></div>
   <div class="card tipcard" id="tipCard"></div>
 </main>
 
 <!-- ═══════════ ② 护航 ═══════════ -->
 <main class="view" id="vCare">
-  <div class="flag crit"><div><b>出现这些，当天就医或去急诊</b>任何鲜红色出血（无痛也算）· 1 小时内规律发紧 ≥4 次 · 阴道流水 · 剧烈腹痛 · 剧烈头痛伴视物模糊 · 胎动明显减少（孕晚期）。就诊时主动说「B 超提示胎盘低置」。</div></div>
+  <div class="alert2" role="note"><div class="a-h"><span class="sos">SOS</span>出现这些，当天就医或去急诊</div>
+    <div class="a-g"><span><em>1</em>任何鲜红色出血（无痛也算）</span><span><em>2</em>1 小时内规律发紧 ≥4 次</span><span><em>3</em>阴道流水</span><span><em>4</em>剧烈腹痛</span><span><em>5</em>剧烈头痛伴视物模糊</span><span><em>6</em>胎动明显减少（孕晚期）</span></div>
+    <div class="a-f">就诊时主动说<b>「B 超提示胎盘低置」</b>。</div></div>
   <div class="segf" id="careSeg"><button data-cs="pl">胎盘低置</button><button data-cs="sleep">睡姿</button><button data-cs="cord">脐带绕颈</button></div>
 
   <div class="panel" data-cp="pl" id="s4">
@@ -1796,7 +1981,7 @@ function recipeHTML(r){
   ).join('<div class="flow-a"></div>');
   return `<article class="rec" data-id="${r.id}" data-open="false">
     <button class="rec-h" aria-expanded="false">
-      <span class="rec-ico"><svg style="color:var(--mint)"><use href="#i-${r.steps[0][0]}"/></svg></span>
+      <span class="rec-ico rec-emo">${recEmo(r.n)}</span>
       <span style="flex:1;min-width:0"><span class="rec-n">${esc(r.n)}</span>
         <span class="rec-m"><span class="pill p-mint">零油烟</span><span>${r.t} 分钟</span><span>约 ${cost.toFixed(0)} 元</span><span>${maxLead?leadTxt(maxLead)+"备料":"无需提前"}</span></span></span>
       <svg class="caret" viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -1854,7 +2039,7 @@ function drawToday(){
     const cost=r.ing.reduce((a,[n,q])=>a+(foodBy[n]?foodBy[n].pr*q:0),0);
     const maxLead=Math.max(0,...r.ing.map(([n])=>foodBy[n]?foodBy[n].lead:0));
     return `<div class="ingr" style="padding:10px 11px">
-      <span class="rec-ico" style="width:32px;height:32px;border-radius:10px"><svg style="width:18px;height:18px;color:var(--mint)"><use href="#i-${r.steps[0][0]}"/></svg></span>
+      <span class="rec-ico rec-emo" style="width:34px;height:34px;border-radius:11px;font-size:18px">${recEmo(r.n)}</span>
       <span class="inm" style="flex:1"><span class="pill p-lav">${slot}</span> ${esc(r.n)}
         <span style="display:block;font-weight:400;color:var(--ink3);font-size:calc(10.5px*var(--tf,1));margin-top:2px">${r.t}分钟 · 约${cost.toFixed(0)}元 · ${maxLead?leadTxt(maxLead)+"备料":"无需提前"}</span></span>
       <button class="btn ghost sm" data-go="${r.id}">步骤</button></div>`;
@@ -1869,6 +2054,9 @@ function drawToday(){
 }
 
 /* ═════════ 5.2 食材库 ═════════ */
+/* 菜谱小图：按菜名里的主料给个 emoji */
+var REC_E=[[/虾/,"🦐"],[/鱼|鲈|龙利|鳕/,"🐟"],[/蛋/,"🥚"],[/燕麦|奶|粥|糊/,"🥣"],[/鸡/,"🍗"],[/牛|羊|排骨|猪|肉/,"🥩"],[/豆腐|豆/,"🍲"],[/汤|羹/,"🍲"],[/红薯|南瓜|山药|土豆/,"🍠"],[/面|粉/,"🍜"],[/饭/,"🍚"],[/菠菜|青菜|西兰花|菜|瓜|黄瓜/,"🥬"],[/盘|拼/,"🍱"]];
+function recEmo(n){for(const [re,e] of REC_E)if(re.test(n))return e;return "🍳"}
 const FF=["全部","日常","偶尔","少吃","需提前备","主食","蔬菜","水果","水产","禽畜肉","蛋奶豆","菌藻","坚果"];
 let curFF="全部",fq="";
 function drawFoods(){
@@ -2094,8 +2282,9 @@ window._day=fmtYMD(bjToday());
    App 外壳 v1.0.1：分页视图 / 今日概览与记录 / 医生小冰 / 小冰推荐菜 / 我的统计 / PWA
    发布新版本：改 APP_VERSION + CHANGELOG 顶部加一行 + sw.js 的 VERSION 改成同一个号
    ══════════════════════════════════════════════════════════ */
-const APP_VERSION="1.4.0";
+const APP_VERSION="1.5.0";
 const CHANGELOG=[
+  ["1.5.0","2026-12-13","界面全面改版（参考苹果的设计风格，功能一个没少）：今天页换成新的孕周主卡，用水果对比显示宝宝大小、身长和体重，孕期三段进度一眼可见；今日概览改成大小格子，喝水显示成水位，三餐亮灯，运动显示 7 天小柱、体重显示趋势线、定量显示达标环、睡眠显示 7 晚色点；底部栏改成悬浮的毛玻璃样式；数字会滚动、卡片依次浮现、按下有弹性反馈；护航页的急诊信号改成编号清单，动作红绿灯默认收起成一行，点开看详情；食谱配了菜品小图，「我」页和小冰页也一起改了样式。"],
   ["1.4.0","2026-12-11","新增「主题与头像」（左上角头像或「…」菜单进入）：11 套配色，白天 6 套（樱花糖果、薄荷清晨、杏桃奶油、晴空雾蓝、薰衣草、燕麦奶茶）、夜间 5 套（糖果夜、星空深蓝、暖夜琥珀、墨绿森林、极夜纯黑），可选自动跟随手机深浅色、一直白天或一直夜间；头像可从相册选照片并拖动、缩放裁成圆形，也可用 6 个卡通头像。"],
   ["1.3.2","2026-12-09","华为 App 里的「版本与更新」只显示当前版本号和是否最新，不再列出更新记录；iPhone 保留完整更新记录。"],
   ["1.3.1","2026-12-09","小冰推荐菜修复一直转圈：关掉模型的长时间思考、放宽长度，等待时显示秒数，可随时停止，60 秒没反应会提示；推荐会结合你的孕周、最近 7 天饮食和睡眠不适、体重情况、今天定量还差多少和想吃的口味，先给「今天怎么搭」，每道菜写清 1 人份克数、调料用量和一步一步的做法（用什么锅、加多少水、什么火、多久、怎么看熟了）。"],
@@ -2379,22 +2568,58 @@ function avSheetBind(sh){
 
 /* ═════════ ① 今天 ═════════ */
 function drawHome(){drawHero();drawCheck();drawTiles();drawTips()}
+/* 宝宝大小参考（按孕周的平均值：身长 4–19 周为头臀长、20 周起为头足长；体重为常用参考值） */
+const BABY=[[4,"🌱","一粒罂粟籽",0.1,0],[5,"🌱","一粒芝麻",0.2,0],[6,"🫘","一颗小豆子",0.6,0],[7,"🫐","一颗蓝莓",1.3,0],[8,"🍒","一颗樱桃",1.6,1],
+ [9,"🍇","一颗葡萄",2.3,2],[10,"🍓","一颗草莓",3.1,4],[11,"🌰","一颗栗子",4.1,7],[12,"🥝","一个猕猴桃",5.4,14],[13,"🍋","一个柠檬",7.4,23],
+ [14,"🍑","一个桃子",8.7,43],[15,"🍎","一个苹果",10.1,70],[16,"🥑","一个牛油果",11.6,100],[17,"🍐","一个梨",13,140],[18,"🫑","一个甜椒",14.2,190],
+ [19,"🍅","一个大番茄",15.3,240],[20,"🍌","一根香蕉",25.6,300],[21,"🥕","一根胡萝卜",26.7,360],[22,"🥭","一个芒果",27.8,430],[23,"🍠","一个红薯",28.9,500],
+ [24,"🌽","一根玉米",30,600],[25,"🥦","一棵西兰花",34.6,660],[26,"🥬","一棵生菜",35.6,760],[27,"🥥","一个椰子",36.6,875],[28,"🍆","一根茄子",37.6,1000],
+ [29,"🎃","一个小南瓜",38.6,1150],[30,"🥬","一棵大白菜",39.9,1320],[31,"🍍","一个菠萝",41.1,1500],[32,"🍈","一个哈密瓜",42.4,1700],[33,"🍈","一个白兰瓜",43.7,1920],
+ [34,"🎃","一个南瓜",45,2150],[35,"🍉","一个小西瓜",46.2,2380],[36,"🍈","一个大蜜瓜",47.4,2620],[37,"🎃","一个大南瓜",48.6,2860],[38,"🍉","一个西瓜",49.8,3080],
+ [39,"🍉","一个西瓜",50.7,3290],[40,"🍉","一个大西瓜",51.2,3460]];
+const babyOf=w=>BABY[Math.max(0,Math.min(BABY.length-1,w-4))];
+/* 数字滚动：从上次的值滚到新值（关掉动画时直接显示） */
+const TK={};
+function tickAll(box){
+  if(!box)return;
+  box.querySelectorAll("[data-tk]").forEach(el=>{
+    const key=el.dataset.tk,to=+el.dataset.v,from=key in TK?TK[key]:0;TK[key]=to;
+    const dec=(String(el.dataset.v).split(".")[1]||"").length;
+    if(root.dataset.anim==="off"||matchMedia("(prefers-reduced-motion: reduce)").matches||from===to){el.textContent=to.toFixed(dec);return}
+    const t0=performance.now(),D=Math.min(900,350+Math.abs(to-from)*2);
+    const f=now=>{const k=Math.min(1,(now-t0)/D),e=1-Math.pow(1-k,3);el.textContent=(from+(to-from)*e).toFixed(dec);if(k<1)requestAnimationFrame(f)};
+    el.textContent=from.toFixed(dec);requestAnimationFrame(f);
+  });
+}
+const tk=(key,v,dec)=>`<span data-tk="${key}" data-v="${(+v).toFixed(dec||0)}">${(+v).toFixed(dec||0)}</span>`;
 function drawHero(){
   const t=bjToday(),g=gest(t),prog=Math.max(0,Math.min(1,g.days/280)),left=Math.max(0,Math.round((EDD-t)/DAY));
-  const C=60,R=47;let s="";
+  const B=babyOf(g.w),tri=g.w<14?0:g.w<28?1:2,TN=["孕早期","孕中期","孕晚期"];
+  /* 果子外圈：三段孕期底轨 + 当前进度 */
+  const C=64,R=58;let r="";
   [[0,14,"var(--pink)"],[14,28,"var(--lav)"],[28,40,"var(--mint)"]].forEach(([a,b,c])=>
-    s+=`<path d="${arc(C,C,R,a/40*360,b/40*360-3)}" stroke="${c}" stroke-width="10" fill="none" stroke-linecap="round" opacity=".25"/>`);
+    r+=`<path d="${arc(C,C,R,a/40*360+1.5,b/40*360-1.5)}" stroke="${c}" stroke-width="6" fill="none" stroke-linecap="round" opacity=".22"/>`);
   const ang=prog*360;
-  if(ang>1)s+=`<path d="${arc(C,C,R,0,Math.min(ang,359.5))}" stroke="var(--pink)" stroke-width="10" fill="none" stroke-linecap="round"/>`;
+  r+=`<defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--pink)"/><stop offset="1" stop-color="var(--lav)"/></linearGradient></defs>`;
+  if(ang>1)r+=`<path d="${arc(C,C,R,0,Math.min(ang,359.5))}" stroke="url(#hg)" stroke-width="6" fill="none" stroke-linecap="round"/>`;
   const [x,y]=pol(C,C,R,ang);
-  s+=`<g transform="translate(${(x-11).toFixed(1)} ${(y-12).toFixed(1)})"><g class="bob"><svg width="22" height="24" viewBox="5 4 30 30"><use href="#av-egg"/></svg></g></g>`;
-  s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="12" fill="none" stroke="var(--pink)" stroke-width="2"/>`;
-  s+=`<text x="60" y="58" text-anchor="middle" font-size="21" font-weight="700" fill="var(--ink)">${Math.round(prog*100)}%</text>`;
-  s+=`<text x="60" y="75" text-anchor="middle" font-size="10" fill="var(--ink3)">孕程已走</text>`;
-  $("miniRing").innerHTML=s;
-  $("hWk").innerHTML=`<b>${g.w}</b><span>周</span><b>+${g.d}</b><span>天</span>`;
-  $("hSub").textContent=`${g.w<14?"孕早期":g.w<28?"孕中期":"孕晚期"} · 北京时间 ${md5(t)} 周${WD[new Date(t).getUTCDay()]}`;
-  $("hEdd").textContent=`预产期 ${fmtMD(EDD)} · 还有 ${left} 天`;
+  r+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6.5" fill="var(--surface)" stroke="var(--pink)" stroke-width="3"/>`;
+  const segW=i=>{const a=[0,98,196][i],b=[98,196,280][i];return Math.max(0,Math.min(1,(g.days-a)/(b-a)))*100};
+  const cm=B[3]<1?`${(B[3]*10).toFixed(0)} mm`:`${B[3]} cm`,gr=B[4]?`${B[4]>=1000?(B[4]/1000).toFixed(1)+" kg":B[4]+" g"}`:"不到 1 g";
+  $("heroCard").innerHTML=`
+    <div class="h2-top"><span class="h2-chip">${TN[tri]}</span><span>${md5(t)} 周${WD[new Date(t).getUTCDay()]} · 北京时间</span><span class="go">孕周详情<svg><use href="#i-back"/></svg></span></div>
+    <div class="h2-main">
+      <div class="h2-l">
+        <div class="h2-wk"><b>${tk("hw",g.w)}</b><span>周</span><i>+${g.d}</i><span>天</span></div>
+        <div class="h2-baby">宝宝现在像${g.w<4?"<b>一颗小种子</b>":`<b>${esc(B[2])}</b>`}</div>
+        <div class="h2-meta"><span><em>身长</em>约 ${cm}</span><span><em>体重</em>约 ${gr}</span></div>
+      </div>
+      <div class="h2-orb" aria-hidden="true"><svg viewBox="0 0 128 128">${r}</svg><div class="h2-fruit"><span>${B[1]}</span></div><span class="h2-pct">已走 ${tk("hp",prog*100)}%</span></div>
+    </div>
+    <div class="h2-tri">${[0,1,2].map(i=>`<i><b style="width:${segW(i).toFixed(1)}%"></b></i>`).join("")}</div>
+    <div class="h2-tl">${TN.map((n,i)=>`<span class="${i===tri?"on":""}">${n}</span>`).join("")}</div>
+    <div class="h2-foot"><span>预产期 <b>${fmtMD(EDD)}</b></span><span class="h2-cd">还有 <b>${tk("hl",left)}</b> 天</span></div>`;
+  tickAll($("heroCard"));
 }
 $("heroCard").onclick=()=>show("clock",true);
 function drawCheck(){
@@ -2415,36 +2640,63 @@ function drawCheck(){
     ${now.map(m=>row(m,"进行中","p-pink")).join("")}${next.map(m=>row(m,(m[0]-g.days)+" 天后","p-lav")).join("")}`;
   $("checkCard").querySelector("[data-go2]").onclick=()=>show("clock",true);
 }
+const SLOT_E=[["早餐","🌅","早"],["午餐","☀️","午"],["加餐","🍎","加"],["晚餐","🌙","晚"]];
+const PT_C={grain:"var(--butter)",tuber:"var(--coral)",veg:"var(--mint)",fruit:"var(--pink)",prot:"var(--sky)",milk:"var(--lav)",soy:"var(--butter)",nut:"var(--coral)",sugar:"var(--ink3)"};
 function drawTiles(){
   const t=bjToday(),d=dayGet(t),w=waterTot(),wp=Math.min(100,Math.round(w/WT*100));
   const exMin=d.ex.reduce((a,b)=>a+(+b[1]||0),0);
-  const wk=lastDays(7).reduce((a,x)=>a+dayGet(x).ex.reduce((s,e)=>s+(+e[1]||0),0),0);
+  const days7=lastDays(7),exs=days7.map(x=>dayGet(x).ex.reduce((s,e)=>s+(+e[1]||0),0)),wk=exs.reduce((a,b)=>a+b,0);
   const lm=d.meals.length?d.meals[d.meals.length-1]:null;
-  const qc={"好":"var(--mint)","一般":"var(--butter)","差":"var(--coral)"};
-  const dots=lastDays(7).map(x=>{const s=dayGet(x).sleep;return `<i style="background:${s?qc[s.q]||"var(--lav)":"var(--line)"}" title="${md5(x)}"></i>`}).join("");
-  const sl=d.sleep;
-  const ring=`<svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="8.5" fill="none" stroke="var(--line)" stroke-width="3"/><circle cx="11" cy="11" r="8.5" fill="none" stroke="var(--sky)" stroke-width="3" stroke-linecap="round" stroke-dasharray="${(53.4*wp/100).toFixed(1)} 60" transform="rotate(-90 11 11)"/></svg>`;
-  const tile=(k,c,ic,lbl,v,s,extra)=>`<button class="tile" data-log="${k}"><span class="ti-h"><span class="ic" style="background:var(--${c}-s);color:var(--${c})">${ico(ic)}</span>${lbl}<span class="plus">＋</span></span><span class="ti-v">${v}</span>${extra||""}<span class="ti-s">${s}</span></button>`;
-  $("tiles").innerHTML=
-    tile("water","sky","i-water","饮水",`${w}<small>/ ${WT} mL</small>`,`${wp}% · ${w>=WT?"今天达标啦":"还差 "+(WT-w)+" mL"}`,`<span class="ti-bar"><i style="width:${wp}%;background:var(--sky)"></i></span>`)+
-    tile("meal","mint","i-bowl","饮食",d.meals.length?`${d.meals.length}<small>餐已记</small>`:`<small style="margin:0">还没记录</small>`,lm?esc(lm[0]+"："+lm[1]):"点我记今天吃了什么")+
-    tile("ex","butter","i-run","运动",`${exMin}<small>/ 30 分钟</small>`,`本周 ${wk} / 150 分钟`,`<span class="ti-bar"><i style="width:${Math.min(100,exMin/30*100)}%;background:var(--butter)"></i></span>`)+
-    wtTile(tile)+ptTile(tile)+
-    tile("sleep","lav","i-moon","睡姿",sl?esc((sl.p||[])[0]||"已记录"):`<small style="margin:0">昨晚还没记</small>`,sl?`睡得${esc(sl.q||"—")} · 夜醒 ${esc(sl.wk??"—")} 次`:"近 7 晚 ↓",`<span class="ti-dots">${dots}</span>`);
+  const TI_IC={water:"i-water",meal:"i-bowl",ex:"i-run",weight:"i-scale",portion:"i-plate",sleep:"i-moon"};
+  const tile=(k,c,emo,lbl,body,cls)=>`<button class="tile ${cls||""}" data-log="${k}" style="--c:var(--${c})"><span class="ti-h"><span class="ic2">${ico(TI_IC[k])}</span><span class="lb">${lbl}</span><span class="plus">＋</span></span>${body}</button>`;
+  /* 喝水：波浪水位 */
+  const wave=`<svg viewBox="0 0 200 16" preserveAspectRatio="none"><path d="M0 8 Q25 0 50 8 T100 8 T150 8 T200 8 V16 H0Z" fill="var(--sky)" fill-opacity=".55"/></svg>`;
+  const water=tile("water","sky","💧","饮水",`<span class="ti-v">${tk("w",w)}<small>/ ${WT} mL</small></span>
+    <span class="ti-s">${w>=WT?"今天达标了":"还差 "+(WT-w)+" mL"}</span>
+    <span class="wv"><span class="wv-marks"><span>100%</span><span>50%</span><span></span></span><span class="wv-fill" style="height:${Math.max(4,wp)}%">${wave}${wave}</span><span class="wv-tx${wp>=22?" hi":""}">${tk("wp",wp)}%</span></span>`,"t-water");
+  /* 饮食：四餐小灯 */
+  const got=new Set(d.meals.map(m=>m[0]));
+  const meal=tile("meal","mint","🍽️","饮食",`<span class="ti-v">${tk("m",d.meals.length)}<small>餐已记</small></span>
+    <span class="meal-slots">${SLOT_E.map(([n,e,a])=>`<span class="${got.has(n)?"on":""}">${a}</span>`).join("")}</span>
+    <span class="ti-s">${lm?esc(lm[0]+"："+lm[1]):"点我记今天吃了什么"}</span>`);
+  /* 运动：近 7 天小柱 */
+  const mx=Math.max(30,...exs),bw=100/7;
+  const bars=exs.map((v,i)=>{const h=Math.max(v?3:1.5,v/mx*30);return `<rect x="${(i*bw+bw*.18).toFixed(1)}" y="${(32-h).toFixed(1)}" width="${(bw*.64).toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="var(--butter)" fill-opacity="${i===6?1:.4}"/>`}).join("");
+  const ex=tile("ex","butter","🏃‍♀️","运动",`<span class="ti-v">${tk("ex",exMin)}<small>/ 30 分钟</small></span>
+    <svg class="mini" viewBox="0 0 100 34" preserveAspectRatio="none"><line x1="0" x2="100" y1="${(32-30/mx*30).toFixed(1)}" y2="${(32-30/mx*30).toFixed(1)}" stroke="var(--line2)" stroke-dasharray="2 2" stroke-width=".6"/>${bars}</svg>
+    <span class="ti-s">本周 ${wk} / 150 分钟</span>`);
+  /* 睡眠：近 7 晚月亮 */
+  const qn={"好":"q1","一般":"q2","差":"q3"},sl=d.sleep;
+  const moons=days7.map((x,i)=>{const s=dayGet(x).sleep;return `<span class="${i===6?"today":""}"><i class="${s?qn[s.q]||"q1":""}"></i>${i===6?"今天":"周"+WD[new Date(x).getUTCDay()]}</span>`}).join("");
+  const sleep=tile("sleep","lav","😴","睡姿",`<span class="ti-row"><span class="ti-col"><span class="ti-v" style="font-size:calc(17px*var(--tf,1))">${sl?esc((sl.p||[])[0]||"已记录"):"昨晚还没记"}</span>
+    <span class="ti-s">${sl?`睡得${esc(sl.q||"—")} · 夜醒 ${esc(sl.wk??"—")} 次${(sl.bad||[]).length?" · "+esc(sl.bad.join("、")):""}`:"记一下睡姿和睡得怎么样"}</span></span></span>
+    <span class="moons">${moons}</span>`,"t-wide");
+  $("tiles").innerHTML=water+meal+ex+wtTile(tile)+ptTile(tile)+sleep;
   $("tiles").querySelectorAll("[data-log]").forEach(b=>b.onclick=()=>openLog(b.dataset.log));
+  /* 今天记了几项 */
+  const done=[w>0,d.meals.length>0,exMin>0,wtLogs().some(x=>x[0]===fmtYMD(t)),PT_G.some(g=>ptSum(ptGet(t)[g.k])>0),!!sl].filter(Boolean).length;
+  $("hhR").innerHTML=`<svg class="hh-ring" viewBox="0 0 22 22"><circle cx="11" cy="11" r="8.5" fill="none" stroke="var(--line)" stroke-width="3"/><circle cx="11" cy="11" r="8.5" fill="none" stroke="var(--pink)" stroke-width="3" stroke-linecap="round" stroke-dasharray="${(53.4*done/6).toFixed(1)} 60" transform="rotate(-90 11 11)"/></svg>今天记了 ${done}/6 项`;
+  tickAll($("tiles"));
 }
 function wtTile(tile){
   const i=wtInfo();
-  if(!i)return tile("weight","pink","i-scale","体重",`<small style="margin:0">先填身高体重</small>`,"按孕前 BMI 算增重范围");
-  if(!i.last)return tile("weight","pink","i-scale","体重",`<small style="margin:0">还没称</small>`,`推荐全程 +${i.G.tot[0]}–${i.G.tot[1]} kg`);
-  const S=WT_ST[i.st]||WT_ST.ok;
-  return tile("weight","pink","i-scale","体重",`${i.last[1]}<small>kg</small>`,`${i.gain>=0?"+":""}${i.gain} kg · ${S[1]}`);
+  if(!i)return tile("weight","pink","⚖️","体重",`<span class="ti-v" style="font-size:calc(16px*var(--tf,1))">先填身高体重</span><span class="ti-s">按孕前 BMI 算增重范围</span>`);
+  if(!i.last)return tile("weight","pink","⚖️","体重",`<span class="ti-v" style="font-size:calc(16px*var(--tf,1))">还没称</span><span class="ti-s">推荐全程 +${i.G.tot[0]}–${i.G.tot[1]} kg</span>`);
+  const S=WT_ST[i.st]||WT_ST.ok,L=wtLogs().slice(-8);
+  let spark="";
+  if(L.length>1){const v=L.map(x=>+x[1]),lo=Math.min(...v)-.3,hi=Math.max(...v)+.3,X=k=>(k/(L.length-1)*96+2).toFixed(1),Y=x=>(30-(x-lo)/(hi-lo)*26).toFixed(1);
+    const pts=v.map((x,k)=>X(k)+","+Y(x)).join(" ");
+    spark=`<svg class="mini" viewBox="0 0 100 34" preserveAspectRatio="none"><polyline points="2,32 ${pts} 98,32" fill="var(--pink)" fill-opacity=".14" stroke="none"/><polyline points="${pts}" fill="none" stroke="var(--pink)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/><circle cx="${X(v.length-1)}" cy="${Y(v[v.length-1])}" r="2.4" fill="var(--pink)"/></svg>`}
+  const pc=i.st==="ok"?"p-mint":/fast/.test(i.st)?"p-coral":"p-butter";
+  return tile("weight","pink","⚖️","体重",`<span class="ti-v">${tk("wt",i.last[1],1)}<small>kg</small></span>${spark}<span class="ti-s"><span class="ti-pill ${pc}">${esc(S[1])}</span> ${i.gain>=0?"+":""}${i.gain} kg</span>`);
 }
 function ptTile(tile){
-  const P=ptTargets(),d=ptGet(bjToday());let met=0,n=0;
-  PT_G.forEach(g=>{if(g.lim)return;n++;if(ptState(g,ptSum(d[g.k]),P.T[g.k])[0]!=="low")met++});
+  const P=ptTargets(),d=ptGet(bjToday());let met=0;const G=PT_G.filter(g=>!g.lim),n=G.length;
+  const seg=G.map((g,k)=>{const ok=ptState(g,ptSum(d[g.k]),P.T[g.k])[0]!=="low";if(ok)met++;
+    const a0=k/n*360+4,a1=(k+1)/n*360-4;return `<path d="${arc(23,23,18,a0,a1)}" stroke="${ok?"var(--mint)":"var(--line)"}" stroke-width="6" fill="none" stroke-linecap="round"/>`}).join("");
   const sug=ptSum(d.sugar);
-  return tile("portion","mint","i-plate","定量",`${met}<small>/ ${n} 类达标</small>`,sug?`添加糖 ${sug} g（≤${P.T.sugar[1]}）`:"点我按克数记今天吃的",`<span class="ti-bar"><i style="width:${met/n*100}%;background:var(--mint)"></i></span>`);
+  return tile("portion","mint","🥗","定量",`<span class="ti-row"><svg class="seg8" viewBox="0 0 46 46">${seg}<text x="23" y="27" text-anchor="middle" font-size="12" font-weight="800" fill="var(--ink)" font-family="var(--num)">${met}/${n}</text></svg>
+    <span class="ti-col"><span class="ti-v" style="font-size:calc(17px*var(--tf,1))">${met===n?"全部达标":`${met} 类达标`}</span><span class="ti-s">${sug?`添加糖 ${sug} g（≤${P.T.sugar[1]}）`:"按克数记今天吃的"}</span></span></span>`);
 }
 function drawTips(){
   const g=gest(bjToday()),kbs=DATA.kb.filter(k=>g.w>=k[0]&&g.w<=k[1]&&k[2]!=="警示");
@@ -2457,6 +2709,7 @@ function drawTips(){
   $("tipCard").querySelectorAll("[data-tip]").forEach(b=>b.onclick=()=>show(b.dataset.tip,b.dataset.tip==="kb"));
   $("tipCard").querySelectorAll("[data-bk]").forEach(b=>b.onclick=()=>{if(b.dataset.bk==="x"){ls.set("bk_snooze",Date.now());toast("好的，7 天内不再提醒")}else exportData();drawTips()});
 }
+document.addEventListener("click",e=>{const it=e.target.closest&&e.target.closest(".act-item");if(it&&!e.target.closest("button,a,input"))it.classList.toggle("open")});
 document.querySelectorAll("#vCare [data-log]").forEach(b=>b.onclick=()=>openLog(b.dataset.log));
 
 /* ═════════ 记录面板：喝水 / 饮食 / 运动 / 睡姿 ═════════ */
@@ -2806,6 +3059,7 @@ function md(s){
   });
   close();return h;
 }
+
 const AI_QUICK=["肚子有点发紧，正常吗？","胎盘低置平时要注意什么？","这周产检要准备什么？","晚上总睡不好怎么办？","便秘了怎么办？","拍张检查单帮我看看"];
 
 /* ═════════ 多对话：每个对话单独存，记忆跨对话共享 ═════════ */
@@ -3281,7 +3535,7 @@ function drawMe(){
   const g=gest(bjToday()),rd=recordDays(),days7=lastDays(7),lbl=days7.map((t,i)=>i===6?"今天":"周"+WD[new Date(t).getUTCDay()]);
   $("meHead").innerHTML=`<div class="me-head"><button class="me-av" data-me="av" aria-label="更换头像">${avatarHtml()}<span class="av-cam">${ico("i-camera")}</span></button><div style="flex:1;min-width:0"><div class="me-name">${esc(nick())}</div>
     <div class="me-sub">孕 ${g.w} 周 + ${g.d} 天 · 预产期 ${fmtMD(EDD)}</div></div><button class="link" data-me="set">设置 ›</button></div>
-    <div class="me-kv"><div class="kv"><div class="k">记录天数</div><div class="v">${rd.total}</div></div><div class="kv"><div class="k">连续记录</div><div class="v">${rd.streak} 天</div></div><div class="kv"><div class="k">小冰记忆</div><div class="v">${memGet().length} 条</div></div></div>`;
+    <div class="me-kv"><div class="kv"><div class="v">${tk("rd",rd.total)}</div><div class="k">记录天数</div></div><div class="kv"><div class="v">${tk("rs",rd.streak)}<small> 天</small></div><div class="k">连续记录</div></div><div class="kv"><div class="v">${tk("mm",memGet().length)}<small> 条</small></div><div class="k">小冰记忆</div></div></div>`;tickAll($("meHead"));
   {const i=wtInfo();$("meWeight").innerHTML=`<div class="stat-h"><b>体重 · 增重曲线</b><span>${i&&i.last?`${i.logs.length} 次记录`:""}</span></div>${wtSummaryHtml(i,true)}${i&&i.last?`<button class="btn ghost sm" data-wt="add" style="margin-top:8px">记体重</button>`:""}`;
     $("meWeight").querySelectorAll("[data-wt]").forEach(b=>b.onclick=()=>{openLog("weight",{setup:b.dataset.wt==="setup"})})}
   const wv=days7.map(waterOf);
@@ -3476,7 +3730,7 @@ function drawPlan(){
   const rows=PT_G.map(g=>{
     const v=ptSum(day[g.k]),rg=P.T[g.k],st=ptState(g,v,rg);if(!g.lim){tot++;if(st[0]!=="low")met++}
     const pct=Math.min(100,g.lim?v/50*100:v/Math.max(1,rg[1])*100),mk=g.lim?rg[1]/50*100:rg[0]/Math.max(1,rg[1])*100;
-    return`<div class="pt-r"><span class="pt-n">${g.n}</span><span class="pt-bar ${st[0]}"><i style="width:${pct}%"></i><em style="left:${mk}%"></em></span><span class="pt-v">${v}<small>/${g.lim?"≤"+rg[1]:rgTxt(rg,"")}</small></span></div>`;
+    return`<div class="pt-r"><span class="pt-n"><i class="pt-dot" style="background:${PT_C[g.k]||"var(--ink3)"}"></i>${g.n}</span><span class="pt-bar ${st[0]}"><i style="width:${pct}%"></i><em style="left:${mk}%"></em></span><span class="pt-v">${v}<small>/${g.lim?"≤"+rg[1]:rgTxt(rg,"")}</small></span></div>`;
   }).join("");
   el.innerHTML=`
   <div class="card">
@@ -3605,7 +3859,7 @@ function ptSheetHtml(){
       const v=ptSum(day[g.k]),rg=P.T[g.k],st=ptState(g,v,rg);
       const adds=g.lim?(S.sw?SWEETS.map((x,i)=>`<button class="chip" data-pa="${g.k}" data-pv="${x[1]}" data-pl="${esc(x[0])}">${esc(x[0])} ${x[1]} g</button>`).join(""):`<button class="chip" data-swopen="1">＋ 选甜点/饮料</button>`)
         :g.adds.map(x=>`<button class="chip" data-pa="${g.k}" data-pv="${x[1]}" data-pl="${esc(x[0])}">＋${esc(x[0])}</button>`).join("");
-      return`<div class="pt-blk"><div class="pt-h"><b>${g.n}</b><span class="pt-st ${st[0]}">${v} ${g.u} · ${esc(st[1])}</span>${day[g.k].length?`<button class="pt-undo" data-pu="${g.k}" aria-label="撤销${g.n}上一次">↶</button>`:""}</div>
+      return`<div class="pt-blk"><div class="pt-h"><b><i class="pt-dot" style="background:${PT_C[g.k]||"var(--ink3)"}"></i>${g.n}</b><span class="pt-st ${st[0]}">${v} ${g.u} · ${esc(st[1])}</span>${day[g.k].length?`<button class="pt-undo" data-pu="${g.k}" aria-label="撤销${g.n}上一次">↶</button>`:""}</div>
         <div class="tiny">目标 ${g.lim?"≤"+rg[1]+" g":rgTxt(rg,g.u)} · ${esc(g.sub)}</div><div class="chips">${adds}</div></div>`;
     }).join("")+
     `<div class="lg-note">烹调油每天 25 g（约 2.5 白瓷勺），盐 5 g（啤酒瓶盖一平盖）。具体换算和水果、甜点额度见「吃喝 → 定量」。</div>`;
