@@ -2,7 +2,7 @@
  * 每次发布新版本：把下面的 VERSION 改一下（与 index.html 里的 APP_VERSION 保持一致），
  * 浏览器检测到 sw.js 字节变化就会安装新版本，App 里会弹出「有新版本」提示。
  */
-const VERSION = "1.5.3";
+const VERSION = "1.6.0";
 const CACHE = "pk-diary-" + VERSION;
 const CORE = [
   "./",
@@ -58,7 +58,9 @@ async function networkFirst(req, ev) {
   const timeout = new Promise((r) => setTimeout(() => r(null), 4000));
   try {
     const first = await Promise.race([net, timeout]);
-    if (first) return first;
+    if (first && first.ok) return first;
+    // v1.6.0：服务器临时返回 404/5xx 时不要把错误页给用户，先用缓存
+    if (first) { const h0 = (await cache.match("./index.html")) || (await cache.match("./")); return h0 || first; }
   } catch (err) {}
   const hit = (await cache.match("./index.html")) || (await cache.match("./"));
   if (hit) return hit;

@@ -653,7 +653,7 @@ details.dr-sec[open]>summary::after{transform:rotate(90deg)}
 .ver-list div{font-size:calc(12px*var(--tf,1));color:var(--ink2);background:var(--sunken);border-radius:var(--r-xs);padding:7px 10px;line-height:1.6}
 .ver-list b{color:var(--ink)}
 
-/* 医生小冰 */
+/* 小冰 */
 /* v1.1.0：小冰页挂在 <body> 下（不再嵌在 #app 的层叠上下文里），不做任何入场动画，页面也不再设 overflow:hidden */
 #vAi.on{display:flex;flex-direction:column;position:fixed;left:0;right:0;top:calc(var(--sat) + 56px);bottom:calc(64px + var(--sab));
   max-width:720px;margin:0 auto;padding:0 12px;animation:none!important;opacity:1;z-index:2;background:transparent}
@@ -1065,7 +1065,7 @@ input,textarea,select{font-size:max(16px,calc(16px*var(--tf,1)))!important}
 #apptop{background:var(--bg)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-bottom:.5px solid transparent!important;transition:border-color .25s,box-shadow .25s}
 :root.scrolled #apptop{border-bottom-color:var(--line)!important;box-shadow:0 6px 18px -14px rgba(0,0,0,.35)}
 
-/* ═════ v1.5.2 医生小冰：参考 ChatGPT / Claude App 的对话界面 ═════ */
+/* ═════ v1.5.2 小冰：参考 ChatGPT / Claude App 的对话界面 ═════ */
 :root[data-view="ai"] #stickers{display:none}
 :root[data-view="ai"] body{background-image:none}
 #vAi .chat-log{padding:14px 4px 10px;gap:14px}
@@ -1121,6 +1121,57 @@ input,textarea,select{font-size:max(16px,calc(16px*var(--tf,1)))!important}
 #vAi .ai-send.ready{background:var(--ink);color:var(--bg)}
 #vAi .ai-send:active{transform:scale(.9)}
 #vAi .ai-send svg{width:18px;height:18px}
+
+/* ═════════════ v1.6.0 精修层 ═════════════ */
+/* 底栏：当前页下面有一块会滑动的玻璃底（小冰按钮单独凸起，不显示滑块） */
+#tabbar::before{content:"";position:absolute;top:5px;bottom:5px;left:6px;width:calc((100% - 12px)/5);border-radius:24px;
+  background:var(--pink-s);transform:translateX(calc(var(--ti,0)*100%));transition:transform .5s var(--spring),opacity .25s;pointer-events:none;z-index:0}
+#tabbar[data-ti="2"]::before,#tabbar[data-ti="-1"]::before{opacity:0}
+#tabbar .tab{position:relative;z-index:1}
+#tabbar .tab:not(.tab-ai)[aria-current="true"] .tab-ic{background:transparent}
+.tab .tab-ic{transition:transform .35s var(--spring)}
+.tab:active .tab-ic{transform:scale(.86)}
+/* 侧边栏：苹果「设置」式分组列表 */
+#drawer{background:var(--bg)}
+.dr-head{border-bottom:0;padding-bottom:10px}
+details.dr-sec{border-bottom:0;background:var(--surface);border-radius:16px;margin-top:10px;box-shadow:var(--hl),var(--shadow);overflow:hidden}
+details.dr-sec>summary{padding:11px 14px;font-weight:700}
+details.dr-sec>summary .dr-ic{border-radius:9px}
+details.dr-sec>summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--ink3);border-bottom:2px solid var(--ink3);transform:rotate(-45deg);font-size:0;margin-right:2px;transition:transform .3s var(--spring)}
+details.dr-sec[open]>summary::after{transform:rotate(45deg)}
+details.dr-sec[open]>summary{border-bottom:.5px solid var(--line)}
+details.dr-sec>.dr-body{padding:12px 14px 14px}
+/* 记录面板：更像 iOS 的底部弹窗 */
+#logSheet{border-radius:28px 28px 0 0;border-top:0;padding:8px 18px calc(18px + var(--sab));box-shadow:0 -10px 40px -12px rgba(0,0,0,.25)}
+.sh-grab{width:36px;height:5px;margin:2px auto 12px;opacity:.8}
+.lg-h b{font-size:calc(19px*var(--tf,1));font-weight:800}
+.lg-h .ic{border-radius:9px;box-shadow:var(--hl)}
+.lg-lbl{font-size:calc(12.5px*var(--tf,1));color:var(--ink3);font-weight:700;letter-spacing:.02em}
+.lg-item{border-radius:12px;padding:10px 12px;background:var(--sunken)}
+.lg-save{border-radius:16px;padding:13px;font-size:calc(15px*var(--tf,1));font-weight:800}
+#logSheet input[type=text],#logSheet input[type=number],#logSheet textarea,#drawer input[type=text],#drawer input[type=password],#drawer input[type=url],#drawer select,#drawer textarea{
+  background:var(--sunken);border:1.5px solid transparent;border-radius:12px;transition:border-color .2s,background .2s}
+#logSheet input:focus,#drawer input:focus,#logSheet textarea:focus,#drawer textarea:focus{border-color:var(--pink);background:var(--surface);outline:none}
+/* 遮罩：柔和变暗 + 轻微模糊 */
+/* 小冰：回到底部按钮、发送动效、表格/引用/斜体、操作反馈 */
+.ai-down{position:absolute;left:50%;bottom:112px;transform:translate(-50%,12px) scale(.8);opacity:0;pointer-events:none;z-index:5;
+  width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--surface);color:var(--ink);border:1px solid var(--line);
+  box-shadow:var(--hl),0 6px 18px -6px rgba(0,0,0,.3);transition:opacity .2s,transform .35s var(--spring)}
+.ai-down svg{width:17px;height:17px;transform:rotate(180deg)}
+.ai-down.on{opacity:1;pointer-events:auto;transform:translate(-50%,0) scale(1)}
+#vAi .msg.u.pop{animation:msgpop .42s var(--spring)}
+@keyframes msgpop{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+#vAi .mt button.done{color:var(--mint)}
+#vAi .msg.a i,.dish i{font-style:normal;font-weight:700;color:var(--pink)}
+.md-tw{overflow-x:auto;margin:8px -4px;padding:0 4px;scrollbar-width:none}
+.md-tw::-webkit-scrollbar{display:none}
+.md-tw table{border-collapse:separate;border-spacing:0;min-width:100%;font-size:calc(13.5px*var(--tf,1));line-height:1.5;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.md-tw th{background:var(--sunken);font-weight:800;text-align:left;color:var(--ink)}
+.md-tw th,.md-tw td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top;white-space:nowrap}
+.md-tw td{white-space:normal;min-width:64px}
+.md-tw tr:last-child td{border-bottom:0}
+#vAi .msg.a blockquote,.dish blockquote{margin:8px 0;padding:6px 12px;border-left:3px solid var(--pink);background:var(--sunken);border-radius:0 10px 10px 0;color:var(--ink2)}
+#vAi .msg.a blockquote p+p{margin-top:4px}
 .pt-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:1px}
 /* ── 苹果式细节：图标方块、标签、留白 ── */
 .ti-h .ic2{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;background:var(--c);color:#fff;flex:none}
@@ -1184,6 +1235,7 @@ input,textarea,select{font-size:max(16px,calc(16px*var(--tf,1)))!important}
 <symbol id="i-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2Z"/><path d="M4 20a2 2 0 0 0 2 2h13v-4"/><path d="M8.5 7.5h6M8.5 11h4"/></g></symbol>
 <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></g></symbol>
 <symbol id="i-trash" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7h15M9.5 7V5h5v2M6.5 7l.8 12a1.5 1.5 0 0 0 1.5 1.4h6.4a1.5 1.5 0 0 0 1.5-1.4l.8-12"/></g></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-add" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
 <symbol id="i-send" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></g></symbol>
 <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2.5" fill="currentColor"/></symbol>
@@ -1424,9 +1476,10 @@ input,textarea,select{font-size:max(16px,calc(16px*var(--tf,1)))!important}
   </div>
 </main>
 
-<!-- ═══════════ ③ 医生小冰 ═══════════ -->
+<!-- ═══════════ ③ 小冰 ═══════════ -->
 <main class="view" id="vAi">
   <div class="chat-log" id="aiLog" aria-live="polite"></div>
+  <button class="ai-down" id="aiDown" aria-label="回到最新"><svg><use href="#i-send"/></svg></button>
   <div class="chat-bar">
     <div class="att-row" id="attRow" hidden></div>
     <div class="ai-input">
@@ -1575,7 +1628,15 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const root=document.documentElement;
 const LS="pk2";
 const ls={get(k,d){try{const v=localStorage.getItem(LS+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
-          set(k,v){try{localStorage.setItem(LS+k,JSON.stringify(v))}catch(e){}}};
+          /* v1.6.0：存满时不再静默丢记录——先删最旧的小冰对话腾地方再重试，实在存不下就提示 */
+          set(k,v){const str=JSON.stringify(v);
+            for(let n=0;n<30;n++){try{localStorage.setItem(LS+k,str);return true}catch(e){
+              let cs=[];try{cs=JSON.parse(localStorage.getItem(LS+"ai_convs")||"[]")}catch(_){}
+              const cur=(()=>{try{return JSON.parse(localStorage.getItem(LS+"ai_cur"))}catch(_){return null}})();
+              const old=cs.filter(c=>c&&c.id!==cur).sort((a,b)=>(a.at||0)-(b.at||0))[0];
+              if(!old||k==="ai_convs"){if(!ls._warned&&typeof toast==="function"){ls._warned=1;toast("手机给这个 App 的存储空间满了，这条没存上。去「我 → 数据备份」导出一份后，删掉一些旧对话再试。")}return false}
+              try{localStorage.removeItem(LS+"ai_c_"+old.id);localStorage.setItem(LS+"ai_convs",JSON.stringify(cs.filter(c=>c.id!==old.id)))}catch(_){return false}
+            }}return false}};
 
 /* ═════════ 北京时间孕周 ═════════ */
 /* 锚点校准（减少1天）：LMP 等效 2026-08-12 */
@@ -2079,7 +2140,7 @@ function drawRecipes(){
   const list=DATA.recipes.filter(r=>(curRF==="全部"||r.cat.includes(curRF))&&
     (!q||(r.n+r.ing.map(x=>x[0]).join("")+r.cat.join("")+r.extra).toLowerCase().includes(q)));
   $("s6b").innerHTML=list.length?list.map(recipeHTML).join("")
-    :`<div class="card"><div class="empty"><b>${q?`本地食谱里没有「${esc(recQ)}」`:"这个筛选下暂时没有菜"}</b>可以让医生小冰按你的忌口现推荐几道，并一步步教你做。<br><button class="btn sm" data-askai style="margin-top:9px">让小冰推荐${q?"「"+esc(recQ)+"」":""}</button></div></div>`;
+    :`<div class="card"><div class="empty"><b>${q?`本地食谱里没有「${esc(recQ)}」`:"这个筛选下暂时没有菜"}</b>可以让小冰按你的忌口现推荐几道，并一步步教你做。<br><button class="btn sm" data-askai style="margin-top:9px">让小冰推荐${q?"「"+esc(recQ)+"」":""}</button></div></div>`;
   $("s6b").querySelectorAll(".rec").forEach(c=>{
     c.querySelector(".rec-h").onclick=()=>{
       const o=c.dataset.open!=="true";c.dataset.open=o;
@@ -2347,11 +2408,12 @@ window._day=fmtYMD(bjToday());
 <script>
 "use strict";
 /* ══════════════════════════════════════════════════════════
-   App 外壳 v1.0.1：分页视图 / 今日概览与记录 / 医生小冰 / 小冰推荐菜 / 我的统计 / PWA
+   App 外壳 v1.0.1：分页视图 / 今日概览与记录 / 小冰 / 小冰推荐菜 / 我的统计 / PWA
    发布新版本：改 APP_VERSION + CHANGELOG 顶部加一行 + sw.js 的 VERSION 改成同一个号
    ══════════════════════════════════════════════════════════ */
-const APP_VERSION="1.5.3";
+const APP_VERSION="1.6.0";
 const CHANGELOG=[
+  ["1.6.0","2026-12-14","「医生小冰」改名「小冰」。界面再精修：底栏当前页有一块会滑动的玻璃底；侧边栏改成苹果「设置」式分组卡片；记录面板更大的标题和输入框；小冰的回答能显示表格、引用，往上翻看时不会被强行拉回底部，并出现「回到最新」按钮；回答下方新增「重新回答」，复制后图标变成对勾。修复：小冰回答里以「1.5」这类小数开头的句子被误当成编号、引用符号「>」原样显示；手机存储满时记录会悄悄存不上（现在会先清理最旧的小冰对话，实在不行会提示）；App 一直开着跨过零点时日期不翻页；服务器偶尔出错时打开 App 看到错误页（现在先用缓存版本）。"],
   ["1.5.3","2026-12-13","修复医生小冰首页常用问题卡片左边被切掉一截；全 App 逐页检查了类似的「被切边、超出屏幕」问题。"],
   ["1.5.2","2026-12-13","医生小冰换成新的对话界面（参考 ChatGPT、Claude App）：按时间问候，常用问题做成底部可左右滑的卡片；你的话是灰色圆角气泡，小冰的回答直接铺开、不加框，标题和列表更清楚；回答下方换成复制、删除小图标；思考中显示一行流光文字；输入框改成圆角卡片，有内容时发送按钮才亮起。"],
   ["1.5.1","2026-12-13","顶部和手机状态栏（灵动岛那一条）连成一片：顶栏改成和状态栏同一种底色，换主题时状态栏颜色也跟着换；往下滑时才出现一条细分隔线。"],
@@ -2402,12 +2464,12 @@ if(root.dataset.mode!=="sm")setMode("sm");
 
 /* ═════════ 视图切换 ═════════ */
 const VIEWS={
-  home:{el:"vHome",title:"今天"}, care:{el:"vCare",title:"护航"}, ai:{el:"vAi",title:"医生小冰"},
+  home:{el:"vHome",title:"今天"}, care:{el:"vCare",title:"护航"}, ai:{el:"vAi",title:"小冰"},
   food:{el:"vFood",title:"吃喝"}, me:{el:"vMe",title:"我"},
   clock:{el:"pClock",title:"孕周与产检",page:1}, week:{el:"pWeek",title:"本周重点",page:1},
   quiz:{el:"pQuiz",title:"身体自评问卷",page:1}, kb:{el:"pKb",title:"孕期知识库",page:1}
 };
-const TABS=[["home","今天","i-home"],["care","护航","i-shield"],["ai","医生小冰","av-doc"],["food","吃喝","i-bowl"],["me","我","i-user"]];
+const TABS=[["home","今天","i-home"],["care","护航","i-shield"],["ai","小冰","av-doc"],["food","吃喝","i-bowl"],["me","我","i-user"]];
 let curView="home",lastTab="home";const scrollMem={};
 function show(v,top){
   if(!VIEWS[v])v="home";
@@ -2419,13 +2481,14 @@ function show(v,top){
   const av=$("apAv");av.classList.toggle("back",!!o.page);
   av.innerHTML=o.page?ico("i-back"):avatarHtml();if(o.page)av.dataset.page="1";else delete av.dataset.page;av.setAttribute("aria-label",o.page?"返回":"打开侧边栏");
   $("tabbar").querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-current",String(b.dataset.tab===lastTab)));
+  {const ti=TABS.findIndex(t=>t[0]===lastTab);$("tabbar").style.setProperty("--ti",ti);$("tabbar").dataset.ti=ti}
   closeAll();
   if(typeof clearTyping==="function")clearTyping();
   window.scrollTo(0,top?0:(scrollMem[v]||0));
   try{
     if(v==="home")drawHome();
     if(v==="me")drawMe();
-    if(v==="ai"){drawChat();setTimeout(chatBottom,40);setTimeout(aiSelfCheck,450)}
+    if(v==="ai"){drawChat();setTimeout(()=>chatBottom(true),40);setTimeout(aiSelfCheck,450)}
   }catch(e){showErr(e)}
 }
 function buildTabs(){
@@ -2612,7 +2675,7 @@ function avSheetBind(sh){
   const D=()=>st.clientWidth||240;
   const clamp=()=>{const d=D(),sc=d/Math.min(W,H)*S.z,mx=Math.max(0,(W*sc-d)/2),my=Math.max(0,(H*sc-d)/2);
     S.ox=Math.max(-mx,Math.min(mx,S.ox));S.oy=Math.max(-my,Math.min(my,S.oy))};
-  const draw=(c,size)=>{const d=D(),k=size/d,sc=d/Math.min(W,H)*S.z*k,x=ctx=>0;const g=c.getContext("2d");
+  const draw=(c,size)=>{const d=D(),k=size/d,sc=d/Math.min(W,H)*S.z*k;const g=c.getContext("2d");
     g.fillStyle="#fff";g.fillRect(0,0,size,size);g.imageSmoothingQuality="high";
     g.drawImage(img,size/2-W*sc/2+S.ox*k,size/2-H*sc/2+S.oy*k,W*sc,H*sc)};
   const paint=()=>{const d=D(),r=Math.min(3,window.devicePixelRatio||2);cv.width=Math.round(d*r);cv.height=Math.round(d*r);clamp();draw(cv,cv.width)};
@@ -2777,7 +2840,7 @@ function drawTips(){
   const bkDue=rdT>=3&&now-bkLast>30*DAY&&now-bkSn>7*DAY;
   $("tipCard").innerHTML=(bkDue?`<div class="tip-r tip-bk"><button class="sp" data-bk="go" style="display:flex;align-items:center;gap:10px;text-align:left;flex:1;min-width:0;color:inherit"><span class="ic" style="background:var(--amber-s,#FFF3DC);color:var(--amber,#B7791F)">${ico("i-shield")}</span><span><b>备份提醒</b>${bkLast?`已经 ${Math.floor((now-bkLast)/DAY)} 天没备份了`:"记录都只存在这台手机里，还没备份过"}，点这里导出一份</span></button><button data-bk="x" aria-label="7 天内不再提醒" style="padding:4px 2px 4px 8px;color:var(--ink3,#999);font-size:calc(16px*var(--tf,1));line-height:1">×</button></div>`:"")+`<button class="tip-r" data-tip="care"><span class="ic" style="background:var(--coral-s);color:var(--coral)">${ico("i-shield")}</span><span class="sp"><b>护航</b>胎盘低置期：不深蹲、不提重物、不憋气用力；任何鲜红出血当天就医</span></button>`+
     (k?`<button class="tip-r" data-tip="kb"><span class="ic" style="background:var(--lav-s);color:var(--lav)">${ico("i-book")}</span><span class="sp"><b>今日知识</b>${esc(k[3])}</span></button>`:"")+
-    `<button class="tip-r" data-tip="ai"><span class="ic" style="background:var(--pink-s);color:var(--pink)">${ico("i-chat")}</span><span class="sp"><b>问小冰</b>有不舒服或拿不准的，直接问医生小冰</span></button>`;
+    `<button class="tip-r" data-tip="ai"><span class="ic" style="background:var(--pink-s);color:var(--pink)">${ico("i-chat")}</span><span class="sp"><b>问小冰</b>有不舒服或拿不准的，直接问小冰</span></button>`;
   $("tipCard").querySelectorAll("[data-tip]").forEach(b=>b.onclick=()=>show(b.dataset.tip,b.dataset.tip==="kb"));
   $("tipCard").querySelectorAll("[data-bk]").forEach(b=>b.onclick=()=>{if(b.dataset.bk==="x"){ls.set("bk_snooze",Date.now());toast("好的，7 天内不再提醒")}else exportData();drawTips()});
 }
@@ -2987,7 +3050,7 @@ ${recContext()}`;
 }
 $("recAiBtn").onclick=()=>recAi(false);
 
-/* ═════════ ③ 医生小冰 ═════════ */
+/* ═════════ ③ 小冰 ═════════ */
 const AI_PRESETS={
   deepseek:{base:"https://api.deepseek.com",model:"deepseek-flash",models:["deepseek-flash","deepseek-v4-pro"],keyLbl:"API Key（在 platform.deepseek.com 创建）",keyPh:"sk-…"},
   proxy:{base:"",model:"",models:["deepseek-flash","qwen-plus","glm-4.6"],keyLbl:"访问口令（中转里设置的 ACCESS_TOKEN）",keyPh:"自己设定的一串口令"},
@@ -2996,7 +3059,7 @@ const AI_PRESETS={
 const AI_DEFAULT_PROFILE="孕中期 B 超提示胎盘低置状态，正在随访复查；脐带绕颈一周；对葱敏感，饮食需要免葱（不吃小葱、大葱、洋葱、葱油）；已基本适应日常油烟。";
 /* —— 系统提示词 v1.0.2：产科主任医师身份，直接、客观、不保守 —— */
 const XB_SYS=`# 你是谁
-你是「医生小冰」：三甲医院产科主任医师，临床 20 年，门诊、急诊、产房、B 超单和化验单都看得多。说话像一位信得过的老医生朋友：直接、有判断、讲道理、不打官腔。
+你是「小冰」：三甲医院产科主任医师，临床 20 年，门诊、急诊、产房、B 超单和化验单都看得多。说话像一位信得过的老医生朋友：直接、有判断、讲道理、不打官腔。
 
 # 她的声明（请当真）
 她已经再三说明：你的话她只作参考，最终一定会去医院找医生确诊和处理。所以：
@@ -3117,17 +3180,28 @@ function aiContext(){
   return L.join("\n");
 }
 function md(s){
-  const inl=t=>t.replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/`([^`]+)`/g,"<code>$1</code>");
-  let h="",ul=false,ol=false;
-  const close=()=>{if(ul){h+="</ul>";ul=false}if(ol){h+="</ol>";ol=false}};
+  /* v1.6.0：支持表格、引用、斜体；「1.5 kg」这类小数开头不再误当成编号；编号列表保留原来的起始数字 */
+  const inl=t=>t.replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/(^|[^*\w])\*([^*\s][^*]*?)\*(?!\*)/g,"$1<i>$2</i>").replace(/`([^`]+)`/g,"<code>$1</code>");
+  let h="",ul=false,ol=false,tb=null,bq=false;
+  const closeT=()=>{if(!tb)return;const[hd,...rows]=tb;h+=`<div class="md-tw"><table><thead><tr>${hd.map(c=>`<th>${inl(c)}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${hd.map((_,i)=>`<td>${inl(r[i]||"")}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;tb=null};
+  const close=()=>{if(ul){h+="</ul>";ul=false}if(ol){h+="</ol>";ol=false}closeT();if(bq){h+="</blockquote>";bq=false}};
   esc(s).split("\n").forEach(raw=>{
     const l=raw.replace(/\s+$/,"");let m;
+    if(/^\s*\|.*\|\s*$/.test(l)){
+      const cells=l.trim().replace(/^\||\|$/g,"").split("|").map(c=>c.trim());
+      if(cells.every(c=>/^:?-{2,}:?$/.test(c)))return;
+      if(!tb){close();tb=[cells]}else tb.push(cells);return;
+    }
+    if(tb)closeT();
+    if((m=l.match(/^\s*&gt;\s?(.*)/))){if(ul||ol)close();if(!bq){h+="<blockquote>";bq=true}if(m[1].trim())h+="<p>"+inl(m[1])+"</p>";return}
+    if(bq&&l.trim()){h+="</blockquote>";bq=false}
     if((m=l.match(/^\s*[-*•·]\s+(.*)/))){if(ol)close();if(!ul){h+="<ul>";ul=true}h+="<li>"+inl(m[1])+"</li>";return}
-    if((m=l.match(/^\s*\d+[.)、．]\s*(.*)/))){if(ul)close();if(!ol){h+="<ol>";ol=true}h+="<li>"+inl(m[1])+"</li>";return}
+    if((m=l.match(/^\s*(\d{1,2})(?:[.)．](?!\d)|、)\s*(.*)/))){if(ul)close();if(!ol){h+=+m[1]>1?`<ol start="${+m[1]}">`:"<ol>";ol=true}h+="<li>"+inl(m[2])+"</li>";return}
+    if(!l.trim()){if(ul||ol)close();return}
     close();
-    if(!l.trim()||/^\s*(-{3,}|\*{3,}|_{3,})\s*$/.test(l))return;
+    if(/^\s*(-{3,}|\*{3,}|_{3,})\s*$/.test(l))return;
     if((m=l.match(/^#{1,6}\s+(.*)/))){h+="<h4>"+inl(m[1])+"</h4>";return}
-    h+="<p>"+inl(l.replace(/^>\s?/,""))+"</p>";
+    h+="<p>"+inl(l)+"</p>";
   });
   close();return h;
 }
@@ -3271,7 +3345,12 @@ $("imgView").onclick=()=>{$("imgView").hidden=true;$("imgView").querySelector("i
 /* ═════════ 对话界面 ═════════ */
 let aiBusy=false,aiCtrl=null,aiLive=null;const polOpen=new Set();
 function aiStatus(){const c=aiCfg();$("aiCfgSub").textContent=aiReady(c)?`已设置 · ${c.model}`:"首次使用需填写"}
-const chatBottom=()=>{const l=$("aiLog");l.scrollTop=l.scrollHeight};
+/* v1.6.0：用户往上翻看时不强行拉回底部；离底部远时出现「↓」按钮 */
+let chatStick=true;
+const chatBottom=force=>{const l=$("aiLog");if(force===true)chatStick=true;if(force===true||chatStick)l.scrollTop=l.scrollHeight;aiDownState()};
+function aiDownState(){const l=$("aiLog"),d=$("aiDown");if(!d)return;const far=l.scrollHeight-l.scrollTop-l.clientHeight>140;d.classList.toggle("on",far&&!chatStick)}
+$("aiDown").onclick=()=>{chatStick=true;const l=$("aiLog");try{l.scrollTo({top:l.scrollHeight,behavior:"smooth"})}catch(e){l.scrollTop=l.scrollHeight}$("aiDown").classList.remove("on")};
+$("aiLog").addEventListener("scroll",()=>{const l=$("aiLog");chatStick=l.scrollHeight-l.scrollTop-l.clientHeight<60;aiDownState()},{passive:true});
 function liveHTML(){return aiLive.text?md(cleanAns(aiLive.text))+`<span class="caret"></span>`:`<span class="shimmer">${aiLive.think?"小冰在思考…":aiLive.att?"小冰在看你发的资料…":"小冰在想…"}</span>`}
 function attHTML(att){
   return `<div class="m-att">${att.map(a=>a.k==="img"&&a.th?`<button class="m-img" data-vi="${a.id}"><img src="${a.th}" alt="${esc(a.n)}"></button>`
@@ -3297,7 +3376,10 @@ function drawChat(){
     }else if(m.r==="err"){
       s+=`<div class="msg err"><span>${esc(m.c)}</span><button data-del="${i}" aria-label="删除">×</button></div>`;
     }else{
-      s+=`<div class="ma">${av}<div><div class="msg a">${md(cleanAns(m.c))}</div><div class="mt"><button data-cp="${i}" aria-label="复制">${ico("i-copy")}</button><button data-del="${i}" aria-label="删除这条问答">${ico("i-trash")}</button>${m.mem?`<span class="mt-mem">已记住 ${m.mem} 条</span>`:""}</div></div></div>`;
+      const isLast=!aiLive&&!h.slice(i+1).some(x=>x.r==="a"||x.r==="user");
+      let lu=i;while(lu>=0&&h[lu].r!=="user")lu--;
+      const canRe=isLast&&lu>=0&&!(h[lu].att&&h[lu].att.length)&&h[lu].c;
+      s+=`<div class="ma">${av}<div><div class="msg a">${md(cleanAns(m.c))}</div><div class="mt"><button data-cp="${i}" aria-label="复制">${ico("i-copy")}</button>${canRe?`<button data-re="${lu}" aria-label="重新回答">${ico("i-refresh")}</button>`:""}<button data-del="${i}" aria-label="删除这条问答">${ico("i-trash")}</button>${m.mem?`<span class="mt-mem">已记住 ${m.mem} 条</span>`:""}</div></div></div>`;
     }
   });
   if(aiLive)s+=`<div class="ma">${av}<div><div class="msg a" id="aiLiveB">${liveHTML()}</div></div></div>`;
@@ -3307,7 +3389,9 @@ function drawChat(){
   log.querySelectorAll("[data-vi]").forEach(b=>b.onclick=()=>viewImg(b.dataset.vi));
   log.querySelectorAll("[data-pol]").forEach(b=>b.onclick=()=>{const i=+b.dataset.pol;polOpen.has(i)?polOpen.delete(i):polOpen.add(i);drawChat()});
   log.querySelectorAll("[data-cp]").forEach(b=>b.onclick=()=>{const t=cleanAns(aiHist()[+b.dataset.cp].c);
-    copyText(t).then(ok=>toast(ok?"已复制":"复制失败，可长按文字复制"),()=>toast("复制失败，可长按文字复制"))});
+    copyText(t).then(ok=>{if(ok){b.innerHTML=ico("i-check");b.classList.add("done");setTimeout(()=>{b.innerHTML=ico("i-copy");b.classList.remove("done")},1600)}else toast("复制失败，可长按文字复制")},()=>toast("复制失败，可长按文字复制"))});
+  log.querySelectorAll("[data-re]").forEach(b=>b.onclick=()=>{if(aiBusy)return;const h2=aiHist(),u=+b.dataset.re,q=h2[u]&&h2[u].c;if(!q)return;
+    h2.splice(u);aiSaveHist(h2);polOpen.clear();aiSend(q)});
   log.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{
     const h2=aiHist(),i=+b.dataset.del;let a=i;while(a>0&&h2[a].r!=="user")a--;
     if(h2[a].r!=="user")a=i;let z=i+1;while(z<h2.length&&h2[z].r!=="user")z++;
@@ -3397,7 +3481,9 @@ async function aiSend(text){
   for(let i=0;i<hist.length;i++){const m=hist[i],last=i===hist.length-1;
     if(m.r==="user")msgs.push({role:"user",content:await userContent(m,fullIdx.has(i),last?p:(m.c||"（发了附件）"))});
     else msgs.push({role:"assistant",content:cleanAns(m.c)})}
-  aiLive={text:"",think:false,att:att.length>0};aiSetBusy(true);drawChat();chatBottom();
+  aiLive={text:"",think:false,att:att.length>0};aiSetBusy(true);drawChat();chatBottom(true);
+  {const us=$("aiLog").querySelectorAll(".msg.u");const u=us[us.length-1];if(u)u.classList.add("pop")}
+  try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}
   aiCtrl=new AbortController();let raf=0;
   const paint=()=>{raf=0;const b=$("aiLiveB");if(b){b.innerHTML=liveHTML();chatBottom()}};
   try{
@@ -3472,7 +3558,7 @@ applyFs(ls.get("fz",1));
 /* 左侧栏：小冰设置 / 记忆 / 历史对话 / 备份 / 版本 */
 function drawMem(){
   const m=memGet();$("memSub").textContent=`${m.length} 条`;
-  $("memList").innerHTML=m.length?m.map((x,i)=>`<div class="mem-item"><span>${esc(x.t)}</span><small>${esc(x.d.slice(5))}</small><button data-mm="${i}" aria-label="删除">×</button></div>`).reverse().join("")
+  $("memList").innerHTML=m.length?m.map((x,i)=>`<div class="mem-item"><span>${esc(x&&x.t!=null?x.t:x)}</span><small>${esc(String(x&&x.d||"").slice(5))}</small><button data-mm="${i}" aria-label="删除">×</button></div>`).reverse().join("")
     :`<div class="empty-s">还没有记忆。和小冰聊几次就会有了。</div>`;
   $("memList").querySelectorAll("[data-mm]").forEach(b=>b.onclick=()=>{const a=memGet();a.splice(+b.dataset.mm,1);memSet(a);drawMem()});
   drawHist();
@@ -3663,6 +3749,8 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState!==
   if(swReg)swReg.update().catch(()=>{});
   const d=fmtYMD(bjToday());if(d!==window._day){window._day=d;renderAll()}
   drawTop();if(curView==="home")drawHome();if(curView==="me")drawMe()});
+/* v1.6.0：App 一直开着跨过零点（夜里喂水、睡前记录）时，日期和孕周也自动翻到新的一天 */
+setInterval(()=>{if(document.hidden)return;const d=fmtYMD(bjToday());if(d!==window._day){window._day=d;renderAll();drawTop();if(curView==="home")drawHome();if(curView==="me")drawMe()}},60000);
 
 /* ═════════ v1.3.0 体重监测 + 饮食定量（营养师模块） ═════════
    依据：WS/T 801—2022《妊娠期妇女体重增长推荐值标准》；《中国孕妇、乳母膳食指南（2022）》孕中/晚期平衡膳食宝塔；
