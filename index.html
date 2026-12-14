@@ -988,14 +988,6 @@ input,textarea,select{font-size:max(16px,calc(16px*var(--tf,1)))!important}
 .bento .ti-v{font-size:calc(24px*var(--tf,1));font-weight:800;letter-spacing:-.02em}
 .bento .ti-v small{font-family:inherit;font-weight:700}
 /* 喝水：水杯波浪 */
-.t-water .wv{position:relative;flex:1;min-height:120px;margin:2px -13px 0;overflow:hidden}
-.t-water .wv-fill{position:absolute;left:0;right:0;bottom:0;transition:height 1s var(--out);background:linear-gradient(180deg,color-mix(in srgb,var(--sky) 55%,transparent),var(--sky))}
-.t-water .wv svg{position:absolute;left:0;width:200%;height:16px;top:-14px;animation:wave 4s linear infinite}
-.t-water .wv svg+svg{animation-duration:6.5s;opacity:.5;top:-12px}
-.t-water .wv-tx{position:absolute;left:13px;right:13px;bottom:12px;z-index:2;font-size:calc(12px*var(--tf,1));font-weight:800;color:var(--ink)}
-.t-water .wv-tx.hi{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.25)}
-.t-water .wv-marks{position:absolute;right:8px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:space-between;padding:10px 0;font-size:9px;color:var(--ink3);font-weight:700;z-index:1}
-@keyframes wave{to{transform:translateX(-50%)}}
 /* 饮食：四餐小灯 */
 .meal-slots{display:flex;gap:5px}
 .meal-slots span{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 0 4px;border-radius:10px;background:var(--sunken);font-size:16px;line-height:1;filter:grayscale(1);opacity:.45}
@@ -1172,6 +1164,52 @@ details.dr-sec>.dr-body{padding:12px 14px 14px}
 .md-tw tr:last-child td{border-bottom:0}
 #vAi .msg.a blockquote,.dish blockquote{margin:8px 0;padding:6px 12px;border-left:3px solid var(--pink);background:var(--sunken);border-radius:0 10px 10px 0;color:var(--ink2)}
 #vAi .msg.a blockquote p+p{margin-top:4px}
+/* ═════ v1.6.1 水杯 ═════ */
+.glass{display:block;overflow:visible}
+.glass .gl-sh{fill:rgba(40,90,150,.14)}
+:root[data-theme="dark"] .glass .gl-sh{fill:rgba(0,0,0,.4)}
+.glass .gl-body{stroke:none}
+.glass .gl-in{fill:rgba(160,200,235,.10)}
+:root[data-theme="dark"] .glass .gl-in{fill:rgba(160,200,235,.06)}
+.glass .gl-edge{stroke:rgba(120,160,200,.55);stroke-width:1.4;stroke-linejoin:round}
+.glass .gl-edge2{stroke:rgba(255,255,255,.75);stroke-width:.9;stroke-linejoin:round}
+:root[data-theme="dark"] .glass .gl-edge{stroke:rgba(190,215,240,.45)}
+:root[data-theme="dark"] .glass .gl-edge2{stroke:rgba(255,255,255,.22)}
+.glass .gl-rim{stroke:rgba(255,255,255,.85);stroke-width:1.2}
+:root[data-theme="dark"] .glass .gl-rim{stroke:rgba(255,255,255,.35)}
+.glass .gl-tick{stroke:rgba(110,150,195,.55);stroke-width:1;stroke-linecap:round}
+.glass .gl-lv{transition:transform 1.4s cubic-bezier(.22,.9,.24,1)}
+.glass .gl-w1{animation:glw 3.4s linear infinite}
+.glass .gl-w2{animation:glw 5.2s linear infinite reverse}
+@keyframes glw{from{transform:translateX(0)}to{transform:translateX(-40px)}}
+.glass .gl-cau{animation:glc 4.5s ease-in-out infinite alternate;opacity:.8}
+.glass .gl-cau.c2{animation-duration:6s;animation-delay:-2s}
+@keyframes glc{from{transform:translateX(-6px)}to{transform:translateX(8px)}}
+.glass .gl-b{fill:rgba(255,255,255,.45);stroke:rgba(255,255,255,.95);stroke-width:.6;opacity:0;animation:glb 3.6s ease-in infinite}
+@keyframes glb{0%{opacity:0;transform:translateY(0)}15%{opacity:.95}80%{opacity:.7}100%{opacity:0;transform:translateY(var(--rise))}}
+.glass.empty .gl-b,.glass.empty .gl-cau,.glass.empty .gl-lv{display:none}
+.glass .gl-lip{fill:rgba(255,255,255,.18)}
+:root[data-theme="dark"] .glass .gl-lip{fill:rgba(255,255,255,.05)}
+.glass .gl-drop,.glass .gl-ring{opacity:0}
+.glass.pour .gl-drop{animation:gld .55s cubic-bezier(.5,0,1,.6) both}
+@keyframes gld{0%{opacity:1;transform:translateY(-6px) scale(.9,1.15)}100%{opacity:1;transform:translateY(var(--dropY,60px)) scale(1,1.2)}}
+.glass.pour .gl-ring{animation:glr .8s .5s ease-out both;transform-box:fill-box;transform-origin:center}
+@keyframes glr{0%{opacity:.95;transform:scale(.4)}100%{opacity:0;transform:scale(3.2)}}
+:root[data-anim="off"] .glass *{animation:none!important}
+@media (prefers-reduced-motion:reduce){.glass *{animation:none!important}}
+/* 首页喝水格子：水杯居中，下方百分比 */
+.t-water .wglass{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;min-height:118px;padding:4px 0 10px}
+.t-water .wglass .glass{width:min(96px,78%);height:auto}
+.t-water .wglass b{font-family:var(--num);font-size:calc(13px*var(--tf,1));font-weight:800;color:var(--sky)}
+/* 记录面板 / 喝水页 */
+.lg-water{display:flex;align-items:center;gap:16px;margin:6px 0 2px}
+.lg-water .glass{width:78px;height:auto;flex:none}
+.lg-water .lw-n{font-family:var(--num);font-size:calc(30px*var(--tf,1));font-weight:800;color:var(--ink);line-height:1.1}
+.lg-water .lw-n small{font-size:calc(14px*var(--tf,1));color:var(--ink3);font-weight:700}
+.lg-water .lw-s{font-size:calc(12.5px*var(--tf,1));color:var(--ink2);margin-top:4px}
+.lg-water .lw-p{display:inline-block;margin-top:7px;font-size:calc(11.5px*var(--tf,1));font-weight:800;padding:3px 9px;border-radius:999px;background:var(--sky-s);color:var(--sky)}
+#waterGlass{width:96px;flex:none}
+#waterGlass .glass{width:100%;height:auto}
 .pt-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:1px}
 /* ── 苹果式细节：图标方块、标签、留白 ── */
 .ti-h .ic2{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;background:var(--c);color:#fff;flex:none}
@@ -1540,7 +1578,7 @@ details.dr-sec>.dr-body{padding:12px 14px 14px}
       <button class="playbtn" data-fig="water" aria-label="暂停动画"><svg viewBox="0 0 12 12"><rect x="2" y="1.5" width="3" height="9" rx="1"/><rect x="7" y="1.5" width="3" height="9" rx="1"/></svg></button>
       <div class="eyebrow">今日饮水</div>
       <div style="display:flex;align-items:center;gap:14px;margin-top:8px;flex-wrap:wrap">
-        <svg id="waterSvg" viewBox="0 0 110 110" style="width:104px;flex:none" role="img" aria-label="今日饮水进度"></svg>
+        <div id="waterGlass" role="img" aria-label="今日饮水进度"></div>
         <div style="flex:1;min-width:140px">
           <div class="wkbig" style="justify-content:flex-start"><span class="n" id="wNow" style="font-size:calc(26px*var(--tf,1))">0</span><span class="d">/ <span id="wTgt">1700</span> mL</span></div>
           <div class="chips" id="wQuick" style="margin-top:8px"></div>
@@ -2214,19 +2252,70 @@ function drawFoods(){
 /* ═════════ 6 喝水 ═════════ */
 const QK=[["白水/苹果水",200],["一杯水",250],["一碗汤",300],["奶/酸奶",250],["小口",100]];
 function waterState(){return ls.get("w"+fmtYMD(bjToday()),[])}
+/* ═════════ v1.6.1 水杯：真实感的水（渐变水体、双层波浪、高光、气泡、焦散、注水水滴） ═════════ */
+let GL_N=0;const GL_LAST={};
+const GL_TOP=24,GL_BOT=116;                        // 杯内可装水的最高 / 最低位置
+function glassSvg(pct,key){
+  const id="gl"+(++GL_N),from=key in GL_LAST?GL_LAST[key]:pct;
+  const lv=p=>GL_BOT-(GL_BOT-GL_TOP)*Math.max(0,Math.min(100,p))/100;
+  /* 一段可以无缝平移的正弦波：周期 40，向下封闭成水体 */
+  const wave=(amp,ph)=>{let d=`M${-80+ph} 0`;for(let x=-80;x<200;x+=20)d+=` Q${x+10+ph} ${(x/20)%2?amp:-amp} ${x+20+ph} 0`;return d+` V140 H${-80+ph}Z`};
+  const crest=(amp,ph)=>{let d=`M${-80+ph} 0`;for(let x=-80;x<200;x+=20)d+=` Q${x+10+ph} ${(x/20)%2?amp:-amp} ${x+20+ph} 0`;return d};
+  const inner="M17 14 L22.5 108 Q23.2 117.5 33 117.5 H67 Q76.8 117.5 77.5 108 L83 14 Z";
+  const innerU="M17 14.5 L22.5 108 Q23.2 117.5 33 117.5 H67 Q76.8 117.5 77.5 108 L83 14.5";
+  const outer="M12 12 L18 109 Q19.2 123 32.5 123 H67.5 Q80.8 123 82 109 L88 12";
+  const depth=GL_BOT-lv(pct);
+  const bub=[[34,2.6,0],[52,1.8,1.3],[63,1.5,2.4],[44,1.2,3.1],[70,2.1,.7]].map(([x,r,dl],i)=>
+    `<circle class="gl-b" cx="${x}" cy="${GL_BOT-4}" r="${r}" style="--rise:${-(Math.max(8,depth-8)).toFixed(1)}px;animation-delay:${dl}s;animation-duration:${3.2+i*.45}s"/>`).join("");
+  return `<svg class="glass${pct<=0?" empty":""}" viewBox="0 0 100 132" style="--dropY:${(lv(pct)-2).toFixed(1)}px" data-key="${key||""}" role="img" aria-label="已喝 ${pct}%">
+  <defs>
+    <linearGradient id="${id}w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9EDCFF"/><stop offset=".45" stop-color="#55B4F4"/><stop offset="1" stop-color="#2A7FDB"/></linearGradient>
+    <linearGradient id="${id}wb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CDEEFF"/><stop offset="1" stop-color="#7CC6F7"/></linearGradient>
+    <linearGradient id="${id}g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".18" stop-color="#fff" stop-opacity=".12"/><stop offset=".8" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#fff" stop-opacity=".4"/></linearGradient>
+    <linearGradient id="${id}h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <radialGradient id="${id}c" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <clipPath id="${id}k"><path d="${inner}"/></clipPath>
+  </defs>
+  <ellipse cx="50" cy="126" rx="34" ry="4.5" class="gl-sh"/>
+  <path d="${outer} Z" class="gl-body" fill="url(#${id}g)"/>
+  <g clip-path="url(#${id}k)">
+    <rect x="0" y="0" width="100" height="132" class="gl-in"/>
+    <g class="gl-lv" style="transform:translateY(${lv(from).toFixed(2)}px)" data-to="${lv(pct).toFixed(2)}">
+      <g class="gl-w2"><path d="${wave(2.6,20)}" fill="url(#${id}wb)" opacity=".85"/></g>
+      <g class="gl-w1"><path d="${wave(3.4,0)}" fill="url(#${id}w)"/><path d="${crest(3.4,0)}" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.3"/></g>
+      <ellipse class="gl-cau" cx="40" cy="22" rx="14" ry="5" fill="url(#${id}c)"/><ellipse class="gl-cau c2" cx="64" cy="40" rx="10" ry="3.6" fill="url(#${id}c)"/>
+    </g>
+    <g class="gl-bubs">${bub}</g>
+    <circle class="gl-drop" cx="50" cy="0" r="3.4" fill="#7FCBFA"/>
+    <ellipse class="gl-ring" cx="50" cy="${lv(pct).toFixed(1)}" rx="6" ry="1.6" fill="none" stroke="#fff" stroke-width="1.2"/>
+  </g>
+  <path d="${outer}" fill="none" class="gl-edge"/>
+  <path d="${innerU}" fill="none" class="gl-edge2"/>
+  <path d="M20 22 L25.5 104 Q26 110 29.5 112" fill="none" stroke="url(#${id}h)" stroke-width="4.2" stroke-linecap="round" opacity=".9"/>
+  <path d="M79 24 L77.6 44" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="2" stroke-linecap="round"/>
+  <ellipse cx="50" cy="12" rx="38" ry="3.4" class="gl-lip"/>
+  <ellipse cx="50" cy="12" rx="38" ry="3.4" fill="none" class="gl-edge"/>
+  <path d="M15 12.6 Q50 16.6 85 12.6" fill="none" class="gl-rim"/>
+  ${[25,50,75].map(p=>`<path d="M${(82.2-(GL_BOT-lv(p))/92*5).toFixed(1)} ${lv(p).toFixed(1)} h-5" class="gl-tick"/>`).join("")}
+</svg>`;
+}
+/* 放进容器后：从上次的水位慢慢涨到新水位；水位上涨时有一滴水落下 + 水面涟漪 */
+function glassMount(box,pct,key){
+  if(!box)return;
+  const from=key in GL_LAST?GL_LAST[key]:null;
+  box.innerHTML=glassSvg(pct,key);
+  const svg=box.querySelector("svg.glass"),g=svg.querySelector(".gl-lv");
+  GL_LAST[key]=pct;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{g.style.transform=`translateY(${g.dataset.to}px)`}));
+  if(from!=null&&pct>from&&root.dataset.anim!=="off"){svg.classList.add("pour");setTimeout(()=>svg.classList.remove("pour"),1300)}
+}
 function drawWater(){
   const log=waterState(),tot=log.reduce((a,b)=>a+b[1],0),tgt=1700;
   const pct=Math.min(100,Math.round(tot/tgt*100));
   $("wNow").textContent=tot;$("wTgt").textContent=tgt;
   const C=55,R=42,len=2*Math.PI*R;
   const col=pct<50?"var(--coral)":pct<80?"var(--butter)":"var(--mint)";
-  $("waterSvg").innerHTML=
-    `<circle cx="${C}" cy="${C}" r="${R}" fill="none" stroke="var(--line)" stroke-width="10"/>
-     <circle cx="${C}" cy="${C}" r="${R}" fill="none" stroke="${col}" stroke-width="10" stroke-linecap="round"
-       stroke-dasharray="${len.toFixed(1)}" stroke-dashoffset="${(len*(1-pct/100)).toFixed(1)}"
-       transform="rotate(-90 ${C} ${C})" style="transition:stroke-dashoffset .6s"/>
-     <g class="bob"><use href="#i-water" x="${C-13}" y="${C-19}" width="26" height="26" style="color:${col}"/></g>
-     <text x="${C}" y="${C+19}" font-size="12" font-weight="700" fill="${col}" text-anchor="middle">${pct}%</text>`;
+  glassMount($("waterGlass"),pct,"page");
   $("wQuick").innerHTML=QK.map((q,i)=>`<button class="chip" data-w="${i}">+${q[1]} ${q[0]}</button>`).join("");
   $("wQuick").querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{
     const q=QK[+b.dataset.w],l=waterState();l.push([q[0],q[1]]);ls.set("w"+fmtYMD(bjToday()),l);drawWater();
@@ -2411,8 +2500,9 @@ window._day=fmtYMD(bjToday());
    App 外壳 v1.0.1：分页视图 / 今日概览与记录 / 小冰 / 小冰推荐菜 / 我的统计 / PWA
    发布新版本：改 APP_VERSION + CHANGELOG 顶部加一行 + sw.js 的 VERSION 改成同一个号
    ══════════════════════════════════════════════════════════ */
-const APP_VERSION="1.6.0";
+const APP_VERSION="1.6.1";
 const CHANGELOG=[
+  ["1.6.1","2026-12-14","喝水显示重做：首页、喝水记录面板和「吃喝 → 喝水」都换成一只玻璃水杯——水是有深浅的蓝色渐变，水面两层波浪轻轻晃动，杯壁有反光和刻度，水里有气泡上升、光斑游动；每记一次，会有一滴水落进杯子、水面荡开涟漪，水位慢慢涨上去。"],
   ["1.6.0","2026-12-14","「医生小冰」改名「小冰」。界面再精修：底栏当前页有一块会滑动的玻璃底；侧边栏改成苹果「设置」式分组卡片；记录面板更大的标题和输入框；小冰的回答能显示表格、引用，往上翻看时不会被强行拉回底部，并出现「回到最新」按钮；回答下方新增「重新回答」，复制后图标变成对勾。修复：小冰回答里以「1.5」这类小数开头的句子被误当成编号、引用符号「>」原样显示；手机存储满时记录会悄悄存不上（现在会先清理最旧的小冰对话，实在不行会提示）；App 一直开着跨过零点时日期不翻页；服务器偶尔出错时打开 App 看到错误页（现在先用缓存版本）。"],
   ["1.5.3","2026-12-13","修复医生小冰首页常用问题卡片左边被切掉一截；全 App 逐页检查了类似的「被切边、超出屏幕」问题。"],
   ["1.5.2","2026-12-13","医生小冰换成新的对话界面（参考 ChatGPT、Claude App）：按时间问候，常用问题做成底部可左右滑的卡片；你的话是灰色圆角气泡，小冰的回答直接铺开、不加框，标题和列表更清楚；回答下方换成复制、删除小图标；思考中显示一行流光文字；输入框改成圆角卡片，有内容时发送按钮才亮起。"],
@@ -2785,10 +2875,9 @@ function drawTiles(){
   const TI_IC={water:"i-water",meal:"i-bowl",ex:"i-run",weight:"i-scale",portion:"i-plate",sleep:"i-moon"};
   const tile=(k,c,emo,lbl,body,cls)=>`<button class="tile ${cls||""}" data-log="${k}" style="--c:var(--${c})"><span class="ti-h"><span class="ic2">${ico(TI_IC[k])}</span><span class="lb">${lbl}</span><span class="plus">＋</span></span>${body}</button>`;
   /* 喝水：波浪水位 */
-  const wave=`<svg viewBox="0 0 200 16" preserveAspectRatio="none"><path d="M0 8 Q25 0 50 8 T100 8 T150 8 T200 8 V16 H0Z" fill="var(--sky)" fill-opacity=".55"/></svg>`;
   const water=tile("water","sky","💧","饮水",`<span class="ti-v">${tk("w",w)}<small>/ ${WT} mL</small></span>
     <span class="ti-s">${w>=WT?"今天达标了":"还差 "+(WT-w)+" mL"}</span>
-    <span class="wv"><span class="wv-marks"><span>100%</span><span>50%</span><span></span></span><span class="wv-fill" style="height:${Math.max(4,wp)}%">${wave}${wave}</span><span class="wv-tx${wp>=22?" hi":""}">${tk("wp",wp)}%</span></span>`,"t-water");
+    <span class="wglass"><span class="wg-box"></span><b>${tk("wp",wp)}%</b></span>`,"t-water");
   /* 饮食：四餐小灯 */
   const got=new Set(d.meals.map(m=>m[0]));
   const meal=tile("meal","mint","🍽️","饮食",`<span class="ti-v">${tk("m",d.meals.length)}<small>餐已记</small></span>
@@ -2808,6 +2897,7 @@ function drawTiles(){
     <span class="moons">${moons}</span>`,"t-wide");
   $("tiles").innerHTML=water+meal+ex+wtTile(tile)+ptTile(tile)+sleep;
   $("tiles").querySelectorAll("[data-log]").forEach(b=>b.onclick=()=>openLog(b.dataset.log));
+  glassMount($("tiles").querySelector(".wg-box"),wp,"tile");
   /* 今天记了几项 */
   const done=[w>0,d.meals.length>0,exMin>0,wtLogs().some(x=>x[0]===fmtYMD(t)),PT_G.some(g=>ptSum(ptGet(t)[g.k])>0),!!sl].filter(Boolean).length;
   $("hhR").innerHTML=`<svg class="hh-ring" viewBox="0 0 22 22"><circle cx="11" cy="11" r="8.5" fill="none" stroke="var(--line)" stroke-width="3"/><circle cx="11" cy="11" r="8.5" fill="none" stroke="var(--pink)" stroke-width="3" stroke-linecap="round" stroke-dasharray="${(53.4*done/6).toFixed(1)} 60" transform="rotate(-90 11 11)"/></svg>今天记了 ${done}/6 项`;
@@ -2876,8 +2966,9 @@ function drawLog(){
   const t=bjToday(),d=dayGet(t),S=lgState;let h="";
   if(logType==="water"){
     const log=ls.get("w"+fmtYMD(t),[]),w=waterTot();
-    h=lgHead("sky","i-water",`喝水 · ${w} / ${WT} mL`)+
-      `<div class="ti-bar" style="height:8px;margin-top:8px"><i style="width:${Math.min(100,w/WT*100)}%;background:var(--sky)"></i></div>
+    const wpp=Math.min(100,Math.round(w/WT*100));
+    h=lgHead("sky","i-water","喝水")+
+      `<div class="lg-water"><div id="lgGlass"></div><div><div class="lw-n">${w}<small> / ${WT} mL</small></div><div class="lw-s">${w>=WT?"今天的量喝够了":"还差 "+(WT-w)+" mL"}</div><span class="lw-p">已完成 ${wpp}%</span></div></div>
        <div class="lg-lbl">点一下记一次</div><div class="chips">${QK.map((q,i)=>`<button class="chip" data-wq="${i}">+${q[1]} ${esc(q[0])}</button>`).join("")}</div>
        <div class="lg-lbl">今天的记录</div><div class="lg-list">${log.map((x,i)=>`<div class="lg-item"><span>${esc(x[0])}</span><small>${x[1]} mL</small><button data-wrm="${i}" aria-label="删除">×</button></div>`).reverse().join("")||`<div class="empty-s">还没有记录</div>`}</div>
        <div class="lg-note">喝不下白水时，汤、奶、果冻、高含水水果都算；吐过要优先补液盐。更多喝法在「吃喝 → 喝水」。</div>`;
@@ -2915,6 +3006,7 @@ function drawLog(){
   if(ae&&sh.contains(ae)&&isEditable(ae))ae.blur();
   sh.innerHTML=h;setTimeout(clearTyping,0);
   if(logType==="weight")wtSheetBind(sh);
+  if(logType==="water")glassMount($("lgGlass"),Math.min(100,Math.round(waterTot()/WT*100)),"sheet");
   if(logType==="avatar")avSheetBind(sh);
   if(logType==="portion")ptSheetBind(sh);
   sh.querySelector("[data-close]").onclick=closeSheet;
