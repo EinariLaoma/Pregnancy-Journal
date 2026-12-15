@@ -1210,6 +1210,117 @@ details.dr-sec>.dr-body{padding:12px 14px 14px}
 .lg-water .lw-p{display:inline-block;margin-top:7px;font-size:calc(11.5px*var(--tf,1));font-weight:800;padding:3px 9px;border-radius:999px;background:var(--sky-s);color:var(--sky)}
 #waterGlass{width:96px;flex:none}
 #waterGlass .glass{width:100%;height:auto}
+/* ═════ v1.7.0 护航：贫血 · 便秘 · 提醒 ═════ */
+#careSeg button{padding-left:2px;padding-right:2px}
+/* 首页提醒条 */
+.rem-strip{display:flex;align-items:center;gap:11px;padding:11px 13px;cursor:pointer}
+.rem-strip[hidden]{display:none}
+.rem-strip .rs-ic{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--lav-s);color:var(--lav);flex:none;box-shadow:var(--hl)}
+.rem-strip .rs-ic svg{width:18px;height:18px}
+.rem-strip.late .rs-ic{background:var(--coral);color:#fff;animation:pulse 2.4s ease-in-out infinite}
+.rem-strip .rs-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.rem-strip .rs-t b{font-size:calc(14px*var(--tf,1));overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rem-strip .rs-t small{font-size:calc(11.5px*var(--tf,1));color:var(--ink3)}
+.rem-strip .rs-ok{flex:none;padding:7px 14px;border-radius:999px;background:var(--coral);color:#fff;font-weight:800;font-size:calc(13px*var(--tf,1));box-shadow:0 4px 12px -4px var(--coral)}
+.rem-strip .rs-go{color:var(--ink3);font-size:20px;flex:none}
+/* 提醒时间线 */
+.rm-card .row-h{gap:8px}
+.rm-card .row-h .tiny{margin-left:auto}
+.rm-ring{height:6px;border-radius:3px;background:var(--line);margin:10px 0 4px;overflow:hidden}
+.rm-ring i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--mint),var(--sky));transition:width .6s var(--out)}
+.rm-list{position:relative;margin-top:6px}
+.rm-row{position:relative;display:grid;grid-template-columns:54px 14px 1fr auto;align-items:start;gap:8px;padding:9px 0;border-bottom:.5px solid var(--line)}
+.rm-row:last-child{border-bottom:0}
+.rm-t{font-family:var(--num);font-weight:800;font-size:calc(14px*var(--tf,1));color:var(--ink2);padding-top:1px;font-variant-numeric:tabular-nums}
+.rm-t input{width:100%;padding:3px 2px;font:inherit;font-size:13px;border-radius:8px;background:var(--sunken);border:1px solid var(--line)}
+.rm-dot{width:12px;height:12px;border-radius:50%;margin-top:4px;border:2.5px solid var(--c);background:var(--surface)}
+.rm-b{min-width:0;display:flex;flex-direction:column;gap:2px}
+.rm-b b{font-size:calc(14.5px*var(--tf,1));color:var(--ink)}
+.rm-b b em{font-style:normal;font-size:10.5px;font-weight:700;color:var(--lav);margin-left:6px;padding:1px 6px;border-radius:6px;background:var(--lav-s)}
+.rm-b small{font-size:calc(12px*var(--tf,1));color:var(--ink3);line-height:1.5}
+.rm-warn{font-size:calc(11.5px*var(--tf,1));color:var(--coral);font-weight:700}
+.rm-ck{width:32px;height:32px;border-radius:50%;border:2px solid var(--line2);display:grid;place-items:center;color:transparent;transition:all .3s var(--spring);margin-top:-2px}
+.rm-ck svg{width:16px;height:16px}
+.rm-ck[aria-pressed="true"]{background:var(--c);border-color:var(--c);color:#fff;transform:scale(1.05)}
+.rm-ck:active{transform:scale(.88)}
+.rm-x{font-size:12px;font-weight:700;color:var(--coral);padding:5px 8px;border-radius:8px;background:var(--coral-s)}
+.rm-row.done .rm-b b,.rm-row.done .rm-t{color:var(--ink3);text-decoration:line-through;text-decoration-color:var(--line2)}
+.rm-row.done .rm-dot{background:var(--c)}
+.rm-row.late .rm-t{color:var(--coral)}
+.rm-row.late .rm-ck{border-color:var(--coral)}
+.rm-row.next{background:linear-gradient(90deg,var(--sunken),transparent);border-radius:12px;margin:0 -8px;padding-left:8px;padding-right:8px}
+.rm-row.next .rm-t{color:var(--ink)}
+.rm-edit-f{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.rm-add{display:flex;gap:6px;margin-top:10px}
+.rm-add input[type=text]{flex:1;min-width:0}
+.rm-add input{padding:8px 10px;border-radius:10px;background:var(--sunken);border:1px solid var(--line);font:inherit;font-size:14px;color:var(--ink)}
+.rm-cus{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.rm-cus .pill button{margin-left:4px;font-weight:800;color:inherit}
+.rm-sws{display:flex;flex-direction:column;margin-top:6px;border-radius:14px;background:var(--sunken);padding:2px 12px}
+.rm-sw{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:.5px solid var(--line);cursor:pointer}
+.rm-sws>.rm-sw:last-child,.rm-sub .rm-sw{border-bottom:0}
+.rm-sw>span{flex:1;display:flex;flex-direction:column}
+.rm-sw b{font-size:calc(14.5px*var(--tf,1));font-weight:600;color:var(--ink)}
+.rm-sw small{font-size:calc(11.5px*var(--tf,1));color:var(--ink3)}
+.rm-sw input[type=checkbox]{appearance:none;-webkit-appearance:none;width:46px;height:28px;border-radius:14px;background:var(--line2);position:relative;flex:none;transition:background .25s;cursor:pointer;margin:0}
+.rm-sw input[type=checkbox]::after{content:"";position:absolute;left:2px;top:2px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.22);transition:transform .3s var(--spring)}
+.rm-sw input[type=checkbox]:checked{background:var(--mint)}
+.rm-sw input[type=checkbox]:checked::after{transform:translateX(18px)}
+.rm-sub{padding:0 0 10px;border-bottom:.5px solid var(--line)}
+.rm-lbl{font-size:calc(11.5px*var(--tf,1));color:var(--ink3);font-weight:700;margin:4px 0 5px}
+.rm-seg{display:flex;padding:3px;border-radius:11px;background:var(--line);gap:2px}
+.rm-seg button{flex:1;padding:6px 4px;border-radius:9px;font-size:calc(12.5px*var(--tf,1));font-weight:700;color:var(--ink2);transition:background .25s,color .25s,box-shadow .25s}
+.rm-seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.rm-hint{font-size:calc(11.5px*var(--tf,1));color:var(--ink3);margin-top:6px}
+.rm-times{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.rm-times label{min-width:0;flex-direction:row!important;align-items:center;justify-content:space-between;padding:4px 4px 4px 10px;border-radius:12px;background:var(--sunken)}
+.rm-times label span{font-size:calc(13px*var(--tf,1));color:var(--ink2)}
+.rm-times label input{width:auto;max-width:62%;background:var(--surface)}
+.rm-times label,.rm-date{display:flex;flex-direction:column;gap:3px;font-size:calc(11.5px*var(--tf,1));color:var(--ink3);font-weight:700}
+.rm-times input,.rm-date input{width:100%;min-width:0;padding:7px 2px;border-radius:10px;background:var(--sunken);border:1px solid var(--line);font:inherit;font-size:13px;color:var(--ink);text-align:center}
+.rm-date{margin-top:10px;flex-direction:row;align-items:center;justify-content:space-between}
+.rm-date input{width:auto;padding:6px 10px}
+.rm-exp{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.rm-exp svg{width:16px;height:16px;margin-right:4px;vertical-align:-3px}
+/* 贫血 */
+.hb-big{display:flex;align-items:baseline;gap:6px;margin-top:8px}
+.hb-big b{font-family:var(--num);font-size:calc(40px*var(--tf,1));font-weight:800;color:var(--coral);letter-spacing:-.02em;line-height:1}
+.hb-big span{font-weight:700;color:var(--ink2)}
+.hb-big small{margin-left:auto;font-size:calc(11.5px*var(--tf,1));color:var(--ink3);text-align:right}
+.hb-ch{display:block;width:100%;height:auto;margin-top:10px;border-radius:12px;overflow:hidden;background:var(--sunken)}
+.hb-plan{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
+.hb-step{display:flex;flex-direction:column;gap:6px;padding:9px;border-radius:12px;background:var(--sunken);font-size:calc(11.5px*var(--tf,1));color:var(--ink3);line-height:1.45}
+.hb-step i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:11px;background:var(--line2);color:var(--surface)}
+.hb-step b{display:block;color:var(--ink);font-size:calc(12.5px*var(--tf,1));margin-bottom:1px}
+.hb-step.on i{background:var(--mint)}
+.hb-tbl,.hb-add{margin-top:12px;border-top:.5px solid var(--line);padding-top:10px}
+.hb-tbl summary,.hb-add summary{font-weight:700;color:var(--pink);font-size:calc(13.5px*var(--tf,1));cursor:pointer}
+.hb-tbl tr.bad td{color:var(--coral)}
+.hb-form{margin-top:8px}
+.hb-list{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.hb-list .hb-fixd{padding:3px 6px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font:inherit;font-size:12.5px}
+.ir-rules{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.ir-rules>div{display:flex;gap:10px;align-items:flex-start;font-size:calc(13px*var(--tf,1));color:var(--ink2);line-height:1.55}
+.ir-rules i{flex:none;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:12px;background:var(--c);color:#fff;margin-top:1px}
+.ir-rules b{display:block;color:var(--ink);font-size:calc(14px*var(--tf,1))}
+.ir-food{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.ir-food>div{display:flex;flex-direction:column;gap:2px;padding:10px 11px;border-radius:14px;background:var(--sunken)}
+.ir-food b{font-size:calc(14px*var(--tf,1));color:var(--ink)}
+.ir-food span{font-size:calc(12.5px*var(--tf,1));color:var(--ink2)}
+.ir-food small{font-size:calc(11.5px*var(--tf,1));color:var(--ink3);line-height:1.45}
+/* 便秘 */
+.gut-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.gut-btns button{padding:11px 4px;border-radius:14px;background:var(--sunken);font-weight:800;font-size:calc(14px*var(--tf,1));color:var(--ink2);border:2px solid transparent;transition:all .3s var(--spring)}
+.gut-btns button[aria-pressed="true"]{background:var(--c);color:#fff;transform:scale(1.03);box-shadow:0 6px 14px -6px var(--c)}
+.gut-week{display:flex;justify-content:space-between;margin-top:12px}
+.gut-week span{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10.5px;color:var(--ink3);font-weight:700}
+.gut-week i{width:22px;height:22px;border-radius:50%;background:var(--sunken);border:1.5px dashed var(--line2)}
+.gut-week i[style*="background"]{border:0}
+.gut-steps{counter-reset:gs;list-style:none;padding:0;margin:10px 0 0;display:flex;flex-direction:column;gap:9px}
+.gut-steps li{counter-increment:gs;position:relative;padding:10px 12px 10px 44px;border-radius:14px;background:var(--sunken);font-size:calc(13px*var(--tf,1));color:var(--ink2);line-height:1.55}
+.gut-steps li::before{content:counter(gs);position:absolute;left:12px;top:10px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--mint);color:#fff;font-weight:800;font-size:12px;font-family:var(--num)}
+.gut-steps li b{color:var(--ink)}
+.gut-steps li>b:first-child{display:block;font-size:calc(14px*var(--tf,1));margin-bottom:1px}
 .pt-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:1px}
 /* ── 苹果式细节：图标方块、标签、留白 ── */
 .ti-h .ic2{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;background:var(--c);color:#fff;flex:none}
@@ -1273,6 +1384,8 @@ details.dr-sec>.dr-body{padding:12px 14px 14px}
 <symbol id="i-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2Z"/><path d="M4 20a2 2 0 0 0 2 2h13v-4"/><path d="M8.5 7.5h6M8.5 11h4"/></g></symbol>
 <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></g></symbol>
 <symbol id="i-trash" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7h15M9.5 7V5h5v2M6.5 7l.8 12a1.5 1.5 0 0 0 1.5 1.4h6.4a1.5 1.5 0 0 0 1.5-1.4l.8-12"/></g></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></g></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M8 3.5v4M16 3.5v4M4 10.5h16"/></g></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-add" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
 <symbol id="i-send" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></g></symbol>
@@ -1439,6 +1552,7 @@ details.dr-sec>.dr-body{padding:12px 14px 14px}
 <!-- ═══════════ ① 今天 ═══════════ -->
 <main class="view" id="vHome">
   <button class="card hero2" id="heroCard" aria-label="查看孕周与产检详情"></button>
+  <div class="card rem-strip" id="remStrip" role="button" tabindex="0" hidden></div>
   <div class="card" id="checkCard"></div>
   <div class="h-head"><b>今日概览</b><span class="hh-r" id="hhR">点卡片记一笔</span></div>
   <div class="tiles bento" id="tiles"></div>
@@ -1450,7 +1564,7 @@ details.dr-sec>.dr-body{padding:12px 14px 14px}
   <div class="alert2" role="note"><div class="a-h"><span class="sos">SOS</span>出现这些，当天就医或去急诊</div>
     <div class="a-g"><span><em>1</em>任何鲜红色出血（无痛也算）</span><span><em>2</em>1 小时内规律发紧 ≥4 次</span><span><em>3</em>阴道流水</span><span><em>4</em>剧烈腹痛</span><span><em>5</em>剧烈头痛伴视物模糊</span><span><em>6</em>胎动明显减少（孕晚期）</span></div>
     <div class="a-f">就诊时主动说<b>「B 超提示胎盘低置」</b>。</div></div>
-  <div class="segf" id="careSeg"><button data-cs="pl">胎盘低置</button><button data-cs="sleep">睡姿</button><button data-cs="cord">脐带绕颈</button></div>
+  <div class="segf" id="careSeg"><button data-cs="pl">胎盘</button><button data-cs="sleep">睡姿</button><button data-cs="cord">绕颈</button><button data-cs="iron">贫血</button><button data-cs="gut">便秘</button><button data-cs="rem">提醒</button></div>
 
   <div class="panel" data-cp="pl" id="s4">
     <div class="card" id="s4c">
@@ -1508,6 +1622,9 @@ details.dr-sec>.dr-body{padding:12px 14px 14px}
     </details>
   </div>
 
+  <div class="panel" data-cp="iron"><div id="ironBox" class="stack"></div></div>
+  <div class="panel" data-cp="gut"><div id="gutBox" class="stack"></div></div>
+  <div class="panel" data-cp="rem"><div id="remBox" class="stack"></div></div>
   <div class="panel" data-cp="cord" id="s3c">
     <div class="flag info"><div><b>先放宽心：孕中期单周绕颈很常见，大概率会自己绕回来</b>超声检出率约 <strong>20%–30%</strong>，此时宝宝体积小、羊水空间大，很多只是脐带松松搭在颈部。脐带内有果冻状<strong>华顿胶（Wharton's jelly）</strong>缓冲保护血管，单周绕颈极少引起缺氧，也<strong>不是剖宫产指征</strong>。<span class="src">来源：产科超声临床共识</span></div></div>
     <div class="act-grid" id="cordList"></div>
@@ -2313,8 +2430,6 @@ function drawWater(){
   const log=waterState(),tot=log.reduce((a,b)=>a+b[1],0),tgt=1700;
   const pct=Math.min(100,Math.round(tot/tgt*100));
   $("wNow").textContent=tot;$("wTgt").textContent=tgt;
-  const C=55,R=42,len=2*Math.PI*R;
-  const col=pct<50?"var(--coral)":pct<80?"var(--butter)":"var(--mint)";
   glassMount($("waterGlass"),pct,"page");
   $("wQuick").innerHTML=QK.map((q,i)=>`<button class="chip" data-w="${i}">+${q[1]} ${q[0]}</button>`).join("");
   $("wQuick").querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{
@@ -2500,8 +2615,9 @@ window._day=fmtYMD(bjToday());
    App 外壳 v1.0.1：分页视图 / 今日概览与记录 / 小冰 / 小冰推荐菜 / 我的统计 / PWA
    发布新版本：改 APP_VERSION + CHANGELOG 顶部加一行 + sw.js 的 VERSION 改成同一个号
    ══════════════════════════════════════════════════════════ */
-const APP_VERSION="1.6.1";
+const APP_VERSION="1.7.0";
 const CHANGELOG=[
+  ["1.7.0","2026-12-15","护航新增三页：「贫血」——血红蛋白记录和走势图、这次血常规逐项解读、补铁吃法（和钙、奶、茶隔开 2 小时）、饮食补铁、复查节点和就医信号；「便秘」——每天点一下记录排便、连续没排会提醒，7 个减轻便秘的做法，哪些药可以问医生、哪些别自己用；「提醒」——按你吃的药和作息自动排好铁剂、钙片、叶酸、喝水、如厕、散步和满 2 周复查的时间，铁和钙自动错开 2 小时，时间可以手动改、可以关掉某项或自己加，App 开着时到点会弹出，也能加到手机日历。首页孕周卡下面多了一条「下一个提醒」。小冰也会参考这些情况回答。"],
   ["1.6.1","2026-12-14","喝水显示重做：首页、喝水记录面板和「吃喝 → 喝水」都换成一只玻璃水杯——水是有深浅的蓝色渐变，水面两层波浪轻轻晃动，杯壁有反光和刻度，水里有气泡上升、光斑游动；每记一次，会有一滴水落进杯子、水面荡开涟漪，水位慢慢涨上去。"],
   ["1.6.0","2026-12-14","「医生小冰」改名「小冰」。界面再精修：底栏当前页有一块会滑动的玻璃底；侧边栏改成苹果「设置」式分组卡片；记录面板更大的标题和输入框；小冰的回答能显示表格、引用，往上翻看时不会被强行拉回底部，并出现「回到最新」按钮；回答下方新增「重新回答」，复制后图标变成对勾。修复：小冰回答里以「1.5」这类小数开头的句子被误当成编号、引用符号「>」原样显示；手机存储满时记录会悄悄存不上（现在会先清理最旧的小冰对话，实在不行会提示）；App 一直开着跨过零点时日期不翻页；服务器偶尔出错时打开 App 看到错误页（现在先用缓存版本）。"],
   ["1.5.3","2026-12-13","修复医生小冰首页常用问题卡片左边被切掉一截；全 App 逐页检查了类似的「被切边、超出屏幕」问题。"],
@@ -2792,7 +2908,7 @@ function avSheetBind(sh){
 
 
 /* ═════════ ① 今天 ═════════ */
-function drawHome(){drawHero();drawCheck();drawTiles();drawTips()}
+function drawHome(){drawHero();try{drawRemStrip()}catch(e){}drawCheck();drawTiles();drawTips()}
 /* 宝宝大小参考（按孕周的平均值：身长 4–19 周为头臀长、20 周起为头足长；体重为常用参考值） */
 const BABY=[[4,"🌱","一粒罂粟籽",0.1,0],[5,"🌱","一粒芝麻",0.2,0],[6,"🫘","一颗小豆子",0.6,0],[7,"🫐","一颗蓝莓",1.3,0],[8,"🍒","一颗樱桃",1.6,1],
  [9,"🍇","一颗葡萄",2.3,2],[10,"🍓","一颗草莓",3.1,4],[11,"🌰","一颗栗子",4.1,7],[12,"🥝","一个猕猴桃",5.4,14],[13,"🍋","一个柠檬",7.4,23],
@@ -3037,6 +3153,319 @@ function setSeg(segId,attr,panelSel,val,key){
 }
 const careTab=v=>{ls.set("care_tab",v);setSeg("careSeg","data-cs","#vCare .panel",v,"cs")};
 $("careSeg").querySelectorAll("[data-cs]").forEach(b=>b.onclick=()=>careTab(b.dataset.cs));
+/* ═════════════ v1.7.0 护航：贫血 · 便秘 · 提醒 ═════════════ */
+const bjMin=()=>{const d=new Date(Date.now()+8*3600e3);return d.getUTCHours()*60+d.getUTCMinutes()};
+const hm2m=s=>{const m=/^(\d{1,2}):(\d{2})$/.exec(s||"");return m?+m[1]*60+ +m[2]:0};
+const m2hm=m=>{m=((Math.round(m)%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0")};
+const todayKey=()=>fmtYMD(bjToday());
+/* ── 化验记录：默认带上这次的血常规 ── */
+const HB_SEED=[{d:"",hb:107.3,rbc:3.65,hct:31.26,mcv:85.59,mch:29,mchc:343.2,fer:null,note:"近期血常规（日期可改）"}];
+const hbLogs=()=>{const v=ls.get("hb_logs",null);return Array.isArray(v)?v:HB_SEED.slice()};
+const hbLv=hb=>hb==null?null:hb>=110?["正常","p-mint","已达到孕期正常线（≥110 g/L）"]:hb>=100?["轻度贫血","p-butter","孕期 Hb 100–109 g/L 属于轻度贫血"]:hb>=70?["中度贫血","p-coral","孕期 Hb 70–99 g/L 属于中度贫血，要尽快找医生调整治疗"]:["重度贫血","p-coral","Hb <70 g/L 属于重度贫血，请当天就医"];
+/* ── 提醒设置 ── */
+const REM_DEF={on:true,wake:"07:30",bfast:"08:00",lunch:"12:00",dinner:"18:30",sleep:"22:30",
+  iron:{on:true,mode:"between",n:1},ca:{on:true,n:1},folic:{on:true,cafe:false},dha:{on:false},
+  water:{on:true},walk:{on:true},gut:{on:true},recheck:{on:true},ironStart:"",over:{},off:{},custom:[]};
+function remCfg(){const c=ls.get("rem_cfg",null)||{};const d=JSON.parse(JSON.stringify(REM_DEF));
+  for(const k in c){if(c[k]&&typeof c[k]==="object"&&!Array.isArray(c[k])&&d[k]&&typeof d[k]==="object"&&!Array.isArray(d[k]))d[k]=Object.assign(d[k],c[k]);else d[k]=c[k]}
+  if(!d.ironStart){d.ironStart=todayKey();try{const raw=ls.get("rem_cfg",null)||{};raw.ironStart=d.ironStart;ls.set("rem_cfg",raw)}catch(e){}}  /* 只在第一次定下开始日期，之后不再随日期滚动 */
+  return d}
+const remSave=c=>ls.set("rem_cfg",c);
+/* 自动安排：铁剂按选的方式放，钙片放在离铁剂 ≥2 小时的饭点；复合维生素含钙/铁时也一起避开 */
+function remAuto(c){
+  const B=hm2m(c.bfast),L=hm2m(c.lunch),D=hm2m(c.dinner),W=hm2m(c.wake),S=hm2m(c.sleep),out=[];
+  const add=(id,t,n,sub,col,kind,extra)=>out.push(Object.assign({id,t:m2hm(t),n,sub,col,kind},extra||{}));
+  const iron=[];
+  if(c.iron.on){
+    const t1=c.iron.mode==="empty"?Math.max(W,B-45):c.iron.mode==="meal"?L:Math.round((B+L)/2);
+    iron.push(t1);if(+c.iron.n===2)iron.push(c.iron.mode==="meal"?D:Math.round((L+D)/2));
+    const how=c.iron.mode==="empty"?"空腹吃，配半杯橙汁或 1 个猕猴桃；吃完 30 分钟后再吃早饭":c.iron.mode==="meal"?"随饭吃（胃最舒服，吸收略少）；这顿饭别配牛奶、茶":"两餐之间吃，配半杯橙汁或 1 个猕猴桃";
+    iron.forEach((t,i)=>add("iron"+i,t,"铁剂"+(iron.length>1?` · 第 ${i+1} 次`:""),how+"。前后 2 小时避开牛奶、酸奶、钙片、茶和咖啡","coral","med",{fe:1}));
+  }
+  const far=t=>iron.every(x=>Math.abs(x-t)>=120);
+  if(c.ca.on){
+    const cand=[[D,"随晚饭"],[L,"随午饭"],[S-60,"睡前 1 小时"],[B,"随早饭"]].filter(x=>far(x[0]));
+    const need=+c.ca.n===2?2:1,pick=[];
+    for(const x of cand){if(pick.length>=need)break;if(pick.every(y=>Math.abs(y[0]-x[0])>=180))pick.push(x)}
+    if(!pick.length)pick.push([D,"随晚饭"]);
+    pick.sort((a,b)=>a[0]-b[0]).forEach((x,i)=>add("ca"+i,x[0],"钙片"+(pick.length>1?` · 第 ${i+1} 次`:""),x[1]+"吃（碳酸钙随饭吸收更好）；和铁剂至少隔 2 小时","sky","med",{ca:1}));
+  }
+  if(c.folic.on){const t=c.folic.cafe&&!far(B)?D:B;add("folic",t,"叶酸 / 复合维生素",t===B?"随早饭吃":"随晚饭吃（含钙或铁，所以和铁剂错开）","mint","med",c.folic.cafe?{ca:1}:{})}
+  if(c.dha.on)add("dha",L,"DHA","随午饭吃，有油脂的饭吸收更好","lav","med");
+  if(c.gut.on){add("gutw",W,"起床一杯温水","约 250 mL，空腹喝能唤醒肠道","sky","life");
+    add("gutt",B+20,"去厕所坐一会儿","早饭后 15–30 分钟最容易排便；坐 5–10 分钟，脚下垫小凳，别憋气用力","mint","life")}
+  if(c.water.on){for(let t=W+150;t<=S-120;t+=150){if(out.some(x=>Math.abs(hm2m(x.t)-t)<25))continue;add("w"+m2hm(t).replace(":",""),t,"喝水","一杯 200–250 mL，小口慢喝","sky","life")}}
+  if(c.walk.on)add("walk",D+40,"饭后散散步","慢走 20–30 分钟：帮助排便，也帮着控血糖","butter","life");
+  if(c.recheck.on&&c.iron.on&&!c.recheckDone&&c.ironStart){const ds=Math.round((bjToday()-Date.UTC(...c.ironStart.split("-").map((v,i)=>i===1?v-1:+v)))/DAY);
+    if(ds>=14)add("recheck",Math.max(B+60,hm2m("09:00")),"复查血常规","补铁满 2 周了，去医院查一下血红蛋白（可以问医生要不要加查铁蛋白）；查完在「贫血」页记下结果","coral","med")}
+  (c.custom||[]).forEach(x=>{if(x&&x.n&&x.t)add(x.id,hm2m(x.t),x.n,x.sub||"自己加的提醒","pink","custom")});
+  return out;
+}
+function remPlan(){
+  const c=remCfg();if(!c.on)return [];
+  const list=remAuto(c).map(x=>Object.assign(x,{t:c.over[x.id]||x.t,auto:!c.over[x.id]})).filter(x=>!c.off[x.id]);
+  list.sort((a,b)=>hm2m(a.t)-hm2m(b.t));
+  /* 手动改时间后，检查铁剂和含钙的东西是不是挨太近 */
+  list.forEach(x=>{if(!x.fe&&!x.ca)return;const other=list.filter(y=>(x.fe?y.ca:y.fe));
+    const near=other.map(y=>Math.abs(hm2m(y.t)-hm2m(x.t))).filter(d=>d<120);if(near.length)x.warn=`离${x.fe?"钙":"铁剂"}只隔 ${Math.min(...near)} 分钟，建议至少 2 小时`});
+  return list;
+}
+const remDone=()=>ls.get("rem_done_"+todayKey(),{});
+function remMark(id,on){const k="rem_done_"+todayKey(),d=ls.get(k,{});if(on)d[id]=Date.now();else delete d[id];ls.set(k,d);
+  if(id==="recheck"&&on){const c=remCfg();c.recheckDone=todayKey();remSave(c)}
+  {const ks=Object.keys(localStorage).filter(x=>x.startsWith(LS+"rem_done_")).sort();while(ks.length>14)localStorage.removeItem(ks.shift())}
+  try{navigator.vibrate&&navigator.vibrate(10)}catch(e){}remRefresh()}
+function remRefresh(){try{drawRem()}catch(e){}try{drawRemStrip()}catch(e){}try{drawIron()}catch(e){}}
+/* ── App 开着时：到点弹出提醒 ── */
+const remAlerted=new Set();
+function remTick(){
+  if(document.hidden)return;const now=bjMin(),done=remDone(),k=todayKey();
+  for(const x of remPlan()){const t=hm2m(x.t),key=k+x.id;
+    if(done[x.id]||remAlerted.has(key))continue;
+    if(now>=t&&now-t<=90){remAlerted.add(key);
+      toast(`⏰ ${x.t} ${esc(x.n)}：${esc(x.sub)}`,"完成了",()=>remMark(x.id,true),x.kind==="life"?12000:25000);try{navigator.vibrate&&navigator.vibrate([12,80,12])}catch(e){}
+      drawRemStrip();break}
+  }
+}
+setInterval(remTick,30000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(()=>{remTick();remRefresh()},1500)});
+/* ── 首页小条：下一个提醒 ── */
+function drawRemStrip(){
+  const el=$("remStrip");if(!el)return;const list=remPlan();if(!list.length){el.hidden=true;return}
+  const done=remDone(),now=bjMin(),med=list.filter(x=>x.kind!=="life");
+  const late=med.filter(x=>!done[x.id]&&hm2m(x.t)<=now);
+  const next=list.find(x=>!done[x.id]&&hm2m(x.t)>now);
+  const dn=list.filter(x=>done[x.id]).length;
+  el.hidden=false;
+  el.innerHTML=`<span class="rs-ic">${ico("i-bell")}</span><span class="rs-t"><b>${late.length?`${late[0].t} ${esc(late[0].n)}${now-hm2m(late[0].t)>90?" 还没打勾":" 到时间了"}`:next?`下一个 ${next.t} ${esc(next.n)}`:"今天的提醒都完成了"}</b><small>今日提醒 ${dn}/${list.length}${late.length>1?` · 还有 ${late.length-1} 项过点未打勾`:""}</small></span>${late.length?`<button class="rs-ok" data-ok="${late[0].id}">${late[0].kind==="med"?"已吃":"完成"}</button>`:`<span class="rs-go">›</span>`}`;
+  el.classList.toggle("late",!!late.length);
+  el.onclick=e=>{const b=e.target.closest("[data-ok]");if(b){e.stopPropagation();remMark(b.dataset.ok,true);toast("已记下 ✓");return}show("care");careTab("rem");scrollTo(0,0)};
+}
+/* ── 护航 · 提醒 ── */
+let remEdit=false;
+function drawRem(){
+  const box=$("remBox");if(!box)return;const c=remCfg(),list=remPlan(),done=remDone(),now=bjMin();
+  const nextId=(list.find(x=>!done[x.id]&&hm2m(x.t)>now)||{}).id;
+  const dn=list.filter(x=>done[x.id]).length;
+  const row=x=>{const t=hm2m(x.t),d=!!done[x.id],late=!d&&t<=now;
+    return `<div class="rm-row${d?" done":""}${late?" late":""}${x.id===nextId?" next":""}" style="--c:var(--${x.col})">
+      <span class="rm-t">${remEdit?`<input type="time" value="${x.t}" data-rt="${x.id}" aria-label="${esc(x.n)}时间">`:x.t}</span>
+      <span class="rm-dot"></span>
+      <span class="rm-b"><b>${esc(x.n)}${x.auto||!remEdit?"":`<em>已手动调整</em>`}</b><small>${esc(x.sub)}</small>${x.warn?`<span class="rm-warn">⚠ ${esc(x.warn)}</span>`:""}</span>
+      ${remEdit?`<button class="rm-x" data-roff="${x.id}" aria-label="关闭这项">关闭</button>`:`<button class="rm-ck" data-rck="${x.id}" aria-label="${d?"取消完成":"完成"}" aria-pressed="${d}">${ico("i-check")}</button>`}
+    </div>`};
+  const offList=Object.keys(c.off||{}).filter(k=>c.off[k]);
+  const sw=(k,on,lbl,sub)=>`<label class="rm-sw"><span><b>${lbl}</b>${sub?`<small>${sub}</small>`:""}</span><input type="checkbox" role="switch" data-rsw="${k}" ${on?"checked":""}></label>`;
+  const seg=(k,val,opts)=>`<div class="rm-seg">${opts.map(([v,l])=>`<button data-rseg="${k}" data-v="${v}" aria-pressed="${String(val)===String(v)}">${l}</button>`).join("")}</div>`;
+  box.innerHTML=`
+  <div class="card rm-card">
+    <div class="row-h"><b>今天的提醒</b><span class="tiny">${c.on?`已完成 ${dn}/${list.length}`:"已关闭"}</span><button class="btn ghost sm" id="remEditB">${remEdit?"完成":"调整时间"}</button></div>
+    ${c.on?`<div class="rm-ring"><i style="width:${list.length?dn/list.length*100:0}%"></i></div>
+    <div class="rm-list">${list.map(row).join("")||`<div class="empty-s">没有开启的提醒</div>`}</div>
+    ${remEdit?`<div class="rm-edit-f">${offList.length?`<button class="btn ghost sm" id="remOnAll">恢复已关闭的 ${offList.length} 项</button>`:""}<button class="btn ghost sm" id="remReset">全部恢复自动安排</button></div>
+      <div class="rm-add"><input type="text" id="remCn" placeholder="自己加一个，如：测血压" maxlength="20"><input type="time" id="remCt" value="20:00"><button class="btn sm" id="remCadd">添加</button></div>
+      ${(c.custom||[]).length?`<div class="rm-cus">${c.custom.map(x=>`<span class="pill p-pink">${esc(x.n)} ${x.t}<button data-rcdel="${x.id}" aria-label="删除">×</button></span>`).join("")}</div>`:""}`:""}
+    <div class="lg-note">App 开着时到点会弹出提醒；关着时手机收不到网页的推送，可以用下面的「加到手机日历」。</div>`:`<div class="empty-s">提醒已关闭</div>`}
+  </div>
+  <div class="card">
+    <div class="row-h"><b>我在吃的</b><span class="tiny">打开后会自动排时间</span></div>
+    <div class="rm-sws">
+      ${sw("iron",c.iron.on,"铁剂","医生开的补铁药")}
+      ${c.iron.on?`<div class="rm-sub"><div class="rm-lbl">怎么吃</div>${seg("iron.mode",c.iron.mode,[["empty","空腹"],["between","两餐之间"],["meal","随饭"]])}<div class="rm-lbl">每天几次（按医嘱）</div>${seg("iron.n",c.iron.n,[[1,"1 次"],[2,"2 次"]])}
+        <div class="rm-hint">${c.iron.mode==="empty"?"吸收最好；胃不舒服、恶心就换「两餐之间」":c.iron.mode==="meal"?"胃最舒服，吸收会少一些；实在难受时用":"兼顾吸收和胃的舒服程度，推荐"}</div></div>`:""}
+      ${sw("ca",c.ca.on,"钙片","会自动避开铁剂前后 2 小时")}
+      ${c.ca.on?`<div class="rm-sub"><div class="rm-lbl">每天几次（按说明书或医嘱）</div>${seg("ca.n",c.ca.n,[[1,"1 次"],[2,"2 次"]])}</div>`:""}
+      ${sw("folic",c.folic.on,"叶酸 / 复合维生素","")}
+      ${c.folic.on?`<div class="rm-sub">${sw("folic.cafe",c.folic.cafe,"里面含钙或铁","如爱乐维、玛特纳等，看说明书成分表")}</div>`:""}
+      ${sw("dha",c.dha.on,"DHA","")}
+    </div>
+    <div class="row-h" style="margin-top:14px"><b>生活提醒</b></div>
+    <div class="rm-sws">
+      ${sw("gut",c.gut.on,"排便习惯","起床温水 + 早饭后如厕")}
+      ${sw("water",c.water.on,"喝水","白天每 2.5 小时一次")}
+      ${sw("walk",c.walk.on,"饭后散步","晚饭后")}
+      ${sw("recheck",c.recheck.on,"复查血常规","补铁满 2 周时提醒")}
+      ${sw("on",c.on,"开启全部提醒","")}
+    </div>
+  </div>
+  <div class="card">
+    <div class="row-h"><b>我的作息</b><span class="tiny">改了会重新排</span></div>
+    <div class="rm-times">${[["wake","起床"],["bfast","早饭"],["lunch","午饭"],["dinner","晚饭"],["sleep","睡觉"]].map(([k,l])=>`<label><span>${l}</span><input type="time" data-rtime="${k}" value="${c[k]}"></label>`).join("")}</div>
+    <label class="rm-date"><span>开始补铁的日期</span><input type="date" id="remStart" value="${c.ironStart}"></label>
+  </div>
+  <div class="card">
+    <div class="row-h"><b>关掉 App 也想被提醒</b></div>
+    <p class="muted" style="margin-top:4px">网页 App 在后台收不到推送。把吃药的时间加进手机日历，到点日历会响；或者照着时间在「时钟」里设闹钟。</p>
+    <div class="rm-exp"><button class="btn sm" id="remIcs">${ico("i-cal")}加到手机日历</button><button class="btn ghost sm" id="remCopy">复制提醒时间</button></div>
+  </div>`;
+  /* 交互 */
+  $("remEditB").onclick=()=>{remEdit=!remEdit;drawRem()};
+  box.querySelectorAll("[data-rck]").forEach(b=>b.onclick=()=>{const id=b.dataset.rck,on=!remDone()[id];remMark(id,on);if(on)toast("已完成 ✓")});
+  box.querySelectorAll("[data-rt]").forEach(i=>i.onchange=()=>{const c2=remCfg();if(i.value)c2.over[i.dataset.rt]=i.value;remSave(c2);drawRem();drawRemStrip()});
+  box.querySelectorAll("[data-roff]").forEach(b=>b.onclick=()=>{const c2=remCfg();c2.off[b.dataset.roff]=true;remSave(c2);drawRem();drawRemStrip()});
+  const on=$("remOnAll");if(on)on.onclick=()=>{const c2=remCfg();c2.off={};remSave(c2);drawRem();drawRemStrip()};
+  const rs=$("remReset");if(rs)rs.onclick=()=>{const c2=remCfg();c2.over={};c2.off={};remSave(c2);drawRem();drawRemStrip();toast("已恢复自动安排")};
+  const ca=$("remCadd");if(ca)ca.onclick=()=>{const n=$("remCn").value.trim(),t=$("remCt").value;if(!n||!t){toast("写上提醒内容和时间");return}
+    const c2=remCfg();c2.custom=(c2.custom||[]).concat([{id:"c"+Date.now().toString(36),n,t}]);remSave(c2);drawRem();drawRemStrip()};
+  box.querySelectorAll("[data-rcdel]").forEach(b=>b.onclick=()=>{const c2=remCfg();c2.custom=c2.custom.filter(x=>x.id!==b.dataset.rcdel);remSave(c2);drawRem();drawRemStrip()});
+  box.querySelectorAll("[data-rsw]").forEach(i=>i.onchange=()=>{const c2=remCfg(),k=i.dataset.rsw;
+    if(k==="on")c2.on=i.checked;else if(k==="folic.cafe")c2.folic.cafe=i.checked;else c2[k].on=i.checked;remSave(c2);remRefresh()});
+  box.querySelectorAll("[data-rseg]").forEach(b=>b.onclick=()=>{const c2=remCfg(),[k,f]=b.dataset.rseg.split(".");c2[k][f]=f==="n"?+b.dataset.v:b.dataset.v;remSave(c2);remRefresh()});
+  box.querySelectorAll("[data-rtime]").forEach(i=>i.onchange=()=>{if(!i.value)return;const c2=remCfg();c2[i.dataset.rtime]=i.value;remSave(c2);remRefresh()});
+  $("remStart").onchange=()=>{const c2=remCfg();c2.ironStart=$("remStart").value||todayKey();remSave(c2);remRefresh()};
+  $("remIcs").onclick=remIcs;
+  $("remCopy").onclick=()=>{const t=remPlan().filter(x=>x.kind!=="life").map(x=>`${x.t} ${x.n}：${x.sub}`).join("\n");copyText(t||"还没有吃药提醒").then(ok=>toast(ok?"已复制，可以粘到备忘录或闹钟备注里":"复制失败"))};
+}
+/* 导出 .ics：吃药类提醒每天重复，到点响铃 */
+function remIcs(){
+  const items=remPlan().filter(x=>x.kind!=="life");if(!items.length){toast("没有吃药类的提醒可以导出");return}
+  const d=todayKey().replace(/-/g,""),stamp=new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d+/,"");
+  const fold=s=>s.replace(/[\;,]/g,m=>"\\"+m).replace(/\n/g,"\\n");
+  const ev=items.map(x=>["BEGIN:VEVENT",`UID:pj-${x.id}-${d}@pregnancy-journal`,`DTSTAMP:${stamp}`,`DTSTART;TZID=Asia/Shanghai:${d}T${x.t.replace(":","")}00`,"DURATION:PT10M","RRULE:FREQ=DAILY",
+    `SUMMARY:${fold(x.n)}`,`DESCRIPTION:${fold(x.sub)}`,"BEGIN:VALARM","ACTION:DISPLAY",`DESCRIPTION:${fold(x.n)}`,"TRIGGER:PT0M","END:VALARM","END:VEVENT"].join("\r\n"));
+  const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Pregnancy Journal//CN","CALSCALE:GREGORIAN",
+    "BEGIN:VTIMEZONE","TZID:Asia/Shanghai","BEGIN:STANDARD","DTSTART:19700101T000000","TZOFFSETFROM:+0800","TZOFFSETTO:+0800","TZNAME:CST","END:STANDARD","END:VTIMEZONE",...ev,"END:VCALENDAR"].join("\r\n");
+  const file=new File([ics],"吃药提醒.ics",{type:"text/calendar"});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:"吃药提醒"}).catch(()=>{});return}
+  const url=URL.createObjectURL(file),a=document.createElement("a");a.href=url;a.download="吃药提醒.ics";document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(url);a.remove()},4000);
+  toast("如果没有弹出「添加到日历」，就点「复制提醒时间」，在「时钟」里设闹钟");
+}
+/* ── 护航 · 贫血 ── */
+function hbChart(L){
+  const pts=L.filter(x=>x.hb).map((x,i)=>({i,hb:+x.hb,d:x.d}));if(!pts.length)return "";
+  const lo=Math.min(95,...pts.map(p=>p.hb))-3,hi=Math.max(120,...pts.map(p=>p.hb))+3,W=300,H=96;
+  const X=i=>pts.length===1?W/2:16+i/(pts.length-1)*(W-32),Y=v=>H-10-(v-lo)/(hi-lo)*(H-22);
+  const line=pts.map(p=>`${X(p.i).toFixed(1)},${Y(p.hb).toFixed(1)}`).join(" ");
+  return `<svg class="hb-ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="血红蛋白变化">
+    <rect x="0" y="${Y(hi)}" width="${W}" height="${Y(110)-Y(hi)}" fill="var(--mint-s)" opacity=".7"/>
+    <rect x="0" y="${Y(110)}" width="${W}" height="${Y(100)-Y(110)}" fill="var(--butter-s)" opacity=".7"/>
+    <line x1="0" x2="${W}" y1="${Y(110)}" y2="${Y(110)}" stroke="var(--mint)" stroke-dasharray="3 3"/>
+    <text x="${W-4}" y="${Y(110)-4}" text-anchor="end" font-size="9" fill="var(--mint)" font-weight="700">正常线 110</text>
+    <text x="${W-4}" y="${Y(100)-4}" text-anchor="end" font-size="9" fill="var(--ink3)">轻度贫血 100–109</text>
+    ${pts.length>1?`<polyline points="${line}" fill="none" stroke="var(--coral)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>`:""}
+    ${pts.map(p=>`<circle cx="${X(p.i).toFixed(1)}" cy="${Y(p.hb).toFixed(1)}" r="4" fill="var(--surface)" stroke="var(--coral)" stroke-width="2.4"/><text x="${X(p.i).toFixed(1)}" y="${(Y(p.hb)-8).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="800" fill="var(--ink)">${p.hb}</text>`).join("")}
+  </svg>`;
+}
+function drawIron(){
+  const box=$("ironBox");if(!box)return;const L=hbLogs(),last=L[L.length-1]||{},lv=hbLv(last.hb),c=remCfg();
+  const st=c.ironStart?Math.round((bjToday()-Date.UTC(...c.ironStart.split("-").map((v,i)=>i===1?v-1:+v)))/DAY):null;
+  const due=st!=null&&st>=14;
+  const kv=[["血红蛋白 Hb",last.hb,"g/L","孕期 ≥110",last.hb!=null&&last.hb<110],["红细胞 RBC",last.rbc,"×10¹²/L","3.8–5.1",last.rbc!=null&&last.rbc<3.8],["红细胞压积 HCT",last.hct,"%","35–45",last.hct!=null&&last.hct<35],
+    ["平均体积 MCV",last.mcv,"fL","82–100",last.mcv!=null&&(last.mcv<82||last.mcv>100)],["平均血红蛋白量 MCH",last.mch,"pg","27–34",last.mch!=null&&(last.mch<27||last.mch>34)],["平均血红蛋白浓度 MCHC",last.mchc,"g/L","316–354",last.mchc!=null&&(last.mchc<316||last.mchc>354)],["血清铁蛋白",last.fer,"μg/L","<30 提示缺铁",last.fer!=null&&last.fer<30]].filter(x=>x[1]!=null&&x[1]!=="");
+  box.innerHTML=`
+  <div class="card hb-card">
+    <div class="row-h"><b>我的血红蛋白</b>${lv?`<span class="pill ${lv[1]}">${lv[0]}</span>`:""}</div>
+    <div class="hb-big"><b>${last.hb??"—"}</b><span>g/L</span><small>${esc(last.d?md5(Date.UTC(...last.d.split("-").map((v,i)=>i===1?v-1:+v))):"")} ${esc(last.note||"")}</small></div>
+    <p class="muted">${lv?esc(lv[2]):"录入化验单上的血红蛋白（Hb）"}${last.hb&&last.hb<110?`，离正常线还差 <b>${(110-last.hb).toFixed(1)}</b> g/L。`:"。"}</p>
+    ${hbChart(L)}
+    <div class="hb-plan">
+      <div class="hb-step${st!=null&&st>=0?" on":""}"><i>1</i><span><b>按医嘱补铁</b>已坚持 ${st!=null&&st>=0?st:0} 天</span></div>
+      <div class="hb-step${due?" on":""}"><i>2</i><span><b>满 2 周复查血常规</b>${due?"已经可以复查了":`还有 ${Math.max(0,14-(st||0))} 天`}</span></div>
+      <div class="hb-step"><i>3</i><span><b>回到 ≥110 后别停</b>还要再吃 3–6 个月或到产后 3 个月</span></div>
+    </div>
+    <details class="hb-tbl"><summary>这次化验单逐项看</summary>
+      <div class="md-tw"><table><thead><tr><th>项目</th><th>结果</th><th>参考</th></tr></thead><tbody>${kv.map(x=>`<tr${x[4]?' class="bad"':""}><td>${x[0]}</td><td><b>${x[1]}</b> ${x[2]}${x[4]?" ↓":""}</td><td>${x[3]}</td></tr>`).join("")}</tbody></table></div>
+      <p class="tiny" style="margin-top:6px">Hb、RBC、HCT 偏低，符合轻度贫血；MCV、MCH、MCHC 都在正常范围，说明红细胞大小和颜色还正常——缺铁早期常常是这样，孕期血液被稀释也会让数值偏低。是不是缺铁，要看<b>血清铁蛋白</b>（&lt;30 μg/L 提示缺铁），复查时可以问医生要不要一起查。单核细胞 0.67 略高于 0.6，单独这一项孕期常见，医生没特别说就不用担心。</p>
+    </details>
+    <details class="hb-add"><summary>记一次新的化验</summary>
+      <div class="pl-form hb-form">
+        <div class="field"><label for="hbD">日期</label><input type="date" id="hbD" value="${todayKey()}"></div>
+        <div class="field"><label for="hbV">血红蛋白 (g/L)</label><input type="number" id="hbV" step="0.1" min="40" max="180" placeholder="如 112"></div>
+        <div class="field"><label for="hbF">铁蛋白 (μg/L，可不填)</label><input type="number" id="hbF" step="0.1" min="0" max="500"></div>
+        <button class="btn" id="hbAdd" style="height:36px">记录</button>
+      </div>
+      <div class="hb-list">${L.map((x,i)=>`<div class="lg-item"><span>${x.d?esc(x.d):`<input type="date" class="hb-fixd" data-hbd="${i}" aria-label="化验日期">`}</span><small>Hb ${x.hb}${x.fer!=null&&x.fer!==""?` · 铁蛋白 ${x.fer}`:""}</small><button data-hbrm="${i}" aria-label="删除">×</button></div>`).reverse().join("")}</div>
+    </details>
+  </div>
+  <div class="card">
+    <div class="row-h"><b>补铁怎么吃效果最好</b></div>
+    <div class="ir-rules">
+      <div><i style="--c:var(--mint)">✓</i><span><b>空腹或两餐之间吃</b>吸收最好；胃不舒服就改随饭吃，吸收少一点但比停药强</span></div>
+      <div><i style="--c:var(--mint)">✓</i><span><b>配点维生素 C</b>半杯橙汁、1 个猕猴桃或几颗草莓，能帮铁吸收</span></div>
+      <div><i style="--c:var(--coral)">✕</i><span><b>前后 2 小时避开</b>牛奶、酸奶、奶酪、钙片、含钙的复合维生素、茶、咖啡、可乐、胃药（护胃的抗酸药）</span></div>
+      <div><i style="--c:var(--coral)">✕</i><span><b>漏吃了不要下次吃双份</b>想起来时离下次还远就补上，近了就跳过</span></div>
+      <div><i style="--c:var(--sky)">i</i><span><b>大便变黑是正常的</b>是没吸收的铁；如果是鲜红色出血，或分不清是不是阴道出血，当天去医院</span></div>
+      <div><i style="--c:var(--sky)">i</i><span><b>不要自己停药、减量</b>便秘或胃难受，先用「便秘」页的办法，再跟医生商量换药或调整吃法</span></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="row-h"><b>一日三餐怎么补铁</b><span class="tiny">饮食只能辅助，药不能停</span></div>
+    <div class="ir-food">
+      <div><b>红肉</b><span>牛肉、瘦猪肉、羊肉</span><small>每天 50–75 g（约一副扑克牌大小），全熟</small></div>
+      <div><b>动物血 / 肝</b><span>鸭血、猪肝、鸡肝</span><small>每周 1–2 次，每次 20–50 g；肝维生素 A 高，别多吃</small></div>
+      <div><b>鱼虾蛋</b><span>鱼、虾、蛋黄</span><small>和红肉轮换着吃</small></div>
+      <div><b>配维 C 蔬果</b><span>彩椒、西兰花、番茄、猕猴桃、橙子</span><small>和含铁的菜同一顿吃</small></div>
+    </div>
+    <p class="tiny" style="margin-top:6px">菠菜、黑木耳、红枣里的铁很难被吸收，不能靠它们补铁。牛奶照常喝，只要和铁剂隔开 2 小时。</p>
+  </div>
+  <div class="card">
+    <div class="row-h"><b>贫血时身体会怎样</b></div>
+    <div class="chips" style="margin-top:8px">${["容易累、没力气","头晕、眼前发黑","心慌","爬楼喘","脸色、嘴唇发白","注意力差"].map(x=>`<span class="pill p-butter">${x}</span>`).join("")}</div>
+    <div class="flag crit" style="margin-top:10px"><div><b>这些情况当天去医院</b>心慌胸闷停不下来、晕倒或差点晕倒、稍微活动就喘不上气、化验 Hb 掉到 100 以下、补铁 2 周后复查一点没升。</div></div>
+  </div>`;
+  /* 交互 */
+  $("hbAdd").onclick=()=>{const v=parseFloat($("hbV").value),f=$("hbF").value===""?null:parseFloat($("hbF").value),d=$("hbD").value||todayKey();
+    if(!(v>=40&&v<=180)){toast("血红蛋白请填 40–180 之间的数字");return}
+    const L2=hbLogs();L2.push({d,hb:v,fer:f});L2.sort((a,b)=>(a.d||"0").localeCompare(b.d||"0"));ls.set("hb_logs",L2);
+    {const c2=remCfg();if(c2.ironStart&&d>=c2.ironStart){const ds=Math.round((Date.UTC(...d.split("-").map((x,i)=>i===1?x-1:+x))-Date.UTC(...c2.ironStart.split("-").map((x,i)=>i===1?x-1:+x)))/DAY);if(ds>=10){c2.recheckDone=d;remSave(c2)}}}
+    remRefresh();toast(`已记下 Hb ${v} g/L`)};
+  box.querySelectorAll("[data-hbrm]").forEach(b=>b.onclick=()=>{const L2=hbLogs();L2.splice(+b.dataset.hbrm,1);ls.set("hb_logs",L2);drawIron()});
+  box.querySelectorAll("[data-hbd]").forEach(i=>i.onchange=()=>{if(!i.value)return;const L2=hbLogs();L2[+i.dataset.hbd].d=i.value;L2[+i.dataset.hbd].note="";L2.sort((a,b)=>(a.d||"0").localeCompare(b.d||"0"));ls.set("hb_logs",L2);drawIron()});
+}
+/* ── 护航 · 便秘 ── */
+const GUT_ST=[["ok","顺畅","mint"],["hard","有点费劲","butter"],["none","没排","coral"]];
+function drawGut(){
+  const box=$("gutBox");if(!box)return;
+  const days=lastDays(7),log=ls.get("gut_log",{}),today=todayKey();
+  const noneDays=(()=>{let n=0;for(let i=days.length-1;i>=0;i--){const v=log[fmtYMD(days[i])];if(v==="none")n++;else if(v)break;else if(i===days.length-1)continue;else break}return n})();
+  box.innerHTML=`
+  <div class="card">
+    <div class="row-h"><b>今天排便了吗</b><span class="tiny">记一下，好坏一看就知道</span></div>
+    <div class="gut-btns">${GUT_ST.map(([k,l,c])=>`<button data-gut="${k}" style="--c:var(--${c})" aria-pressed="${log[today]===k}">${l}</button>`).join("")}</div>
+    <div class="gut-week">${days.map(t=>{const k=fmtYMD(t),v=log[k],s=GUT_ST.find(x=>x[0]===v);return `<span><i style="${s?`background:var(--${s[2]})`:""}"></i>${k===today?"今天":"周"+WD[new Date(t).getUTCDay()]}</span>`}).join("")}</div>
+    ${noneDays>=3?`<div class="flag warn" style="margin-top:10px"><div><b>已经连续 ${noneDays} 天没排了</b>今天就加上猕猴桃或西梅、多喝水、饭后走一走；如果肚子胀痛，或明天还不行，联系医生问能不能用乳果糖这类孕期常用的通便药。</div></div>`:""}
+  </div>
+  <div class="card">
+    <div class="row-h"><b>为什么吃了铁剂会便秘</b></div>
+    <p class="muted" style="margin-top:4px">没被吸收的铁留在肠道里，会让大便变干变硬；孕激素本来就让肠子蠕动变慢，子宫变大又压着肠道，所以孕期补铁的人特别容易便秘。<b>胎盘低置时用力屏气会增加腹压</b>，所以便秘要早点处理，不要硬憋。</p>
+  </div>
+  <div class="card">
+    <div class="row-h"><b>这样做能减轻</b><span class="tiny">一般 3–7 天见效</span></div>
+    <ol class="gut-steps">
+      <li><b>起床先喝一杯温水</b>约 250 mL；全天喝够 1.7 L 以上（首页水杯记着）。</li>
+      <li><b>每天 2 个猕猴桃或 5–6 颗西梅</b>这两样对便秘研究证据最多；算在每天 200 g 水果里，不用额外多吃水果。</li>
+      <li><b>主食一半换粗粮</b>燕麦、玉米、红薯、杂豆饭；蔬菜每天 1 斤左右，一半是绿叶菜。膳食纤维目标每天 25–30 g。</li>
+      <li><b>早饭后 15–30 分钟去厕所</b>这时肠子最活跃。坐 5–10 分钟就起来，<b>脚下垫一个 15–20 cm 的小凳</b>，身体稍微前倾，比平坐好排很多。</li>
+      <li><b>不憋气、不用力挣</b>慢慢呼气、放松；排不出来就先起来，过会儿再来。</li>
+      <li><b>晚饭后慢走 20–30 分钟</b>没有出血、没有宫缩就可以走；能帮肠子动起来。</li>
+      <li><b>纤维粉、麦麸和铁剂隔开 2 小时</b>同时吃会让铁吸收变少。</li>
+    </ol>
+  </div>
+  <div class="card">
+    <div class="row-h"><b>需要用药时</b><span class="tiny">先问医生</span></div>
+    <div class="ir-rules">
+      <div><i style="--c:var(--mint)">✓</i><span><b>可以问医生的</b>乳果糖、聚乙二醇（PEG）这类渗透性通便药，孕期常用、风险低；也可以问能不能换一种胃肠反应小一点的铁剂，或调整剂量、分次吃。</span></div>
+      <div><i style="--c:var(--coral)">✕</i><span><b>别自己用</b>番泻叶、大黄、芦荟、各种「排毒茶」这类刺激性泻药；也别自己灌肠、用开塞露（胎盘低置更要小心）。</span></div>
+      <div><i style="--c:var(--coral)">✕</i><span><b>别自己停掉铁剂</b>贫血还没纠正，停药会让贫血加重；有问题跟医生商量换法子。</span></div>
+    </div>
+    <div class="flag crit" style="margin-top:10px"><div><b>这些情况当天去医院</b>肚子剧烈疼或越来越胀、呕吐、大便带鲜血或分不清是不是阴道出血、超过 3 天没排还伴腹痛。</div></div>
+  </div>`;
+  box.querySelectorAll("[data-gut]").forEach(b=>b.onclick=()=>{const L2=ls.get("gut_log",{});const k=b.dataset.gut;if(L2[today]===k)delete L2[today];else L2[today]=k;
+    const keys=Object.keys(L2).sort();while(keys.length>60)delete L2[keys.shift()];ls.set("gut_log",L2);drawGut();try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}});
+}
+/* ── 给小冰的背景 ── */
+function ironAiText(){
+  const L=hbLogs(),last=L[L.length-1],c=remCfg(),parts=[];
+  if(last&&last.hb)parts.push(`血红蛋白 ${last.hb} g/L（${(hbLv(last.hb)||[""])[0]}${last.d?"，"+last.d:"，近期化验"}${last.rbc?`；RBC ${last.rbc}、HCT ${last.hct}%、MCV ${last.mcv}、MCH ${last.mch}、MCHC ${last.mchc}`:""}${last.fer!=null&&last.fer!==""?`；铁蛋白 ${last.fer}`:""}）`);
+  if(L.length>1)parts.push("Hb 变化："+L.map(x=>`${x.d||"近期"} ${x.hb}`).join(" → "));
+  const meds=[];if(c.iron.on)meds.push(`铁剂（${({empty:"空腹",between:"两餐之间",meal:"随饭"})[c.iron.mode]}，每天 ${c.iron.n} 次，从 ${c.ironStart} 开始）`);
+  if(c.ca.on)meds.push(`钙片每天 ${c.ca.n} 次`);if(c.folic.on)meds.push("叶酸/复合维生素"+(c.folic.cafe?"（含钙或铁）":""));if(c.dha.on)meds.push("DHA");
+  if(meds.length)parts.push("正在吃："+meds.join("、")+"；铁和钙需要隔开 2 小时");
+  const g=ls.get("gut_log",{}),ks=Object.keys(g).sort().slice(-7);
+  if(ks.length)parts.push("最近排便："+ks.map(k=>`${k.slice(5)} ${({ok:"顺畅",hard:"费劲",none:"没排"})[g[k]]}`).join("、")+"（吃铁剂后有便秘）");
+  return parts.length?"贫血与补铁："+parts.join("；")+"。":"";
+}
+
 
 /* ═════════ ④ 吃喝 ═════════ */
 const foodTab=v=>{ls.set("food_tab",v);setSeg("foodSeg","data-fs","#vFood .panel",v,"fs")};
@@ -3266,6 +3695,7 @@ function aiContext(){
   const prof=String(ls.get("ai_profile",AI_DEFAULT_PROFILE)||"").trim();if(prof)L.push("基本情况："+prof);
   const pl=ls.get("pl_logs",[]);
   if(pl.length)L.push("B 超胎盘下缘距宫颈内口（新→旧）："+pl.slice(0,3).map(r=>`${r.wk} ${r.mm} mm`).join("；"));
+  try{const ir=ironAiText();if(ir)L.push(ir)}catch(e){}
   const m=memGet();if(m.length)L.push("你记得的她的情况："+m.slice(-20).map(x=>x.t).join("；"));
   const qs=[];convs().filter(c=>c.id!==convId).slice(0,4).forEach(c=>ls.get("ai_c_"+c.id,[]).filter(x=>x.r==="user").slice(-3).forEach(x=>qs.push(x.c)));
   if(qs.length)L.push("她以前问过："+qs.slice(0,8).map(q=>q.replace(/\s+/g," ").slice(0,30)).join(" / "));
@@ -4170,6 +4600,7 @@ function diagText(){
 }
 $("diagCopy").onclick=()=>copyText(diagText()).then(ok=>toast(ok?"诊断信息已复制，粘贴发给我":"复制失败"),()=>toast("复制失败"));
 buildTabs();drawTop();fillCfgForm();aiStatus();drawTaboo();drawWant();restoreRec();
+try{drawIron();drawGut();drawRem();drawRemStrip()}catch(e){showErr(e)}
 careTab(ls.get("care_tab","pl"));foodTab(ls.get("food_tab","plan"));try{drawPlan()}catch(e){showErr(e)}
 show("home",true);
 /* 返回手势：先关面板 / 子页面，再回首页，最后才退出 */
