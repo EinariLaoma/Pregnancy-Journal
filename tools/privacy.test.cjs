@@ -113,6 +113,6 @@ test("only clean old app caches after setup succeeds in this scope",async()=>{
   let work;const event={waitUntil:p=>{work=p},data:{type:"pj-local-ready"},source:{url:scope}};
   handlers.activate(event);await work;assert.equal(deleted.length,0);
   handlers.message({...event,source:{url:"https://example.invalid/other/"}});await work;assert.equal(deleted.length,0);
-  handlers.message(event);await work;assert.deepEqual(deleted,["pk-diary-1.7.0"]);
+  handlers.message(event);await work;assert.deepEqual(deleted,["pk-diary-1.7.0","pk-diary-1.7.1"]);
 });
 

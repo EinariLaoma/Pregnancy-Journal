@@ -1338,6 +1338,97 @@ details.dr-sec>.dr-body{padding:12px 14px 14px}
 .h-head b,.sec-h h2,.row-h b{letter-spacing:0}
 .h2-wk b{background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--ink)}
 </style>
+<style>
+/* v1.8 */
+#growth,.je-hub{--accent:#934266;--paper:#fff4f6;--deep:#242245;--fade:#e7d9ee}
+[data-theme=dark] #growth,[data-theme=dark] .je-hub{--accent:#ffb3cd;--paper:#39293d;--fade:#735673}
+#growth{padding:0;overflow:hidden;scroll-margin-top:calc(72px + var(--sat));color:var(--ink);font-size:calc(14px * var(--tf,1));line-height:1.55}
+#growth>summary,.je-hub{display:flex;align-items:center;gap:12px;text-align:left;padding:13px 15px;width:100%;color:var(--ink);cursor:pointer;list-style:none;background:linear-gradient(110deg,var(--paper),var(--surface) 85%)}
+#growth summary::-webkit-details-marker{display:none}
+#growth>summary::after,.je-hub::after{content:"›";margin-left:auto;font:25px/1 system-ui;color:var(--accent)}
+#growth[open]>summary::after{transform:rotate(90deg)}
+#growthCover{width:52px;height:52px;border-radius:50%;overflow:hidden;background:#161940;color:#ffcabb;display:grid;place-items:center;flex:none}
+#growthCover img{width:100%;height:auto}
+.ga-seed{font-size:32px}
+#growth>summary b,.je-hub b{font-size:calc(16px * var(--tf,1));font-weight:800}
+#growthToday,.je-hub small{display:block;color:var(--ink2);font-size:calc(12.5px * var(--tf,1));margin-top:3px}
+#growthBody{padding:2px clamp(12px,3.6vw,22px) 14px;background:var(--surface)}
+#growthBody button,#growthBody a,#growthBody summary{touch-action:manipulation;cursor:pointer}
+.ga-nav,.ga-caption,.ga-online,.ga-track div,.ga-actions,.je-filters{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ga-nav{margin:8px 0 4px;text-align:center}
+.ga-nav b{font-size:1.35em;font-variant-numeric:tabular-nums}
+.ga-nav small{margin-left:9px;color:var(--accent)}
+.ga-nav button{width:44px;height:44px;border-radius:50%;background:var(--paper);color:var(--accent);font-size:25px}
+.ga-nav button:disabled{opacity:.3}
+.ga-track{padding:0 3px 10px}
+.ga-track input{display:block;width:100%;padding:0;height:28px;margin:0;accent-color:var(--accent);touch-action:pan-y;appearance:auto;-webkit-appearance:auto}
+.ga-track div,.ga-caption,.ga-fine,#growthBody figcaption,#growthBody details{font-size:.91em;color:var(--ink2)}
+.ga-switch{display:flex;border-radius:14px 14px 0 0;background:var(--deep);padding:5px;gap:4px}
+.ga-switch button{flex:1;color:#e6def7;border-radius:10px;font-size:.95em;min-height:40px}
+.ga-switch [aria-pressed=true]{background:#494568;color:white;font-weight:700}
+.ga-photo{position:relative;display:grid;place-items:center;width:100%;background:#10153a;border-radius:0 0 14px 14px;overflow:hidden}
+.ga-photo img{width:100%;height:clamp(208px,58vw,292px);object-fit:contain;display:block}
+.ga-photo span{position:absolute;right:9px;top:9px;color:white;background:#ffffff26;border:1px solid #ffffff40;border-radius:50%;width:30px;height:30px;line-height:26px;font-size:20px}
+#imgView.ga-full img{width:min(100%,700px);height:85vh;object-fit:contain}
+.ga-caption{flex-wrap:wrap;padding-top:7px}
+#gaView strong,#growthBody figcaption b{color:var(--ink)}
+#growthBody a{color:var(--accent);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.ga-thumbs{display:flex;overflow-x:auto;position:relative;gap:6px;padding:9px 0 3px;scrollbar-width:thin}
+.ga-thumbs button{flex:none;min-height:39px;border:1px solid var(--line2);border-radius:11px;padding:0 12px;color:var(--ink2);font-size:.94em}
+.ga-thumbs [aria-pressed=true],#gaRoute [aria-current=true]{color:var(--accent);background:var(--paper);border-color:var(--accent);font-weight:750}
+.ga-copy,.ga-early{margin:10px 0;background:var(--paper);border-radius:14px;padding:12px 14px}
+.ga-copy b{font-size:1.13em;color:var(--accent)}
+#growthBody p{margin:4px 0 7px;line-height:1.65}
+.ga-early{padding:30px 8px;text-align:center}
+.ga-early small{display:block;margin-top:8px}
+.ga-actions{margin:14px 0}
+.ga-actions button{background:var(--sunken);color:var(--ink);border-radius:14px;min-height:46px;flex:1;font-weight:700;scroll-margin-top:calc(80px + var(--sat))}
+.ga-actions [data-more]{flex:1.4;background:var(--deep);color:#fff}
+.ga-actions span{font-weight:400;font-size:.9em}
+#growthBody details{border-top:1px solid var(--line);padding:3px 0}
+#growthBody summary{color:var(--ink);font-weight:700;font-size:1.08em;display:flex;align-items:center;min-height:44px;list-style:none}
+#growthBody summary:after{content:"＋";margin-left:auto;color:var(--accent)}
+#growthBody details[open] summary:after{content:"−"}
+#growthBody details a,.ga-guides a{display:block;padding:8px 0}
+#gaRoute button{width:100%;text-align:left;padding:11px 8px;border-radius:12px;line-height:1.5;color:var(--ink)}
+#gaRoute button span{display:inline-block;width:6em;color:var(--accent);font-variant-numeric:tabular-nums}
+#gaOnline{display:flex;overflow-x:auto;gap:10px;scroll-snap-type:x proximity;margin:10px 0}
+#gaOnline figure{margin:0;flex:0 0 min(90%,400px);scroll-snap-align:start;background:var(--sunken);border-radius:14px;overflow:hidden}
+#gaOnline .ga-photo{border-radius:0;background:#120f16}
+#gaOnline img{height:clamp(160px,48vw,240px)}
+#gaOnline figcaption{padding:10px 12px}
+.ga-online .link{color:var(--accent);min-height:42px}
+#growth [hidden]{display:none}
+.je-hub,.je-list button{overflow-wrap:anywhere}
+button.je-edit,.lg-item button.je-edit,button[data-history].je-all,.je-list b,.je-filters button,#jeForm label{color:var(--ink);font-size:calc(13px * var(--tf,1));font-weight:700}
+button.je-edit,.lg-item button.je-edit{min-height:36px;border-radius:10px;background:var(--surface);padding:0 9px;flex:none}
+.lg-item:has(.je-edit){gap:5px;flex-wrap:wrap}
+.lg-item:has(.je-edit) span{overflow-wrap:anywhere;min-width:65px}
+button[data-history].je-all{min-height:44px;width:100%;margin-top:12px;border-radius:12px;background:var(--sunken)}
+.je-filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr) auto;margin-top:12px}
+#logSheet .je-filters :is(input,select),#logSheet #jeForm :is(input:not([type=checkbox]),select){width:100%;min-width:0;max-width:100%;height:46px;border-radius:12px;background:var(--sunken);color:var(--ink);border:1px solid var(--line2);font:16px system-ui;padding:6px 9px;box-sizing:border-box}
+#logSheet .je-filters :is(input,select){font-size:14px;padding:4px}
+.je-list{margin:10px 0;display:grid;gap:6px}
+.je-list button{background:var(--sunken);color:var(--ink);padding:10px 12px;text-align:left;font-size:calc(14px * var(--tf,1));display:flex;align-items:center;justify-content:space-between;gap:8px;border-radius:13px}
+.je-list b{flex:none}
+.je-list small{display:block;font-size:.9em;margin-bottom:3px;color:var(--ink2)}
+#jeForm>label,#jeForm fieldset{display:block;margin:13px 0 0}
+#jeForm>label :is(input,select){display:block;margin-top:5px}
+#jeForm .lg-note{color:var(--ink2);font-size:14px;overflow-wrap:anywhere}
+#jeForm fieldset{border:0;padding:4px 0}
+#jeForm fieldset label{display:inline-flex;align-items:center;min-height:42px;padding-right:12px;gap:5px}
+#jeForm input[type=checkbox]{width:18px;height:18px;accent-color:var(--pink);appearance:auto}
+#jeError{color:var(--ink);background:var(--coral-s);font-size:14px;border-radius:10px;padding:9px;margin-top:12px}
+#jeError:empty{display:none}
+@media(max-width:375px){.je-filters{gap:3px}#growth>summary{gap:8px;padding:12px}#growthCover{width:43px;height:43px}.ga-caption{gap:3px}}
+
+.ga-terms{display:flex;gap:6px;margin:10px 0}
+.ga-terms button{flex:1;background:var(--paper);color:var(--accent);border-radius:12px;min-height:44px;font-weight:700}
+#jeForm .lg-save,.je-filters button,#logSheet .lg-h button{min-height:44px}
+#jeForm .lg-save{color:#421f33}
+#logSheet .lg-h button{color:var(--ink2)}
+.ga-photo:focus-visible,#growth button:focus-visible{outline:3px solid var(--pink);outline-offset:-3px}
+</style>
 </head>
 <body>
 <svg id="sprite" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
@@ -1566,6 +1657,7 @@ details.dr-sec>.dr-body{padding:12px 14px 14px}
   <div class="alert2" role="note"><div class="a-h"><span class="sos">SOS</span>出现这些，当天就医或去急诊</div>
     <div class="a-g"><span><em>1</em>任何鲜红色出血（无痛也算）</span><span><em>2</em>1 小时内规律发紧 ≥4 次</span><span><em>3</em>阴道流水</span><span><em>4</em>剧烈腹痛</span><span><em>5</em>剧烈头痛伴视物模糊</span><span><em>6</em>胎动明显减少（孕晚期）</span></div>
     <div class="a-f">如有异常检查结果，请在就诊时告知医生。</div></div>
+  <details id="growth" class="card"><summary><span id="growthCover"></span><span><b>宝宝发育路线</b><small id="growthToday"></small></span></summary><div id="growthBody"></div></details>
   <div class="segf" id="careSeg"><button data-cs="pl">胎盘</button><button data-cs="sleep">睡姿</button><button data-cs="cord">绕颈</button><button data-cs="iron">贫血</button><button data-cs="gut">便秘</button><button data-cs="rem">提醒</button></div>
 
   <div class="panel" data-cp="pl" id="s4">
@@ -1712,6 +1804,7 @@ details.dr-sec>.dr-body{padding:12px 14px 14px}
 <!-- ═══════════ ⑤ 我 ═══════════ -->
 <main class="view" id="vMe">
   <div class="card" id="meHead"></div>
+  <button class="card je-hub" data-history=""><span><b>历史记录</b><small>按日期或类型查找，修改以前的记录</small></span></button>
   <div class="card" id="meWeight"></div>
   <div class="card" id="meWater"></div>
   <div class="card" id="meSleep"></div>
@@ -2398,7 +2491,7 @@ function drawPlLog(){
       <div class="pl-m"><b>${esc(r.wk)}</b> · 距宫颈口 <b>${r.mm} mm</b>${r.note?" · "+esc(r.note):""}
         <div class="pl-bar"><div class="pl-fill" style="width:${pct}%"></div></div>
       </div>
-      <button class="btn ghost sm" data-plrm="${i}" aria-label="删除记录">删除</button>
+      <button class="je-edit" data-revise="pl" data-at="${i}">修改</button><button class="btn ghost sm" data-plrm="${i}" aria-label="删除记录">删除</button>
     </div>`;
   }).join("");
   $("plList").querySelectorAll("[data-plrm]").forEach(b => b.onclick = () => {
@@ -2611,7 +2704,7 @@ function drawWater(){
     const q=QK[+b.dataset.w],l=waterState();l.push([q[0],q[1]]);ls.set("w"+fmtYMD(bjToday()),l);drawWater();
   });
   $("wLog").innerHTML=log.map((w,i)=>
-    `<span class="pill p-sky">${esc(w[0])} ${w[1]}<button data-rm="${i}" style="margin-left:4px;color:inherit;font-weight:700" aria-label="删除">×</button></span>`).join("");
+    `<span class="pill p-sky">${esc(w[0])} ${w[1]}<button class="je-edit" data-revise="water" data-at="${i}" data-day="${fmtYMD(bjToday())}">修改</button><button data-rm="${i}" style="margin-left:4px;color:inherit;font-weight:700" aria-label="删除">×</button></span>`).join("");
   $("wLog").querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{
     const l=waterState();l.splice(+b.dataset.rm,1);ls.set("w"+fmtYMD(bjToday()),l);drawWater();
   });
@@ -2790,9 +2883,10 @@ window._day=fmtYMD(bjToday());
    App 外壳 v1.0.1：分页视图 / 今日概览与记录 / 小冰 / 小冰推荐菜 / 我的统计 / PWA
    发布新版本：改 APP_VERSION + CHANGELOG 顶部加一行 + sw.js 的 VERSION 改成同一个号
    ══════════════════════════════════════════════════════════ */
-const APP_VERSION="1.7.1";
+const APP_VERSION="1.8.0";
 $("editGest").onclick=()=>journalPrivacy.open(true);
 const CHANGELOG=[
+  ["1.8.0","2026-12-27","支持修改历史记录。「护航」新增宝宝发育路线、医学插图和真实超声，点查看更多可联网阅读。"],
   ["1.7.1","2026-12-17","档案改为本机设置。可在头像菜单调整孕周日期，在小冰的记忆中管理资料分享。"],
   ["1.7.0","2026-12-15","护航新增三页：「贫血」——血红蛋白记录和走势图、化验项目对照、补铁吃法（和钙、奶、茶隔开 2 小时）、饮食补铁、复查节点和就医信号；「便秘」——每天点一下记录排便、连续没排会提醒，7 个减轻便秘的做法，哪些药可以问医生、哪些别自己用；「提醒」——按你吃的药和作息自动排好铁剂、钙片、叶酸、喝水、如厕、散步和满 2 周复查的时间，铁和钙自动错开 2 小时，时间可以手动改、可以关掉某项或自己加，App 开着时到点会弹出，也能加到手机日历。首页孕周卡下面多了一条「下一个提醒」。小冰也会参考这些情况回答。"],
   ["1.6.1","2026-12-14","喝水显示重做：首页、喝水记录面板和「吃喝 → 喝水」都换成一只玻璃水杯——水是有深浅的蓝色渐变，水面两层波浪轻轻晃动，杯壁有反光和刻度，水里有气泡上升、光斑游动；每记一次，会有一滴水落进杯子、水面荡开涟漪，水位慢慢涨上去。"],
@@ -3236,7 +3330,7 @@ const SLEEP_P=["左侧卧","右侧卧","30°半侧卧","前倾半俯卧","U型�
 const SLEEP_BAD=["压麻肩胯","肚子发紧","反酸烧心","腿抽筋","起夜多"];
 let logType=null,lgState={};
 function openLog(type,init){
-  closeMenu();closePops();logType=type;
+  closeMenu();closePops();logType=type;$("logSheet").scrollTop=0;
   const d=dayGet(bjToday()),h=bjHour();
   if(type==="meal")lgState={slot:h<10?"早餐":h<14?"午餐":h<17?"加餐":"晚餐",text:""};
   if(type==="ex")lgState={type:"平地散步",min:20};
@@ -3263,7 +3357,7 @@ function drawLog(){
     h=lgHead("sky","i-water","喝水")+
       `<div class="lg-water"><div id="lgGlass"></div><div><div class="lw-n">${w}<small> / ${WT} mL</small></div><div class="lw-s">${w>=WT?"今天的量喝够了":"还差 "+(WT-w)+" mL"}</div><span class="lw-p">已完成 ${wpp}%</span></div></div>
        <div class="lg-lbl">点一下记一次</div><div class="chips">${QK.map((q,i)=>`<button class="chip" data-wq="${i}">+${q[1]} ${esc(q[0])}</button>`).join("")}</div>
-       <div class="lg-lbl">今天的记录</div><div class="lg-list">${log.map((x,i)=>`<div class="lg-item"><span>${esc(x[0])}</span><small>${x[1]} mL</small><button data-wrm="${i}" aria-label="删除">×</button></div>`).reverse().join("")||`<div class="empty-s">还没有记录</div>`}</div>
+       <div class="lg-lbl">今天的记录</div><div class="lg-list">${log.map((x,i)=>`<div class="lg-item"><span>${esc(x[0])}</span><small>${x[1]} mL</small><button class="je-edit" data-revise="water" data-at="${i}" data-day="${fmtYMD(t)}">修改</button><button data-wrm="${i}" aria-label="删除">×</button></div>`).reverse().join("")||`<div class="empty-s">还没有记录</div>`}</div>
        <div class="lg-note">喝不下白水时，汤、奶、果冻、高含水水果都算；吐过要优先补液盐。更多喝法在「吃喝 → 喝水」。</div>`;
   }
   if(logType==="meal"){
@@ -3273,7 +3367,7 @@ function drawLog(){
       `<div class="lg-lbl">哪一餐</div><div class="chips">${["早餐","午餐","晚餐","加餐"].map(s=>chip(S.slot===s,`data-slot="${s}"`,s)).join("")}</div>
        <div class="lg-lbl">吃了什么</div><div class="key-row"><input type="text" id="mealIn" placeholder="如：番茄蒸蛋羹 + 小米粥" value="${esc(S.text)}"><button class="btn" id="mealAdd">记下</button></div>
        ${(recs.length||sug.length)?`<div class="chips" style="margin-top:8px">${[...new Set(recs.concat(sug))].slice(0,8).map(x=>`<button class="chip" data-mfill="${esc(x)}">${esc(x)}</button>`).join("")}</div>`:""}
-       <div class="lg-lbl">今天已记</div><div class="lg-list">${d.meals.map((m,i)=>`<div class="lg-item"><small>${esc(m[0])}</small><span>${esc(m[1])}</span><button data-mrm="${i}" aria-label="删除">×</button></div>`).join("")||`<div class="empty-s">还没有记录</div>`}</div>`;
+       <div class="lg-lbl">今天已记</div><div class="lg-list">${d.meals.map((m,i)=>`<div class="lg-item"><small>${esc(m[0])}</small><span>${esc(m[1])}</span><button class="je-edit" data-revise="meal" data-at="${i}" data-day="${fmtYMD(t)}">修改</button><button data-mrm="${i}" aria-label="删除">×</button></div>`).join("")||`<div class="empty-s">还没有记录</div>`}</div>`;
   }
   if(logType==="ex"){
     h=lgHead("butter","i-run","今天的运动")+
@@ -3281,7 +3375,7 @@ function drawLog(){
        <div class="lg-lbl">多久</div><div class="chips">${[10,15,20,30,45].map(m=>chip(S.min===m,`data-exm="${m}"`,m+" 分钟")).join("")}</div>
        <button class="btn lg-save" id="exAdd">记下 ${esc(S.type)} ${S.min} 分钟</button>
        <div class="lg-note">如仍有胎盘低置：只做平地散步、坐姿舒展这类温和活动；避开深蹲、跑跳、卷腹、大幅扭转。能边走边轻松说话就是合适强度。</div>
-       <div class="lg-lbl">今天已记</div><div class="lg-list">${d.ex.map((e,i)=>`<div class="lg-item"><span>${esc(e[0])}</span><small>${e[1]} 分钟</small><button data-xrm="${i}" aria-label="删除">×</button></div>`).join("")||`<div class="empty-s">还没有记录</div>`}</div>`;
+       <div class="lg-lbl">今天已记</div><div class="lg-list">${d.ex.map((e,i)=>`<div class="lg-item"><span>${esc(e[0])}</span><small>${e[1]} 分钟</small><button class="je-edit" data-revise="ex" data-at="${i}" data-day="${fmtYMD(t)}">修改</button><button data-xrm="${i}" aria-label="删除">×</button></div>`).join("")||`<div class="empty-s">还没有记录</div>`}</div>`;
   }
   if(logType==="sleep"){
     h=lgHead("lav","i-moon","昨晚睡得怎么样")+
@@ -3297,6 +3391,7 @@ function drawLog(){
   if(logType==="portion")h=ptSheetHtml();
   const sh=$("logSheet"),ae=document.activeElement;
   if(ae&&sh.contains(ae)&&isEditable(ae))ae.blur();
+  if(["weight","meal","water","sleep","ex","portion"].includes(logType))h+=`<button class="je-all" data-history="${logType}">查看和修改全部记录 ›</button>`;
   sh.innerHTML=h;setTimeout(clearTyping,0);
   if(logType==="weight")wtSheetBind(sh);
   if(logType==="water")glassMount($("lgGlass"),Math.min(100,Math.round(waterTot()/WT*100)),"sheet");
@@ -3551,7 +3646,7 @@ function drawIron(){
         <div class="field"><label for="hbF">铁蛋白 (μg/L，可不填)</label><input type="number" id="hbF" step="0.1" min="0" max="500"></div>
         <button class="btn" id="hbAdd" style="height:36px">记录</button>
       </div>
-      <div class="hb-list">${L.map((x,i)=>`<div class="lg-item"><span>${x.d?esc(x.d):`<input type="date" class="hb-fixd" data-hbd="${i}" aria-label="化验日期">`}</span><small>Hb ${x.hb}${x.fer!=null&&x.fer!==""?` · 铁蛋白 ${x.fer}`:""}</small><button data-hbrm="${i}" aria-label="删除">×</button></div>`).reverse().join("")}</div>
+      <div class="hb-list">${L.map((x,i)=>`<div class="lg-item"><span>${x.d?esc(x.d):`<input type="date" class="hb-fixd" data-hbd="${i}" aria-label="化验日期">`}</span><small>Hb ${x.hb}${x.fer!=null&&x.fer!==""?` · 铁蛋白 ${x.fer}`:""}</small><button class="je-edit" data-revise="hb" data-at="${i}">修改</button><button data-hbrm="${i}" aria-label="删除">×</button></div>`).reverse().join("")}</div>
     </details>
   </div>
   <div class="card">
@@ -3598,7 +3693,7 @@ function drawGut(){
   box.innerHTML=`
   <div class="card">
     <div class="row-h"><b>今天排便了吗</b><span class="tiny">记一下，好坏一看就知道</span></div>
-    <div class="gut-btns">${GUT_ST.map(([k,l,c])=>`<button data-gut="${k}" style="--c:var(--${c})" aria-pressed="${log[today]===k}">${l}</button>`).join("")}</div>
+    <button class="je-all" data-history="gut">查看和修改排便记录 ›</button><div class="gut-btns">${GUT_ST.map(([k,l,c])=>`<button data-gut="${k}" style="--c:var(--${c})" aria-pressed="${log[today]===k}">${l}</button>`).join("")}</div>
     <div class="gut-week">${days.map(t=>{const k=fmtYMD(t),v=log[k],s=GUT_ST.find(x=>x[0]===v);return `<span><i style="${s?`background:var(--${s[2]})`:""}"></i>${k===today?"今天":"周"+WD[new Date(t).getUTCDay()]}</span>`}).join("")}</div>
     ${noneDays>=3?`<div class="flag warn" style="margin-top:10px"><div><b>已经连续 ${noneDays} 天没排了</b>今天就加上猕猴桃或西梅、多喝水、饭后走一走；如果肚子胀痛，或明天还不行，联系医生问能不能用乳果糖这类孕期常用的通便药。</div></div>`:""}
   </div>
@@ -4627,7 +4722,7 @@ function drawPlan(){
   <div class="card" id="wtCard">
     <div class="row-h"><b>体重 · 增重曲线</b><span>${info?`<button class="link" data-wt="setup">身高/孕前体重</button> <button class="btn sm" data-wt="add">记体重</button>`:""}</span></div>
     ${wtSummaryHtml(info,false)}
-    ${info&&info.logs.length?`<details class="note" style="margin-top:9px"><summary>全部记录（${info.logs.length} 次）</summary><div class="nb"><div class="lg-list">${info.logs.slice().reverse().map(x=>`<div class="lg-item"><small>${md5(ymdTs(x[0]))} · 孕 ${Math.floor(gwOf(x[0]))} 周</small><span>${x[1]} kg（${x[1]-info.p.pre>=0?"+":""}${r1(x[1]-info.p.pre)}）</span><button data-wtrm="${esc(x[0])}" aria-label="删除">×</button></div>`).join("")}</div></div></details>`:""}
+    ${info&&info.logs.length?`<details class="note" style="margin-top:9px"><summary>全部记录（${info.logs.length} 次）</summary><div class="nb"><div class="lg-list">${info.logs.slice().reverse().map(x=>`<div class="lg-item"><small>${md5(ymdTs(x[0]))} · 孕 ${Math.floor(gwOf(x[0]))} 周</small><span>${x[1]} kg（${x[1]-info.p.pre>=0?"+":""}${r1(x[1]-info.p.pre)}）</span><button class="je-edit" data-revise="weight" data-at="${esc(x[0])}">修改</button><button data-wtrm="${esc(x[0])}" aria-label="删除">×</button></div>`).join("")}</div></div></details>`:""}
   </div>
   ${nutriGuideHtml(P)}`;
   bindPlan(el);
@@ -4636,7 +4731,7 @@ function bindPlan(el){
   el.querySelectorAll("[data-pt]").forEach(b=>b.onclick=()=>openLog("portion"));
   el.querySelectorAll("[data-wt]").forEach(b=>b.onclick=()=>{openLog("weight",{setup:b.dataset.wt==="setup"})});
   el.querySelectorAll("[data-wtrm]").forEach(b=>b.onclick=()=>{const k=b.dataset.wtrm,l=wtLogs(),i=l.findIndex(x=>x[0]===k);if(i<0)return;const x=l.splice(i,1)[0];ls.set("wt_logs",l);wtRefresh();
-    toast(`已删除 ${md5(ymdTs(x[0]))} 的 ${x[1]} kg`,"撤销",()=>{const m=wtLogs();m.push(x);ls.set("wt_logs",m);wtRefresh()})});
+    toast(`已删除 ${md5(ymdTs(x[0]))} 的 ${x[1]} kg`,"撤销",()=>{const m=wtLogs();if(m.some(y=>y[0]===x[0])){toast("该日期已有记录，未覆盖");return}m.push(x);ls.set("wt_logs",m);wtRefresh()})});
 }
 const FRUIT_EQ={"苹果":"半个中等的","梨":"半个","橙子":"1 个小的","橘子":"1 个","香蕉":"大半根","猕猴桃":"1 个","草莓":"约 7 颗","葡萄":"约 12 颗",
   "西瓜":"去皮一小块（约 5 cm 见方）","柚子":"约 2 瓣","桃子":"半个","火龙果":"⅓ 个","圣女果":"约 10 颗","蓝莓":"一小捧","牛油果":"半个（脂肪高）",
@@ -4708,9 +4803,9 @@ function wtSheetHtml(){
     `<div class="lg-lbl">现在的体重</div><div class="key-row"><input type="text" inputmode="decimal" id="wtIn" placeholder="${last?"上次 "+last[1]+" kg":"如 55.2"}"><span class="unit">kg</span><button class="btn" id="wtSave">记下</button></div>
      <div class="chips" style="margin-top:8px">${dchips}</div>
      ${pr?`<button class="btn ghost lg-save" id="wtSkip">这周先不记</button>`:""}
-     <div class="lg-lbl">最近记录</div><div class="lg-list">${logs.slice(-5).reverse().map(x=>`<div class="lg-item"><small>${md5(ymdTs(x[0]))}${p?` · 孕 ${Math.floor(gwOf(x[0]))} 周`:""}</small><span>${x[1]} kg${p?`（${x[1]-p.pre>=0?"+":""}${r1(x[1]-p.pre)}）`:""}</span><button data-wtrm="${esc(x[0])}" aria-label="删除">×</button></div>`).join("")||`<div class="lg-note">还没有记录</div>`}</div>
+     <div class="lg-lbl">最近记录</div><div class="lg-list">${logs.slice(-5).reverse().map(x=>`<div class="lg-item"><small>${md5(ymdTs(x[0]))}${p?` · 孕 ${Math.floor(gwOf(x[0]))} 周`:""}</small><span>${x[1]} kg${p?`（${x[1]-p.pre>=0?"+":""}${r1(x[1]-p.pre)}）`:""}</span><button class="je-edit" data-revise="weight" data-at="${esc(x[0])}">修改</button><button data-wtrm="${esc(x[0])}" aria-label="删除">×</button></div>`).join("")||`<div class="lg-note">还没有记录</div>`}</div>
      ${p&&!S.setup?`<button class="link" id="wtProfEdit" style="margin-top:8px">修改身高 / 孕前体重 ›</button>`:""}
-     <div class="lg-note">不主动记的话，每周六会提醒一次。同一天记多次以最后一次为准。</div>`;
+     <div class="lg-note">不主动记的话，每周六会提醒一次。同一天已有体重时，请点那条记录旁的「修改」。</div>`;
 }
 function wtSheetBind(sh){
   const S=lgState;
@@ -4729,7 +4824,7 @@ function wtSheetBind(sh){
     if(!(v>=30&&v<=160)){toast("体重请填 30–160 kg 之间的数字");$("wtIn").focus();return}
     const p=wtProf();
     if(p&&Math.abs(v-p.pre)>25){toast("和孕前体重相差超过 25 kg，检查一下有没有输错");return}
-    const l=wtLogs().filter(x=>x[0]!==S.date);l.push([S.date,r1(v)]);ls.set("wt_logs",l);
+    const l=ls.get("wt_logs",[]);if(l.some(x=>x[0]===S.date)){toast("这一天已有体重记录，请点修改");return}l.push([S.date,r1(v)]);if(!ls.set("wt_logs",l))return;
     if(S.prompt||new Date(bjToday()).getUTCDay()===6)ls.set("wt_prompt",satCycle());
     S.setup=false;wtRefresh();
     const i=wtInfo();closeSheet();
@@ -4823,6 +4918,303 @@ addEventListener("popstate",()=>{
  mo.observe($("drawer"),{attributes:true,attributeFilter:["class"]});
  mo.observe(root,{attributes:true,attributeFilter:["data-view"]});}
 setInterval(()=>{drawTop();if(curView==="home")drawHero()},60000);
+
+/* v1.8 · 就地修正原始条目，保留时间戳、其他测量与旧备份字段 */
+const journalEdits=(()=>{
+  const names={weight:"体重",meal:"饮食",water:"饮水",ex:"运动",sleep:"睡眠",portion:"饮食定量",hb:"血液化验",pl:"胎盘距离",gut:"排便"};
+  const sheet=$("logSheet"),title=t=>lgHead("pink","i-scale",t);
+  let filter="",date="",limit=30,offset=0;
+  function collect(want="",on=""){
+    const rows=[];
+    const add=(type,d,key,path,x,label)=>{if((!want||type===want)&&(!on||d===on))rows.push({type,d,key,path,x,label})};
+    ls.get("wt_logs",[]).forEach((x,i)=>{if(Array.isArray(x))add("weight",x[0],"wt_logs",[i],x,x[1]+" kg")});
+    hbLogs().forEach((x,i)=>add("hb",x.d||"","hb_logs",[i],x,"Hb "+x.hb+" g/L"+(x.fer!=null?" · 铁蛋白 "+x.fer+" μg/L":"")));
+    ls.get("pl_logs",[]).forEach((x,i)=>add("pl","","pl_logs",[i],x,x.wk+" · "+x.mm+" mm "+(x.note||"")));
+    for(const [d,x] of Object.entries(ls.get("gut_log",{})))add("gut",d,"gut_log",[d],x,GUT_ST.find(a=>a[0]===x)?.[1]||x);
+    for(let i=0;i<localStorage.length;i++){
+      const m=/^pk2(d|w|pt)(\d{4}-\d\d-\d\d)$/.exec(localStorage.key(i)||"");if(!m||on&&m[2]!==on)continue;
+      const [,prefix,d]=m,k=prefix+d;
+      if(prefix==="d"&&(!want||["meal","ex","sleep"].includes(want))){
+        const o=ls.get(k,{});
+        (o.meals||[]).forEach((x,j)=>add("meal",d,k,["meals",j],x,x[0]+" · "+x[1]));
+        (o.ex||[]).forEach((x,j)=>add("ex",d,k,["ex",j],x,x[0]+" · "+x[1]+" 分钟"));
+        if(o.sleep)add("sleep",d,k,["sleep"],o.sleep,"前一晚 · "+o.sleep.q+" · 夜醒 "+o.sleep.wk+" 次");
+      }
+      if(prefix==="w"&&(!want||want==="water"))ls.get(k,[]).forEach((x,j)=>add("water",d,k,[j],x,x[0]+" · "+x[1]+" mL"));
+      if(prefix==="pt"&&(!want||want==="portion")){
+        const o=ls.get(k,{});
+        for(const g of PT_G)(o[g.k]||[]).forEach((x,j)=>add("portion",d,k,[g.k,j],x,g.n+" · "+(Array.isArray(x)?x[0]+" "+x[1]:x)+" "+g.u));
+      }
+    }
+    return rows.sort((a,b)=>String(b.d).localeCompare(String(a.d)));
+  }
+  const options=(items,v)=>items.map(([k,l])=>`<option value="${esc(k)}" ${String(v)===String(k)?"selected":""}>${esc(l)}</option>`).join("");
+  function present(html){
+    closeMenu();logType="history";sheet.innerHTML=html;sheet.scrollTop=0;
+    sheet.querySelector("[data-close]").onclick=closeSheet;
+    $("sheetScrim").hidden=false;sheet.classList.add("on");
+  }
+  function list(){
+    const all=collect(filter,date),rows=all.slice(0,limit);
+    present(title("历史记录")+`<div class="je-filters">
+      <select id="jeKind" aria-label="记录类型">${options([["","全部类型"],...Object.entries(names)],filter)}</select>
+      <input id="jeDate" aria-label="按记录日期筛选" type="date" value="${esc(date)}" max="${todayKey()}">
+      <button class="link" id="jeReset">重置</button></div>
+      <div class="lg-note">${all.length} 条记录 · ${date?"仅显示所选日期":"按日期从新到旧，未标日期的记录在末尾"}</div>
+      <div class="je-list">${rows.map((r,i)=>`<button data-row="${i}"><span><small>${esc(r.d||"未标日期")}　${names[r.type]}</small>${esc(r.label)}</span><b>修改</b></button>`).join("")||'<div class="lg-note">没有匹配的记录，试试重置筛选。</div>'}</div>
+      ${rows.length<all.length?'<button class="btn ghost lg-save" id="jeNext">再看 30 条</button>':""}`);
+    $("jeKind").onchange=e=>{filter=e.target.value;limit=30;if(filter==="pl")date="";list()};
+    $("jeDate").disabled=filter==="pl";
+    $("jeDate").onchange=e=>{date=e.target.value;limit=30;list()};
+    $("jeReset").onclick=()=>historyList("");
+    if($("jeNext"))$("jeNext").onclick=()=>{const y=sheet.scrollTop;limit+=30;list();sheet.scrollTop=y};
+    sheet.querySelectorAll("[data-row]").forEach(b=>b.onclick=()=>{offset=sheet.scrollTop;edit(rows[+b.dataset.row],true)});
+  }
+  function historyList(type){filter=type;date="";limit=30;list()}
+  const input=(id,n,v,mode="text")=>`<label>${n}<input id="je-${id}" type="${mode==="date"?"date":"text"}" ${mode==="date"?'max="'+todayKey()+'"':mode==="text"?"":'inputmode="'+mode+'"'} value="${esc(v??"")}"></label>`;
+  const select=(id,n,v,a)=>`<label>${n}<select id="je-${id}">${options(a.map(x=>Array.isArray(x)?x:[x,x]),v)}</select></label>`;
+  const boxes=(id,n,v,a)=>`<fieldset><legend>${n}</legend>${a.map(k=>`<label><input type="checkbox" name="je-${id}" value="${esc(k)}" ${v.includes(k)?"checked":""}>${esc(k)}</label>`).join("")}</fieldset>`;
+  function fields({type:t,x,d,path}){
+    const when=input("date","记录日期",d,"date");
+    if(t==="weight")return when+input("amount","体重（kg）",x[1],"decimal");
+    if(t==="hb")return when+input("hb","血红蛋白（g/L）",x.hb,"decimal")+input("fer","铁蛋白（μg/L，可留空）",x.fer,"decimal");
+    if(t==="pl")return input("wk","孕周（如 16周+4天）",x.wk)+input("mm","胎盘下缘距宫颈内口（mm）",x.mm,"decimal")+input("note","位置或备注",x.note);
+    if(t==="gut")return select("state","排便情况",x,GUT_ST);
+    if(t==="sleep")return select("q","前一晚睡眠质量",x.q,["好","一般","差"])+select("wk","夜醒次数",x.wk,[0,1,2,"3+"])+boxes("p","主要睡姿",x.p||[],SLEEP_P)+boxes("bad","不适（可多选）",x.bad||[],SLEEP_BAD);
+    if(t==="meal")return select("slot","餐次",x[0],["早餐","午餐","晚餐","加餐"])+input("text","吃了什么",x[1]);
+    if(t==="ex")return select("text","运动项目",x[0],EX_TYPES)+input("amount","时长（分钟）",x[1],"numeric");
+    const g=PT_G.find(y=>y.k===path[0]);
+    return input("text",g?g.n+" · 食物":"饮品",Array.isArray(x)?x[0]:g?.n)+input("amount","数量（"+(g?.u||"mL")+"）",Array.isArray(x)?x[1]:x,"decimal");
+  }
+  function corrected(r,val,checks){
+    const {type:t,x}=r;
+    function required(k){const v=val(k);if(!v)throw Error("请补全记录内容");return v}
+    function amount(k,lo,hi,whole=false){
+      const s=val(k).replace(/[，,]/g,"."),n=Number(s);
+      if(!/^(?:\d+\.?\d*|\.\d+)$/.test(s)||n<lo||n>hi||(whole&&!Number.isInteger(n)))throw Error(`请填写 ${lo} 至 ${hi} 之间的${whole?"整数":"数字"}`);
+      return n;
+    }
+    if(t==="weight"||t==="hb"){
+      const d=val("date");if(!Number.isFinite(journalPrivacy.parse(d))||d>todayKey()||d<"1900-01-01")throw Error("请填写正确的记录日期，不能晚于今天");
+      if(t==="hb")return {...x,d,hb:amount("hb",40,180),fer:val("fer")===""?null:amount("fer",0,500)};
+      const v=r1(amount("amount",30,160)),p=wtProf();
+      if(p&&Math.abs(v-p.pre)>25&&v!==+x[1]&&!confirm("与孕前体重相差超过 25 kg，确认已核对读数？"))throw Error("请核对体重");
+      return [d,v,...x.slice(2)];
+    }
+    if(t==="pl")return {...x,wk:required("wk"),mm:amount("mm",0,500),note:val("note")};
+    if(t==="meal")return [required("slot"),required("text"),...x.slice(2)];
+    if(t==="gut")return required("state");
+    if(t==="sleep"){
+      const p=checks("p");if(!p.length)throw Error("请至少保留一个睡姿");
+      return {...x,p,bad:checks("bad"),q:val("q"),wk:val("wk")==="3+"?"3+":+val("wk")};
+    }
+    return [required("text"),t==="ex"?amount("amount",1,1440,true):amount("amount",0.01,10000),...(Array.isArray(x)?x.slice(2):[])];
+  }
+  function commit(r,next){
+    const key=LS+r.key,raw=localStorage.getItem(key),obj=JSON.parse(raw);
+    const parent=r.path.slice(0,-1).reduce((o,k)=>o?.[k],obj),index=r.path[r.path.length-1];
+    if(!parent||JSON.stringify(parent[index])!==JSON.stringify(r.x))throw Error("这条记录已变化，请重新打开再修改");
+    if(r.type==="weight"&&next[0]!==r.d&&obj.some(x=>x[0]===next[0]))throw Error("那天已有体重记录，请选择其他日期或直接修改那一条");
+    parent[index]=next;
+    if(r.type==="hb")obj.sort((a,b)=>(a.d||"").localeCompare(b.d||""));
+    if(r.type==="weight")obj.sort((a,b)=>a[0].localeCompare(b[0]));
+    try{localStorage.setItem(key,JSON.stringify(obj))}catch{throw Error("手机存储不足，未保存，原记录仍保留")}
+    if(r.type==="hb"&&r.d!==next.d){
+      const c=remCfg();
+      if(c.ironStart&&(!c.recheckDone||c.recheckDone===r.d)){
+        const last=obj.filter(a=>journalPrivacy.parse(a.d)-journalPrivacy.parse(c.ironStart)>=10*DAY).pop();
+        c.recheckDone=last?.d||"";remSave(c);
+      }
+    }
+  }
+  function edit(r,fromList=false){
+    if(!r){toast("未找到这条记录，请重新打开");return}
+    present(title("修改"+names[r.type])+`<form id="jeForm" novalidate>
+      <div class="lg-note">${esc(r.d||"原记录")} · ${esc(r.label)}</div>${fields(r)}
+      <div id="jeError" role="alert"></div><button class="btn lg-save" type="submit">保存修改</button></form>`);
+    const back=()=>{if(fromList){list();sheet.scrollTop=offset}else closeSheet()};
+    const cancel=sheet.querySelector("[data-close]");cancel.textContent="取消";cancel.onclick=back;
+    $("jeForm").onsubmit=e=>{
+      e.preventDefault();let next;
+      try{next=corrected(r,k=>$("je-"+k).value.trim(),k=>Array.from(sheet.querySelectorAll('input[name="je-'+k+'"]:checked'),el=>el.value));commit(r,next)}
+      catch(err){$("jeError").textContent=err.message;return}
+      if(date&&r.type==="weight")date=next[0];if(date&&r.type==="hb")date=next.d;
+      back();
+      for(const refresh of [drawWater,drawTop,drawPlLog,drawGut,remRefresh,wtRefresh]){try{refresh()}catch(err){console.warn(err)}}
+      toast("已修改"+names[r.type]+"记录");
+    };
+  }
+  document.addEventListener("click",e=>{
+    const b=e.target.closest("[data-history],[data-revise]");if(!b)return;
+    if(b.hasAttribute("data-history"))return historyList(b.dataset.history);
+    const t=b.dataset.revise,v=b.dataset.at;
+    const rows=collect(t,["water","meal","ex"].includes(t)?b.dataset.day:"");
+    edit(rows.find(r=>t==="weight"?r.d===v:String(r.path[r.path.length-1])===v));
+  });
+  return {collect,corrected,commit};
+})();
+
+/* v1.8 · 发育图谱。孕周只在本地计算，所有联网请求与个人档案无关。 */
+(()=>{
+ const stages=[
+ [0,"孕周的起点","按末次月经第一天起算。最初两周通常还没有受精，暂时没有胚胎形态可看。"],
+ [2,"从一个细胞开始","受精后，细胞一边分裂，一边向子宫移动。囊胚的内层细胞将发育成胚胎。"],
+ [4,"着床与分化","囊胚在子宫内膜着床后，细胞开始分工。脑、脊髓和心脏的早期结构逐渐出现。"],
+ [6,"小小的肢芽","脑部快速发育，眼和耳的轮廓开始形成。身体两侧的小芽将长成手臂和腿。"],
+ [8,"手脚初具轮廓","四肢逐渐伸长，手脚像小桨。再过一段时间，肘关节和脚趾会更容易分辨。"],
+ [10,"面部渐渐清晰","外耳慢慢成形，眼睑开始闭合。主要器官已经有了雏形，接下来还要继续发育。"],
+ [12,"小手会握拳了","这时头部所占的比例仍很大，四肢细长。手指和脚趾逐渐长出指甲，手可以握成小拳头。"],
+ [15,"伸展与吸吮","骨骼逐渐变硬，肌肉继续发育。宝宝能伸展四肢，嘴巴也能做出吸吮动作。"],
+ [17,"四肢更灵活","皮肤仍然很薄，头部开始长出细软的胎毛。四肢已经能活动，妈妈未必马上就能察觉。"],
+ [19,"听觉与吞咽","听觉逐渐发展，宝宝能吞咽羊水。最初感到的胎动可能像小气泡，或像轻轻拂过腹部。"],
+ [21,"皮肤多了一层保护","细软的胎毛和柔滑的胎脂覆盖皮肤。眉毛和睫毛更清楚了，手指末端也能看到指甲。"],
+ [23,"骨髓参与造血","骨髓开始制造血细胞。肺内细小的气道继续发育，皮下也开始储存脂肪。"],
+ [26,"对声音有反应","眉毛和睫毛已经很明显。突然的声音可能引起一阵活动，肺内用于气体交换的结构仍在发育。"],
+ [27,"眼睛能睁开了","大脑快速生长，眼睑可以开合。肺逐渐产生表面活性物质，为出生后呼吸做准备。"],
+ [31,"练习呼吸动作","宝宝能做出有节律的呼吸运动。身体开始储存更多钙和铁，骨骼已经成形，仍然柔软。"],
+ [34,"脸颊渐渐圆润","皮下脂肪继续增加，皮肤的褶皱慢慢减少。睡眠和清醒也逐渐有了自己的节奏。"],
+ [36,"临近分娩","身体继续增重，胎脂保护着皮肤。临近分娩仍应感到胎动，图中的朝向仅为一种可能的姿势。"],
+ [38,"出生前的变化","大部分胎毛已经脱落，肩背还可能留有少量。指甲有时会超过指尖，头发的多少因人而异。"],
+ [40,"来到预产期前后","预产期是估算日期。宝宝的姿势、大小和出生时间存在个体差异，接下来的监测请按产科安排。"]
+ ];
+ const drawings=[4,8,12,16,20,24,32,36,39];
+ const scans=[[12,"scan12","二维超声","Angela","Scan12weeks.jpg"],[20,"us20","三维超声","Staecker","3dultrasound_20_weeks.jpg"],[29,"us29","三维超声","Kickstart70","3dultrasound.png"]];
+ const refs={
+  ow:["美国卫生与公众服务部女性健康办公室 · 孕期阶段","https://womenshealth.gov/pregnancy/youre-pregnant-now-what/stages-pregnancy"],
+  med:["美国国家医学图书馆 · MedlinePlus 胎儿发育","https://medlineplus.gov/ency/article/002398.htm"],
+  move:["英国 NHS · 胎动","https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/"],
+  scan:["英国 NHS · 孕中期超声","https://www.nhs.uk/pregnancy/your-pregnancy-care/20-week-scan/"]
+ };
+ const anchor=(name,url)=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(name)} ↗</a>`;
+ const source=k=>anchor(...refs[k]);
+ const commons=(name,file)=>anchor(name,"https://commons.wikimedia.org/wiki/File:"+encodeURIComponent(file));
+ const guide=w=>{const url="https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/";
+   return w<4?anchor("NHS 逐周指南",url):anchor("NHS 孕 "+w+" 周指南",url+(w<13?"1st":w<28?"2nd":"3rd")+"-trimester/week-"+w+"/")};
+ const box=$("growth"),body=$("growthBody"),actual=()=>gest(bjToday()),bound=w=>Math.min(41,Math.max(0,w));
+ const closest=(w,arr)=>arr.reduce((a,b)=>Math.abs(b-w)<Math.abs(a-w)?b:a);
+ const part=w=>stages.filter(x=>x[0]<=w).pop();
+ let week=bound(actual().w),photo=false,openMore=false,feed=null,controller,stamp=todayKey();
+ function header(){
+   const g=actual();
+   $("growthToday").textContent=`孕 ${g.w} 周 + ${g.d} 天 · ${g.w>41?"查看全程":part(bound(g.w))[1]}`;
+   $("growthCover").innerHTML=g.w<4?'<span class="ga-seed">◌</span>':`<img src="./atlas/ow${closest(g.w,drawings)}.png" alt="">`;
+ }
+ function figure(url,label){
+   return `<button class="ga-photo" data-zoom aria-label="放大查看，${esc(label)}"><img alt="${esc(label)}" src="${esc(url)}"><span aria-hidden="true">⤢</span></button>`;
+ }
+ function showImage(){
+   const n=closest(week,drawings),s=scans.find(a=>a[0]===closest(week,scans.map(x=>x[0]))),early=week<4;
+   const label=photo?s[0]+" 周 · "+s[2]:n+" 周 · 医学插图";
+   const src=photo?s[1]:"ow"+n;
+   const sourceText=photo?commons(s[3]+" · 公有领域",s[4]):anchor("OWH · 原图署名见图内",refs.ow[1]);
+   $("gaView").innerHTML=early?`<div class="ga-early">${week<2?"孕周起算　→　排卵":"受精　→　卵裂　→　囊胚"}<small>从孕 4 周起可查看阶段插图</small></div>`:
+    `<div class="ga-switch">${["医学插图","真实超声"].map((l,i)=>`<button data-photo="${i}" aria-pressed="${photo===!!i}">${l}</button>`).join("")}</div>
+    ${figure("./atlas/"+src+".png",label)}
+    <div class="ga-caption"><strong>${label}</strong>${sourceText}</div>
+    <div class="ga-thumbs">${(photo?scans.map(x=>x[0]):drawings).map(w=>`<button data-week="${w}" aria-pressed="${w===(photo?s[0]:n)}">${w} 周</button>`).join("")}</div>`;
+   const b=$("gaView").querySelector(".ga-thumbs [aria-pressed=true]");
+   if(b)b.parentNode.scrollLeft=b.offsetLeft-b.parentNode.clientWidth/2+b.clientWidth/2;
+ }
+ function draw(){
+   const g=actual(),current=g.w===week,[,ttl,desc]=part(week);
+   body.innerHTML=`<div class="ga-nav"><button data-week="${week-1}" ${week===0?"disabled":""} aria-label="上一周">‹</button>
+    <div aria-live="polite"><b>${week} 周${current?" + "+g.d+" 天":""}</b><small>${current?"当前孕周":"浏览中"}</small></div>
+    <button data-week="${week+1}" ${week===41?"disabled":""} aria-label="下一周">›</button></div>
+    <div class="ga-track"><input type="range" min="0" max="41" value="${week}" aria-label="浏览孕周" id="gaRange"><div><span>0 周</span><span>14 周</span><span>28 周</span><span>41 周</span></div></div>
+    <div id="gaView"></div>
+    <section class="ga-copy"><b>${ttl}</b><p>${desc}</p></section>
+    <p class="ga-fine">图示按相近阶段匹配，标注的是图片本身的孕周。超声来自公开案例，仅供科普，个人情况以产检为准。</p>
+    <div class="ga-actions"><button data-now>${g.w>41?"回到末周":"回到本周"}</button><button data-more aria-expanded="${openMore}">${openMore?"收起更多":"查看更多"} <span>· 联网</span></button></div>
+    <div id="gaExtra" aria-live="polite"></div>
+    <details id="gaRoute"><summary>完整发育路线 · 0–41 周</summary>${stages.map(([w,l],i)=>`<button data-week="${w}" aria-current="${part(week)[0]===w}"><span>${w}–${(stages[i+1]?.[0]||42)-1} 周</span>${l}</button>`).join("")}</details>
+    <details><summary>科普和图像来源</summary>${Object.keys(refs).map(k=>source(k)).join("")}${guide(week)}<p>插图来自 OWH《Stages of pregnancy》，保留原署名。超声图片来自 Wikimedia Commons，点图下署名可查看出处和许可。</p></details>`;
+   showImage();
+   $("gaRange").oninput=e=>{body.querySelector(".ga-nav b").textContent=e.target.value+" 周";body.querySelector(".ga-nav small").textContent="松开查看"};
+   $("gaRange").onchange=e=>go(+e.target.value);
+   if(openMore)renderMore();
+ }
+ function go(n){week=bound(n);draw()}
+ function articleHTML(){
+   if(!feed)return "";
+   const list=feed.stories.slice().sort((a,b)=>Math.abs(a[0]-week)-Math.abs(b[0]-week));
+   return list.map(([,q,a,k],i)=>`<details ${i===0?"open":""}><summary>${esc(q)}</summary><p>${esc(a)}</p>${source(k)}</details>`).join("");
+ }
+ function renderMore(){
+   const el=$("gaExtra");if(!el||!openMore)return;
+   el.innerHTML=`<div class="ga-online"><b>更多超声与科普</b><button class="link" data-reload>刷新</button></div>
+    <div class="ga-fine">${feed?"左右滑动看更多切面 · 点图片可放大":"正在读取图集和专题…"}</div><div id="gaOnline"></div>
+    <div class="ga-guides">${guide(week)}${source("med")}</div>${articleHTML()}<details><summary>在线词条 · 胎盘、脐带和羊水</summary><p>来自中文维基百科，仅供了解术语。点下方词语读取在线摘要。</p><div class="ga-terms">${["胎盘","脐带","羊水"].map(t=>`<button data-term="${t}">${t}</button>`).join("")}</div><div id="gaDefinition"></div></details>`;
+   if(!feed)return;
+   const sorted=feed.images.slice().sort((a,b)=>Math.abs(a[0]-week)-Math.abs(b[0]-week));
+   $("gaOnline").innerHTML=sorted.map(([n,name,desc,path,author,lic,backup])=>{
+     const file=path.split("/").pop(),url=n===30?`https://thumb.wikimedia.org/wikipedia/commons/thumb/${path}/500px-${file}.jpg`:"https://upload.wikimedia.org/wikipedia/commons/"+path;
+     return `<figure><button class="ga-photo" data-zoom aria-label="放大${esc(name)}"><img referrerpolicy="no-referrer" loading="lazy" data-remote="${esc(url)}" data-backup="${esc(backup||"")}" alt="${esc(name)}"><span>⤢</span></button>
+      <figcaption><b>${esc(name)}</b><p>${esc(desc)}</p>${commons(author,file)} · ${lic.startsWith("CC")?anchor(lic,"https://creativecommons.org/licenses/by-sa/"+(n===30?"3.0":"2.5")+"/"):esc(lic)}</figcaption></figure>`;
+   }).join("");
+   for(const im of el.querySelectorAll("[data-remote]")){
+     const fallback=()=>{if(im.dataset.backup){const f=im.dataset.backup;im.dataset.backup="";im.src="./atlas/"+f}
+       else{const msg=document.createElement("small");msg.textContent="图片暂不可用，可点下方出处查看。";im.parentNode.replaceWith(msg)}};
+     im.onerror=fallback;im.src=im.dataset.remote;
+     setTimeout(()=>{if(im.isConnected&&!im.complete&&im.dataset.backup)fallback()},5000);
+   }
+ }
+ async function loadMore(){
+   controller?.abort();const ctrl=controller=new AbortController();
+   const timeout=setTimeout(()=>ctrl.abort(),9500);
+   const message=$("gaExtra").querySelector(".ga-fine");message.textContent="正在更新图集与科普…";
+   try{
+     const res=await fetch("./atlas/reading.json",{cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer",signal:ctrl.signal});
+     if(!res.ok)throw Error();const data=await res.json();
+     if(!Array.isArray(data.images)||!Array.isArray(data.stories)||!data.images.length||!data.stories.length)throw Error();
+     if(ctrl!==controller)return;
+     feed=data;renderMore();
+   }catch(e){if(openMore&&ctrl===controller){const line=$("gaExtra")?.querySelector(".ga-fine");if(line)line.textContent=feed?"刷新未成功，保留上次内容。":"未能连接图集，请联网后点刷新。内置图示仍可浏览。"}}
+   finally{clearTimeout(timeout)}
+ }
+
+ let definitionRequest;
+ async function term(word){
+   const out=$("gaDefinition");definitionRequest?.abort();
+   const ctrl=definitionRequest=new AbortController(),timer=setTimeout(()=>ctrl.abort(),9000);
+   const page="https://zh.wikipedia.org/wiki/"+encodeURIComponent(word);
+   out.textContent="正在读取…";
+   try{
+     const params=new URLSearchParams({action:"query",format:"json",formatversion:"2",origin:"*",prop:"extracts",exintro:"1",explaintext:"1",exchars:"260",redirects:"1",variant:"zh-cn",titles:word});
+     const response=await fetch("https://zh.wikipedia.org/w/api.php?"+params,{signal:ctrl.signal,credentials:"omit",referrerPolicy:"no-referrer",cache:"no-store"});
+     const q=(await response.json()).query?.pages?.[0];if(!response.ok||!q?.extract)throw Error();
+     if(ctrl!==definitionRequest)return;
+     out.innerHTML=`<p>${esc(q.extract.slice(0,400))}</p>${anchor("《"+word+"》条目贡献者 · 查看原文",page)}${anchor("CC BY-SA 4.0 · 在线节选","https://creativecommons.org/licenses/by-sa/4.0/")}`;
+   }catch{if(ctrl===definitionRequest)out.innerHTML="暂时读不到在线词条。"+anchor("查看原文",page)}
+   finally{clearTimeout(timer)}
+ }
+ body.addEventListener("click",e=>{
+   const topic=e.target.closest("[data-term]");if(topic){term(topic.dataset.term);return}
+
+   const b=e.target.closest("button");if(!b)return;
+   if(b.hasAttribute("data-zoom")){
+     const im=b.querySelector("img");if(!im.naturalWidth)return;
+     const view=$("imgView"),full=view.querySelector("img");full.referrerPolicy="no-referrer";full.alt=im.alt;full.src=im.src;
+     view.classList.add("ga-full");view.hidden=false;
+     view.addEventListener("click",()=>{view.classList.remove("ga-full");full.alt="附件大图"},{once:true});return;
+   }
+   if(b.hasAttribute("data-photo")){photo=!!+b.dataset.photo;showImage();return}
+   if(b.hasAttribute("data-week")||b.hasAttribute("data-now")){
+     const jump=b.closest("#gaRoute")||b.hasAttribute("data-now");
+     go(b.hasAttribute("data-now")?actual().w:+b.dataset.week);if(jump)box.scrollIntoView({block:"start"});return;
+   }
+   if(b.hasAttribute("data-reload"))loadMore();
+   if(b.hasAttribute("data-more")){
+     openMore=!openMore;b.setAttribute("aria-expanded",String(openMore));b.firstChild.textContent=openMore?"收起更多 ":"查看更多 ";
+     if(openMore){renderMore();loadMore();b.scrollIntoView({block:"start"})}
+     else{definitionRequest?.abort();controller?.abort();$("gaExtra").replaceChildren()}
+   }
+ });
+ box.ontoggle=()=>{if(box.open){header();week=bound(actual().w);photo=false;draw();requestAnimationFrame(()=>{if(box.open&&curView==="care")box.scrollIntoView({block:"start"})})}
+   else{openMore=false;definitionRequest?.abort();controller?.abort();body.replaceChildren()}};
+ function sync(){if(stamp===todayKey())return;stamp=todayKey();header();if(box.open)go(actual().w)}
+ header();document.addEventListener("visibilitychange",sync);setInterval(sync,60000);
+})();
+
 </script>
 <script>journalPrivacy.open();</script>
 </body>
