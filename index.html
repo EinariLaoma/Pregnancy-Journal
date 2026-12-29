@@ -175,7 +175,7 @@ img,svg{max-width:100%}
 :root[data-mode="lg"][data-side="off"] #sidebar{width:62px}
 .sd-item{display:flex;align-items:center;gap:9px;width:100%;text-align:left;padding:8px 12px;
   color:var(--ink2);font-size:calc(13px*var(--tf,1));border-radius:0 999px 999px 0;margin-right:10px}
-.sd-item:hover{background:var(--surface-t)}
+:where([data-pj-mouse]) .sd-item:hover{background:var(--surface-t)}
 .sd-item[aria-current="true"]{background:var(--pink-s);color:var(--ink);font-weight:700}
 .sd-no{flex:none;width:30px;font-size:calc(11.5px*var(--tf,1));color:var(--ink3);font-weight:700}
 .sd-item[aria-current="true"] .sd-no{color:var(--pink)}
@@ -196,7 +196,8 @@ img,svg{max-width:100%}
 .pop button{display:flex;align-items:center;gap:9px;width:100%;text-align:left;padding:11px 15px;
   font-size:calc(13.5px*var(--tf,1));border-bottom:1px solid var(--line)}
 .pop button:last-child{border-bottom:0}
-.pop button:hover,.pop button.on{background:var(--pink-s)}
+:where([data-pj-mouse]) .pop button:hover{background:var(--pink-s)}
+.pop button.on{background:var(--pink-s)}
 .pop .pno{flex:none;width:30px;font-size:calc(11.5px*var(--tf,1));color:var(--ink3);font-weight:700}
 #scrim{position:fixed;inset:0;z-index:70;background:rgba(60,35,70,.22)}
 :root[data-mode="sm"] #tocPop{left:12px;right:12px;bottom:calc(var(--bar) + var(--sab) + 8px)}
@@ -293,7 +294,7 @@ section{scroll-margin-top:80px;padding-top:10px}
 .rec{background:var(--surface-t);border:1px solid var(--line);border-radius:var(--r);
   box-shadow:var(--shadow);overflow:hidden}
 .rec-h{display:flex;gap:11px;align-items:center;padding:12px 14px;width:100%;text-align:left}
-.rec-h:hover{background:var(--surface)}
+:where([data-pj-mouse]) .rec-h:hover{background:var(--surface)}
 .rec-ico{flex:none;width:38px;height:38px;border-radius:12px;background:var(--mint-s);display:grid;place-items:center}
 .rec-ico svg{width:21px;height:21px}
 .rec-n{font-size:calc(14.5px*var(--tf,1));font-weight:700}
@@ -504,7 +505,7 @@ input[type=password],input[type=url],input[type=search]{width:100%;background:va
   border-bottom:1px solid var(--line)}
 .ap-av{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;
   background:var(--avg);box-shadow:0 3px 10px var(--glow);transition:transform .15s}
-.ap-av:active{transform:scale(.9)}
+:where([data-pj-mouse]) .ap-av:active,.ap-av.pj-tap{transform:scale(.9)}
 .ap-av svg{width:32px;height:32px}
 .ap-av.back{background:var(--surface-t);border:1px solid var(--line2);box-shadow:none;color:var(--ink)}
 .ap-av.back svg{width:20px;height:20px}
@@ -528,7 +529,7 @@ input[type=password],input[type=url],input[type=search]{width:100%;background:va
 .tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:56px;font-size:calc(10.5px*var(--tf,1));font-weight:600;color:var(--ink3)}
 .tab-ic{width:46px;height:29px;border-radius:999px;display:grid;place-items:center;transition:background .2s,transform .15s}
 .tab svg{width:22px;height:22px}
-.tab:active .tab-ic{transform:scale(.88)}
+:where([data-pj-mouse]) .tab:active .tab-ic,.tab.pj-tap .tab-ic{transform:scale(.88)}
 .tab[aria-current="true"]{color:var(--pink)}
 .tab[aria-current="true"] .tab-ic{background:var(--pink-s)}
 .tab-ai .tab-ic,.tab-ai[aria-current="true"] .tab-ic{width:56px;height:56px;margin-top:-26px;border-radius:50%;
@@ -572,7 +573,7 @@ input[type=password],input[type=url],input[type=search]{width:100%;background:va
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px!important}
 .tile{display:flex;flex-direction:column;gap:6px;text-align:left;background:var(--surface-t);border:1px solid var(--line);border-radius:var(--r);
   padding:11px 12px;box-shadow:var(--shadow);min-width:0;transition:transform .12s}
-.tile:active{transform:scale(.97)}
+:where([data-pj-mouse]) .tile:active,.tile.pj-tap{transform:scale(.97)}
 .ti-h{display:flex;align-items:center;gap:6px;font-size:calc(12px*var(--tf,1));font-weight:700;color:var(--ink2)}
 .ti-h .ic{width:24px;height:24px;border-radius:8px;display:grid;place-items:center}
 .ti-h svg{width:15px;height:15px}
@@ -597,7 +598,7 @@ input[type=password],input[type=url],input[type=search]{width:100%;background:va
 #moreMenu{position:fixed;z-index:82;right:12px;top:calc(var(--sat) + 60px);width:226px;background:var(--surface);border:1px solid var(--line2);
   border-radius:16px;box-shadow:var(--shadow-l);padding:5px}
 #moreMenu button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 11px;border-radius:11px;font-size:calc(13.5px*var(--tf,1))}
-#moreMenu button:active,#moreMenu button:hover{background:var(--pink-s)}
+:where([data-pj-mouse]) #moreMenu button:active,:where([data-pj-mouse]) #moreMenu button:hover,#moreMenu button.pj-tap{background:var(--pink-s)}
 #moreMenu svg{width:18px;height:18px;color:var(--ink2);flex:none}
 #moreMenu .mm-r{margin-left:auto;font-size:calc(12px*var(--tf,1));color:var(--ink3)}
 #moreMenu hr{border:0;border-top:1px solid var(--line);margin:4px 8px}
@@ -901,8 +902,8 @@ input,textarea,select{font-size:max(16px,calc(16px*var(--tf,1)))!important}
 .ti-v,.hero2 .h2-wk,.h2-cd b,.stat b,.me-stat b,[data-tk]{font-family:var(--num);font-variant-numeric:tabular-nums}
 /* 按压弹性反馈 */
 .btn,.chip,.tile,.tab-ic,.segf button,.seg button,.th-card,.act-item,.tip-r,.hero2{transition:transform .32s var(--spring),background-color .2s,box-shadow .2s,color .2s}
-.btn:active,.chip:active{transform:scale(.93)}
-.tile:active,.hero2:active,.th-card:active{transform:scale(.975)}
+:where([data-pj-mouse]) .btn:active,:where([data-pj-mouse]) .chip:active,.btn.pj-tap,.chip.pj-tap{transform:scale(.93)}
+:where([data-pj-mouse]) .tile:active,:where([data-pj-mouse]) .hero2:active,:where([data-pj-mouse]) .th-card:active,.tile.pj-tap,.hero2.pj-tap,.th-card.pj-tap{transform:scale(.975)}
 .btn:not(.ghost){box-shadow:0 6px 16px -6px var(--glow),inset 0 1px 0 rgba(255,255,255,.28)}
 .segf{border-radius:16px;padding:4px;box-shadow:var(--hl),var(--shadow)}
 .segf button{border-radius:12px}
@@ -1073,7 +1074,7 @@ input,textarea,select{font-size:max(16px,calc(16px*var(--tf,1)))!important}
 .ce-sug{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -4px;padding:6px 4px 6px;scroll-padding:0 4px;scroll-snap-type:x mandatory}
 .ce-sug::-webkit-scrollbar{display:none}
 .ce-sug button{flex:none;scroll-snap-align:start;text-align:left;min-width:148px;padding:11px 14px;border-radius:18px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--hl);transition:transform .3s var(--spring),background .2s}
-.ce-sug button:active{transform:scale(.96);background:var(--sunken)}
+:where([data-pj-mouse]) .ce-sug button:active,.ce-sug button.pj-tap{transform:scale(.96);background:var(--sunken)}
 .ce-sug b{display:block;font-size:calc(14px*var(--tf,1));font-weight:700;color:var(--ink)}
 .ce-sug span{display:block;font-size:calc(12.5px*var(--tf,1));color:var(--ink3);margin-top:1px}
 /* 消息：用户灰色气泡，小冰不加框（正文直接铺开） */
@@ -1091,7 +1092,7 @@ input,textarea,select{font-size:max(16px,calc(16px*var(--tf,1)))!important}
 #vAi .msg.err{border-radius:16px;padding:11px 14px;background:var(--coral-s)}
 #vAi .mt{gap:4px;margin-top:6px;padding-left:0}
 #vAi .mt button{width:32px;height:30px;border-radius:9px;display:grid;place-items:center;color:var(--ink3)}
-#vAi .mt button:active{background:var(--sunken)}
+:where([data-pj-mouse]) #vAi .mt button:active,#vAi .mt button.pj-tap{background:var(--sunken)}
 #vAi .mt button svg{width:17px;height:17px}
 #vAi .mt .mt-mem{align-self:center;font-size:calc(11.5px*var(--tf,1));color:var(--ink3);margin-left:4px}
 #vAi .mt.r{margin-top:-8px}
@@ -1112,7 +1113,7 @@ input,textarea,select{font-size:max(16px,calc(16px*var(--tf,1)))!important}
 .ai-tip{flex:1;font-size:calc(12px*var(--tf,1));color:var(--ink3)}
 #vAi .ai-send{width:34px;height:34px;background:var(--line2);color:var(--surface);transition:background .2s,transform .3s var(--spring)}
 #vAi .ai-send.ready{background:var(--ink);color:var(--bg)}
-#vAi .ai-send:active{transform:scale(.9)}
+:where([data-pj-mouse]) #vAi .ai-send:active,#vAi .ai-send.pj-tap{transform:scale(.9)}
 #vAi .ai-send svg{width:18px;height:18px}
 
 /* ═════════════ v1.6.0 精修层 ═════════════ */
@@ -1123,7 +1124,7 @@ input,textarea,select{font-size:max(16px,calc(16px*var(--tf,1)))!important}
 #tabbar .tab{position:relative;z-index:1}
 #tabbar .tab:not(.tab-ai)[aria-current="true"] .tab-ic{background:transparent}
 .tab .tab-ic{transition:transform .35s var(--spring)}
-.tab:active .tab-ic{transform:scale(.86)}
+:where([data-pj-mouse]) .tab:active .tab-ic,.tab.pj-tap .tab-ic{transform:scale(.86)}
 /* 侧边栏：苹果「设置」式分组列表 */
 #drawer{background:var(--bg)}
 .dr-head{border-bottom:0;padding-bottom:10px}
@@ -1243,7 +1244,7 @@ details.dr-sec>.dr-body{padding:12px 14px 14px}
 .rm-ck{width:32px;height:32px;border-radius:50%;border:2px solid var(--line2);display:grid;place-items:center;color:transparent;transition:all .3s var(--spring);margin-top:-2px}
 .rm-ck svg{width:16px;height:16px}
 .rm-ck[aria-pressed="true"]{background:var(--c);border-color:var(--c);color:#fff;transform:scale(1.05)}
-.rm-ck:active{transform:scale(.88)}
+:where([data-pj-mouse]) .rm-ck:active,.rm-ck.pj-tap{transform:scale(.88)}
 .rm-x{font-size:12px;font-weight:700;color:var(--coral);padding:5px 8px;border-radius:8px;background:var(--coral-s)}
 .rm-row.done .rm-b b,.rm-row.done .rm-t{color:var(--ink3);text-decoration:line-through;text-decoration-color:var(--line2)}
 .rm-row.done .rm-dot{background:var(--c)}
@@ -1451,8 +1452,8 @@ button[data-history].je-all{min-height:44px;width:100%;margin-top:12px;border-ra
 :root[data-ui="garden"] :is(button,summary,a){touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 :root[data-ui="garden"] button{transition:transform .26s var(--spring),background-color .18s,box-shadow .18s,color .18s}
 :root[data-ui="garden"] :is(button,summary,a,input,select,textarea):focus-visible{outline:3px solid var(--action);outline-offset:2px}
-:root[data-ui="garden"] button:not(:disabled):active{transform:scale(.97);transition-duration:75ms}
-:root[data-ui="garden"] :is(.chip,.btn,.metric-add,.ap-icon,.ap-btn,.tab,.link):not(:disabled):active{transform:scale(.925)}
+:root:where([data-pj-mouse])[data-ui="garden"] button:not(:disabled):active,:root[data-ui="garden"] button:not(:disabled).pj-tap{transform:scale(.97);transition-duration:75ms}
+:root:where([data-pj-mouse])[data-ui="garden"] :is(.chip,.btn,.metric-add,.ap-icon,.ap-btn,.tab,.link):not(:disabled):active,:root[data-ui="garden"] :is(.chip,.btn,.metric-add,.ap-icon,.ap-btn,.tab,.link):not(:disabled).pj-tap{transform:scale(.925)}
 :root[data-ui="garden"] .btn{border-radius:15px;min-height:42px;font-size:calc(14px * var(--tf,1));font-weight:700}
 :root[data-ui="garden"] .btn:not(.ghost){background:var(--action);color:var(--on-acc);box-shadow:0 3px 7px -4px var(--action)}
 :root[data-ui="garden"] .btn.ghost{background:var(--panel);color:var(--action);border-color:var(--line2)}
@@ -1523,7 +1524,7 @@ button[data-history].je-all{min-height:44px;width:100%;margin-top:12px;border-ra
 :root[data-ui="garden"] #tiles{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row;gap:10px}
 :root[data-ui="garden"] .metric{position:relative;min-width:0;display:flex;isolation:isolate}
 :root[data-ui="garden"] .metric .tile{padding:12px 14px;gap:6px;min-width:0;width:100%;background:none;box-shadow:none;border:none;align-items:stretch;border-radius:inherit}
-:root[data-ui="garden"] .metric .tile:active{background:var(--sunken)}
+:root:where([data-pj-mouse])[data-ui="garden"] .metric .tile:active,:root[data-ui="garden"] .metric .tile.pj-tap{background:var(--sunken)}
 :root[data-ui="garden"] .metric :is(.ti-v,.ti-s){max-width:100%}
 :root[data-ui="garden"] .metric .ti-s{line-height:1.55}
 :root[data-ui="garden"] .metric .ti-h{height:25px;gap:6px;padding-right:27px}
@@ -3127,9 +3128,10 @@ window._day=fmtYMD(bjToday());
    App 外壳 v1.0.1：分页视图 / 今日概览与记录 / 小冰 / 小冰推荐菜 / 我的统计 / PWA
    发布新版本：改 APP_VERSION + CHANGELOG 顶部加一行 + sw.js 的 VERSION 改成同一个号
    ══════════════════════════════════════════════════════════ */
-const APP_VERSION="1.9.0";
+const APP_VERSION="1.9.1";
 $("editGest").onclick=()=>journalPrivacy.open(true);
 const CHANGELOG=[
+  ["1.9.1","2026-12-29","滑动浏览时不再触发按压变色或缩放，轻点松手后才反馈。"],
   ["1.9.0","2026-12-29","水彩插画与图表。点图表查记录，点＋记一笔。右上角「…」可切回经典版。"],
   ["1.8.0","2026-12-27","支持修改历史记录。「护航」新增宝宝发育路线、医学插图和真实超声，点查看更多可联网阅读。"],
   ["1.7.1","2026-12-17","档案改为本机设置。可在头像菜单调整孕周日期，在小冰的记忆中管理资料分享。"],
@@ -4687,7 +4689,7 @@ document.addEventListener("focusout",()=>setTimeout(()=>{if(!isEditable(document
 if(window.visualViewport){visualViewport.addEventListener("resize",vvSync);visualViewport.addEventListener("scroll",vvSync)}
 addEventListener("scroll",()=>{if(root.classList.contains("typing")&&curView==="ai")aiKbLayout()},{passive:true});
 /* iPhone 点输入框以外的地方不会自动收键盘：这里帮她收起（聊天输入栏内的发送/附件按钮除外，方便连续发） */
-document.addEventListener("touchstart",e=>{
+document.addEventListener("click",e=>{
   const a=document.activeElement;
   if(!root.classList.contains("typing")||!isEditable(a))return;
   const t=e.target;if(isEditable(t)||(t.closest&&t.closest(".ai-input,.key-row,.tb-add,.pl-form")))return;
@@ -5554,6 +5556,50 @@ const journalEdits=(()=>{
 })();
 
 </script>
-<script>journalPrivacy.open();</script>
+<script>
+/* Touch feedback follows the native click, never the initial contact.
+   Pointer events only disqualify drags. Leave scrolling and gesture controls native. */
+(()=>{
+  const control="button,summary,a[href],[role=button],.rm-ck,.rec-h,.sd-item";
+  const capture={capture:true,passive:true};
+  let touch=null,lit=null,timer;
+  function clear(){
+    clearTimeout(timer);
+    if(lit)lit.classList.remove("pj-tap");
+    lit=null;
+  }
+  function track(e){
+    if(!touch||touch.id!==e.pointerId)return;
+    if(Math.hypot(e.clientX-touch.x,e.clientY-touch.y)>8)touch.drag=true;
+  }
+  window.addEventListener("pointerdown",e=>{
+    clear();
+    if(!e.isPrimary){if(touch)touch.drag=true;return}
+    const mouse=e.pointerType==="mouse";
+    document.documentElement.toggleAttribute("data-pj-mouse",mouse);
+    touch=mouse?null:{id:e.pointerId,x:e.clientX,y:e.clientY,el:e.target.closest(control),drag:false};
+  },capture);
+  window.addEventListener("pointermove",e=>{
+    if(e.pointerType==="mouse"&&!touch)document.documentElement.toggleAttribute("data-pj-mouse",true);
+    else track(e);
+  },capture);
+  window.addEventListener("pointerup",track,capture);
+  window.addEventListener("pointercancel",e=>{
+    if(touch?.id===e.pointerId)touch.drag=true;
+  },capture);
+  window.addEventListener("click",e=>{
+    if(!e.detail||e.pointerType==="mouse")return;
+    const el=e.target.closest(control),start=touch;
+    touch=null;
+    if(!el||el.matches(":disabled"))return;
+    if(start?.drag&&start.el===el){
+      e.preventDefault();e.stopImmediatePropagation();return;
+    }
+    if(!start&&!e.pointerType&&!matchMedia("(pointer:coarse)").matches)return;
+    clear();lit=el;lit.classList.add("pj-tap");
+    timer=setTimeout(clear,110);
+  },true);
+})();
+journalPrivacy.open();</script>
 </body>
 </html>
