@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-pj-start>
+<html lang="zh-CN" data-pj-start data-ui="garden">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#FFF6FA">
-<script>/* 首帧前套用主题（与 applyTheme 同逻辑） */(function(){try{var r=document.documentElement,t=JSON.parse(localStorage.getItem("pk2theme")||"null")||{},m=t.mode||"auto",d=m==="night"||(m==="auto"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);r.setAttribute("data-theme",d?"dark":"light");r.setAttribute("data-pal",d?(t.night||"candyN"):(t.day||"candy"));var B={"candy": "#FFF6FA", "mint": "#F2FAF7", "peach": "#FFF7F0", "sky": "#F4F8FD", "lilac": "#F9F6FF", "oat": "#FAF6F0", "candyN": "#1A1420", "star": "#0E1424", "amber": "#16110D", "forest": "#0D1613", "oled": "#000000"},c=B[r.getAttribute("data-pal")]||(d?"#1A1420":"#FFF6FA"),mt=document.querySelector('meta[name="theme-color"]');if(mt)mt.setAttribute("content",c)}catch(e){}})()</script>
+<script>/* 首帧前套用主题（与 applyTheme 同逻辑） */(function(){try{var r=document.documentElement;r.dataset.ui=localStorage.getItem("pj-interface")==="classic"?"classic":"garden";var t=JSON.parse(localStorage.getItem("pk2theme")||"null")||{},m=t.mode||"auto",d=m==="night"||(m==="auto"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);r.setAttribute("data-theme",d?"dark":"light");r.setAttribute("data-pal",d?(t.night||(r.dataset.ui==="garden"?"forest":"candyN")):(t.day||(r.dataset.ui==="garden"?"mint":"candy")));var B={"candy": "#FFF6FA", "mint": "#F2FAF7", "peach": "#FFF7F0", "sky": "#F4F8FD", "lilac": "#F9F6FF", "oat": "#FAF6F0", "candyN": "#1A1420", "star": "#0E1424", "amber": "#16110D", "forest": "#0D1613", "oled": "#000000"},c=B[r.getAttribute("data-pal")]||(d?"#1A1420":"#FFF6FA"),mt=document.querySelector('meta[name="theme-color"]');if(mt)mt.setAttribute("content",c)}catch(e){}})()</script>
 <meta name="description" content="孕期日记：孕周时钟、产检时间轴、生活记录与离线食谱。">
 <meta name="referrer" content="no-referrer">
 <title>孕期日记</title>
@@ -1428,6 +1428,250 @@ button[data-history].je-all{min-height:44px;width:100%;margin-top:12px;border-ra
 #jeForm .lg-save{color:#421f33}
 #logSheet .lg-h button{color:var(--ink2)}
 .ga-photo:focus-visible,#growth button:focus-visible{outline:3px solid var(--pink);outline-offset:-3px}
+</style>
+<style id="watercolor-ui">
+/* v1.9 · 水彩。所有视觉覆盖均限定在新版界面内。 */
+:root[data-ui="garden"]{
+ --action:color-mix(in srgb,var(--pink) 58%,var(--ink));
+ --muted:color-mix(in srgb,var(--ink) 68%,var(--surface));
+ --panel:color-mix(in srgb,var(--surface) 94%,var(--bg));
+ --frost:color-mix(in srgb,var(--surface) 84%,transparent);
+ --shade:0 3px 13px -7px rgb(24 60 54 / .12);
+ --chart:#287abf; --r:20px;--r-sm:14px;--r-xs:11px;
+ --spring:cubic-bezier(.22,1.34,.45,1);--num:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;
+}
+:root[data-ui="garden"][data-theme=light]{--ink3:var(--muted)}
+:root[data-ui="garden"][data-pal=mint]{--ink:#183c35;--ink2:#3e625a;--pink:#137765;--pink-s:#d7f3e9;--bg:#f4f9f6;--mint:#178371;--lav:#766fb7;--sky:#277ab4;--butter:#bb761c;--action:#086854;--line:#dcebe5;--sunken:#eef5f2}
+:root[data-ui="garden"][data-theme=dark]{--chart:#88c6ff;--shade:none;--action:var(--pink);--on-acc:#12221e}
+:root[data-ui="garden"] body{background:radial-gradient(ellipse 90% 340px at 80% 0,var(--pink-s),transparent 94%),var(--bg);background-attachment:fixed}
+:root[data-ui="garden"] #stickers{display:none}
+:root[data-ui="garden"] #app{padding-bottom:calc(100px + var(--sab))!important}
+:root[data-ui="garden"] :is(.card,.metric){background:var(--panel);border:1px solid var(--line);box-shadow:var(--shade);-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:var(--r)}
+:root[data-ui="garden"] :is(.link,.je-all,.ce-set,.row-h .link){color:var(--action)}
+:root[data-ui="garden"] :is(button,summary,a){touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:root[data-ui="garden"] button{transition:transform .26s var(--spring),background-color .18s,box-shadow .18s,color .18s}
+:root[data-ui="garden"] :is(button,summary,a,input,select,textarea):focus-visible{outline:3px solid var(--action);outline-offset:2px}
+:root[data-ui="garden"] button:not(:disabled):active{transform:scale(.97);transition-duration:75ms}
+:root[data-ui="garden"] :is(.chip,.btn,.metric-add,.ap-icon,.ap-btn,.tab,.link):not(:disabled):active{transform:scale(.925)}
+:root[data-ui="garden"] .btn{border-radius:15px;min-height:42px;font-size:calc(14px * var(--tf,1));font-weight:700}
+:root[data-ui="garden"] .btn:not(.ghost){background:var(--action);color:var(--on-acc);box-shadow:0 3px 7px -4px var(--action)}
+:root[data-ui="garden"] .btn.ghost{background:var(--panel);color:var(--action);border-color:var(--line2)}
+:root[data-ui="garden"] .btn.sm{min-height:35px;padding:6px 12px;border-radius:12px;font-size:calc(12.5px * var(--tf,1))}
+:root[data-ui="garden"] .chip{min-height:36px;padding:6px 12px;font-weight:600;background:var(--panel);border-color:var(--line2)}
+:root[data-ui="garden"] .chip[aria-pressed=true]{color:var(--action);background:var(--pink-s);border-color:var(--pink);box-shadow:none}
+:root[data-ui="garden"] .link{min-height:32px}
+:root[data-ui="garden"] #apptop{background:color-mix(in srgb,var(--bg) 78%,transparent)!important;-webkit-backdrop-filter:saturate(155%) blur(24px)!important;backdrop-filter:saturate(155%) blur(24px)!important;border-color:transparent}
+:root[data-ui="garden"] :is(.ap-icon,.ap-btn){background:var(--frost);box-shadow:var(--shade);height:40px;color:var(--action)}
+:root[data-ui="garden"] .ap-icon{width:40px}
+:root[data-ui="garden"] .ap-av{box-shadow:0 0 0 2px var(--surface),var(--shade)}
+:root[data-ui="garden"] .ap-mid b{font-size:calc(18px * var(--tf,1))}
+:root[data-ui="garden"][data-view=home] .ap-mid span{display:none}
+:root[data-ui="garden"][data-view=home] .ap-mid b:after{content:"  ·  孕期日记";font-size:13px;color:var(--muted);font-weight:500;vertical-align:2px}
+:root[data-ui="garden"] #tabbar{touch-action:pan-y;user-select:none;-webkit-user-select:none;background:var(--frost);border-radius:33px;border:1px solid var(--line);box-shadow:var(--hl),0 5px 28px -8px #133a343d;-webkit-backdrop-filter:blur(22px) saturate(165%);backdrop-filter:blur(22px) saturate(165%)}
+:root[data-ui="garden"] #tabbar:before{opacity:1;border-radius:28px;transform:translateX(calc(var(--peek,var(--ti,0))*100%));transition:transform .35s var(--spring);background:var(--pink-s)}
+:root[data-ui="garden"] #tabbar[data-sliding]:before{transition:none;box-shadow:var(--hl),0 2px 8px #17274018}
+:root[data-ui="garden"] #tabbar .tab{height:56px;gap:0;color:var(--ink2);font-size:11px;min-width:0}
+:root[data-ui="garden"] #tabbar .tab[aria-current=true]{color:var(--action)}
+:root[data-ui="garden"] #tabbar .tab .tab-ic{width:38px;height:28px;border:0;margin:0;background:none;box-shadow:none}
+
+:root[data-ui="garden"] #moreMenu{max-height:calc(100vh - var(--sat) - 80px);max-height:calc(100dvh - var(--sat) - 80px);overflow-y:auto;border-radius:22px;padding:7px}
+:root[data-ui="garden"] #moreMenu button{min-height:43px}
+:root[data-ui="garden"] #moreMenu [data-mact=skin]{background:var(--pink-s);color:var(--action);font-weight:700}
+:root[data-ui="garden"] #drawer{border-radius:0 24px 24px 0}
+:root[data-ui="garden"] #logSheet{border-radius:30px 30px 0 0;background:var(--panel)}
+:root[data-ui="garden"] #logSheet.on{transition:transform .34s cubic-bezier(.2,.86,.29,1.04)}
+:root[data-ui="garden"] #logSheet .lg-h{border-bottom:1px solid var(--line);padding-bottom:9px;margin-bottom:12px}
+:root[data-ui="garden"] #logSheet .lg-h [data-close]{padding:6px 15px;background:var(--pink-s);border-radius:24px;color:var(--action)}
+:root[data-ui="garden"] :is(#sheetScrim,#menuScrim,#dScrim){background:rgb(16 35 32/.26);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+:root[data-ui="garden"] .segf{padding:4px;gap:3px;background:var(--frost);box-shadow:var(--shade);border-radius:18px}
+:root[data-ui="garden"] .segf button{padding:9px 2px;min-height:38px;border-radius:14px;line-height:1.35}
+:root[data-ui="garden"] .segf button[aria-pressed=true]{background:var(--action);color:var(--on-acc);box-shadow:none}
+:root[data-ui="garden"] .pj-art{display:block;background:url("./watercolor.webp") no-repeat;background-size:600% 600%;width:100%;aspect-ratio:1;pointer-events:none;flex:none}
+:root[data-ui="garden"] #heroCard{border:0;padding:6px 8px 2px;box-shadow:none;background:none;border-radius:12px}
+:root[data-ui="garden"] #heroCard:before,:root[data-ui="garden"] #heroCard:after{display:none}
+:root[data-ui="garden"] .h2-top{gap:7px;line-height:1.4;flex-wrap:wrap}
+:root[data-ui="garden"] .h2-chip{background:var(--action);color:var(--on-acc);font-weight:650}
+:root[data-ui="garden"] .h2-top .go{color:var(--action)}
+:root[data-ui="garden"] .h2-main{margin:0;gap:3px}
+:root[data-ui="garden"] .h2-wk b{font-weight:650;font-size:calc(clamp(40px,12vw,55px) * var(--tf,1))}
+:root[data-ui="garden"] .h2-wk i{font-size:calc(27px * var(--tf,1))}
+:root[data-ui="garden"] .h2-baby{font-size:calc(15px * var(--tf,1));margin-top:8px;color:var(--ink2)}
+:root[data-ui="garden"] .h2-baby b{color:var(--ink);font-family:"Songti SC","STSong","SimSun",serif;font-size:1.18em}
+:root[data-ui="garden"] .h2-meta{gap:3px 11px;margin-top:3px}
+:root[data-ui="garden"] .h2-meta span{background:transparent;padding:0;border:none}
+:root[data-ui="garden"] .h2-orb{width:clamp(105px,33vw,155px);height:auto;aspect-ratio:1}
+:root[data-ui="garden"] .h2-orb>svg{display:none}
+:root[data-ui="garden"] .h2-fruit{inset:0 0 12px;background:none;box-shadow:none;border:0;border-radius:0;overflow:visible}
+:root[data-ui="garden"] .h2-fruit span{animation:none;filter:none}
+:root[data-ui="garden"] .h2-pct{bottom:0;background:var(--frost);color:var(--action);box-shadow:var(--shade)}
+:root[data-ui="garden"] .h2-tri{margin-top:9px}
+:root[data-ui="garden"] .h2-tri i{background:var(--line2);height:5px}
+:root[data-ui="garden"] .h2-tri i b{background:var(--action)}
+:root[data-ui="garden"] .h2-tl{margin-top:3px}
+:root[data-ui="garden"] .h2-foot{margin-top:2px;padding-top:0;border:0}
+:root[data-ui="garden"] .h2-cd b{font-size:calc(17px * var(--tf,1));color:var(--action)}
+:root[data-ui="garden"] #remStrip:not(.late){background:var(--pink-s);border-color:transparent;box-shadow:none}
+:root[data-ui="garden"] #remStrip:not(.late) .rs-ic{background:var(--frost);color:var(--action);border-radius:50%}
+:root[data-ui="garden"] #remStrip{padding:8px 12px;border-radius:17px}
+:root[data-ui="garden"] #checkCard{padding:9px 15px 10px}
+:root[data-ui="garden"] .mstrip{margin:0 auto 2px;max-width:450px}
+:root[data-ui="garden"] .mi{padding:2px 0}
+:root[data-ui="garden"] .mi .t{white-space:normal;line-height:1.45}
+:root[data-ui="garden"] .h-head{margin-top:16px!important}
+:root[data-ui="garden"] .h-head .hh-r{color:var(--action)}
+:root[data-ui="garden"] .pj-sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+:root[data-ui="garden"] #tiles{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row;gap:10px}
+:root[data-ui="garden"] .metric{position:relative;min-width:0;display:flex;isolation:isolate}
+:root[data-ui="garden"] .metric .tile{padding:12px 14px;gap:6px;min-width:0;width:100%;background:none;box-shadow:none;border:none;align-items:stretch;border-radius:inherit}
+:root[data-ui="garden"] .metric .tile:active{background:var(--sunken)}
+:root[data-ui="garden"] .metric :is(.ti-v,.ti-s){max-width:100%}
+:root[data-ui="garden"] .metric .ti-s{line-height:1.55}
+:root[data-ui="garden"] .metric .ti-h{height:25px;gap:6px;padding-right:27px}
+:root[data-ui="garden"] .metric .ti-h svg{width:19px;height:19px;color:var(--action)}
+:root[data-ui="garden"] .metric .pj-art{width:27px;margin-left:-2px}
+:root[data-ui="garden"] .metric .ti-h .lb{font-size:calc(14px * var(--tf,1));color:var(--ink)}
+:root[data-ui="garden"] .metric-arrow{color:var(--muted);font-size:16px;font-weight:400}
+:root[data-ui="garden"] .metric-add{position:absolute;top:2px;right:2px;width:44px;height:44px;display:grid;place-items:center;padding:0;border-radius:50%}
+:root[data-ui="garden"] .metric-add span{display:grid;place-items:center;height:28px;width:28px;border-radius:50%;color:var(--action);background:var(--pink-s);font:600 18px/1 system-ui}
+:root[data-ui="garden"] .metric .mini{height:36px}
+:root[data-ui="garden"] .metric[data-kind=ex] .mini rect{fill:var(--chart);rx:3px}
+:root[data-ui="garden"] .metric[data-kind=weight]{--pink:var(--chart)}
+:root[data-ui="garden"] .metric[data-kind=ex] .ti-s{white-space:normal}
+:root[data-ui="garden"] .metric .ti-v{font-weight:650;font-size:calc(23px * var(--tf,1))}
+:root[data-ui="garden"] .metric .meal-slots span{border-radius:8px}
+:root[data-ui="garden"] .metric .meal-slots span.on{background:var(--action)}
+:root[data-ui="garden"] .metric :is(.ti-col,.ti-row){min-width:0}
+:root[data-ui="garden"] .metric[data-kind=portion] .ti-row{flex-wrap:wrap;gap:7px}
+:root[data-ui="garden"] .metric[data-kind=portion] .ti-col{flex:1 1 78px}
+:root[data-ui="garden"] .metric[data-kind=portion] .ti-s{white-space:normal}
+:root[data-ui="garden"] .metric .ti-col .ti-v{white-space:normal}
+:root[data-ui="garden"] .metric:is(.t-water,.t-wide){grid-column:1/-1}
+:root[data-ui="garden"] .t-water .tile{padding:13px 98px 13px 100px;min-height:110px;gap:3px;justify-content:center}
+:root[data-ui="garden"] .t-water .ti-h{height:auto;padding:0}
+:root[data-ui="garden"] .t-water .ti-h svg{display:none}
+:root[data-ui="garden"] .t-water .wglass{position:absolute;inset:9px auto 6px 12px;width:74px;padding:0;min-height:0;justify-content:center;gap:0}
+:root[data-ui="garden"] .t-water .wglass .glass{width:68px;height:70px}
+:root[data-ui="garden"] .t-water .metric-add{top:50%;margin-top:-22px;right:10px;width:auto}
+:root[data-ui="garden"] .t-water .metric-add span{background:var(--chart);color:var(--surface);height:37px;width:auto;padding:0 14px;border-radius:20px;font-size:14px}
+:root[data-ui="garden"] .metric .moons i{border-radius:9px;width:100%;height:8px}
+:root[data-ui="garden"] .metric .moons{margin-top:6px;gap:6px}
+:root[data-ui="garden"] .metric .moons .today{color:var(--action)}
+:root[data-ui="garden"] :is(.je-hub,#growth){--paper:var(--pink-s);--accent:var(--action)}
+:root[data-ui="garden"] #growth>summary{background:var(--panel);padding:13px 16px}
+:root[data-ui="garden"] .alert2{border:1px solid var(--coral-s);border-left:4px solid var(--coral);border-radius:17px;background:var(--surface)}
+:root[data-ui="garden"] .alert2 .a-g em{background:var(--coral-s);color:var(--ink)}
+:root[data-ui="garden"] #vAi .ce-logo{width:88px;height:88px;background:url("./watercolor.webp") 0 100% / 600% 600%;box-shadow:none;border-radius:0}
+:root[data-ui="garden"] .ce-logo svg{visibility:hidden}
+:root[data-ui="garden"] .ce-hi{margin-top:8px}
+:root[data-ui="garden"] #vAi .ce-sug button{background:var(--panel);border:1px solid var(--line);border-radius:17px}
+:root[data-ui="garden"] #vAi .msg.u{background:var(--pink-s);border-radius:20px 20px 4px 20px}
+:root[data-ui="garden"] #vAi .ai-input{box-shadow:var(--shade);border:1px solid var(--line2);background:var(--panel);border-radius:24px}
+:root[data-ui="garden"] #vAi .ai-send.ready{background:var(--action);color:var(--on-acc)}
+:root[data-ui="garden"] #vAi :is(.ai-att,.ai-send){width:40px;height:40px}
+:root[data-ui="garden"] #vFood .rec{border-radius:17px;border:1px solid var(--line);box-shadow:var(--shade)}
+:root[data-ui="garden"] #vFood :is(.rec,.dish) summary{min-height:42px}
+:root[data-ui="garden"] #vMe .stat-h{flex-wrap:wrap;row-gap:4px}
+:root[data-ui="garden"] #vMe .stat-h span{white-space:normal}
+:root[data-ui="garden"] .me-kv .kv{border-radius:16px;background:var(--sunken)}
+:root[data-ui="garden"] #vMe .je-hub{background:var(--pink-s);box-shadow:none;border-color:transparent}
+:root[data-ui="garden"] #meRows .rowi{padding-block:13px}
+:root[data-ui="garden"] #meRows .rowi .ic{border-radius:50%}
+:root[data-ui="garden"] .je-list button{border-radius:14px;padding:12px;min-height:54px}
+:root[data-ui="garden"] .je-list button b{color:var(--action)}
+:root[data-ui="garden"] .je-all{border-radius:14px;min-height:44px;background:var(--pink-s);border:none}
+:root[data-ui="garden"] .view.on:not(#vAi)>*,:root[data-ui="garden"] .panel.on>*{animation-duration:.32s!important;animation-delay:0s!important}
+@media(max-width:390px){
+ :root[data-ui="garden"] .wrap{padding-inline:11px!important}
+ :root[data-ui="garden"] #tiles{gap:8px}
+ :root[data-ui="garden"] .metric:not(.t-water) .tile{padding:11px}
+ :root[data-ui="garden"] .metric .ti-h{gap:4px}
+ :root[data-ui="garden"] .metric .ti-v{font-size:calc(20px * var(--tf,1))}
+ :root[data-ui="garden"] .metric .ti-s{font-size:calc(11px * var(--tf,1))}
+ :root[data-ui="garden"] .t-water .tile{padding-left:79px;padding-right:83px}
+ :root[data-ui="garden"] .t-water .wglass{left:4px;width:68px}
+ :root[data-ui="garden"] .t-water .metric-add span{padding:0 10px}
+ :root[data-ui="garden"] .h2-top{font-size:11px;gap:4px}
+ :root[data-ui="garden"] .h2-meta{font-size:11px}
+ :root[data-ui="garden"] .h2-meta span{font-size:11px}
+ :root[data-ui="garden"] .h2-chip{padding-inline:6px}
+ :root[data-ui="garden"] .ap-mid b:after{display:none}
+}
+@media(max-width:355px){
+ :root[data-ui="garden"] .segf{gap:0}
+ :root[data-ui="garden"] .segf button{font-size:12px}
+ :root[data-ui="garden"] .metric .ti-v small{font-size:10px}
+ :root[data-ui="garden"] .metric .ti-h{gap:4px}
+ :root[data-ui="garden"] .metric .ti-h .pj-art{width:22px}
+ :root[data-ui="garden"] .metric-arrow{display:none}
+ :root[data-ui="garden"] .t-water .tile{padding-right:74px;padding-left:70px}
+ :root[data-ui="garden"] .t-water .metric-add{right:5px}
+ :root[data-ui="garden"] .t-water .metric-add span{font-size:12px}
+ :root[data-ui="garden"] #apptop{gap:5px;padding-inline:8px}
+}
+@media(min-width:650px){
+ :root[data-ui="garden"] #tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+ :root[data-ui="garden"] .metric:is(.t-water,.t-wide){grid-column:span 2}
+ :root[data-ui="garden"] .metric.t-wide{grid-area:1/3/2/5}
+ :root[data-ui="garden"] .h2-orb{margin-right:8%}
+ :root[data-ui="garden"] #heroCard{padding-inline:20px}
+}
+@media(prefers-reduced-motion:reduce){
+ :root[data-ui="garden"] *,:root[data-ui="garden"] *::before,:root[data-ui="garden"] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+:root[data-ui="garden"] #tabbar .tab-ai svg{width:22px;height:22px}
+:root[data-ui="garden"] .glass.empty{padding:0}
+:root[data-ui="garden"] .glass .gl-edge{stroke:color-mix(in srgb,var(--chart) 45%,transparent)}
+
+:root[data-ui="garden"] .h2-fruit .pj-art{height:100%;width:auto}
+:root[data-ui="garden"] .h2-pct{bottom:-3px}
+:root[data-ui="garden"] .t-water .ti-v{white-space:normal;overflow:visible}
+:root[data-ui="garden"] .t-water .ti-v small{white-space:nowrap}
+:root[data-ui="garden"] .t-water .metric-main{--sky:var(--chart)}
+:root[data-ui="garden"][data-theme=dark]{--ink3:color-mix(in srgb,var(--ink) 70%,var(--surface))}
+:root[data-ui="garden"] .metric .ti-s{color:var(--muted)}
+:root[data-ui="garden"] .metric .meal-slots span:not(.on){color:var(--muted)}
+:root[data-ui="garden"] .metric:not(.t-water) .ti-v{overflow:visible;white-space:normal}
+:root[data-ui="garden"] .metric .ti-v small{display:inline-block}
+:root[data-ui="garden"] .metric .ti-h .lb{white-space:nowrap}
+:root[data-ui="garden"] .metric .ti-h svg{flex:none}
+:root[data-ui="garden"] #vMe .stat-h b{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pj-trend{display:none}
+:root[data-ui="garden"] .pj-trend{display:inline-block;min-height:32px;border-radius:15px;font-size:12px;font-weight:600;background:var(--sunken);color:var(--action);padding:4px 10px}
+:root[data-ui="garden"] #vFood .pt-bar{height:9px}
+:root[data-ui="garden"] #vFood .pt-bar i{transition:width .3s ease}
+:root[data-ui="garden"] #planBox .card:first-child>.row-h b:before{content:"";display:inline-block;vertical-align:middle;width:32px;height:32px;background:url("./watercolor.webp") 40% 100% / 600% 600%;margin-right:5px}
+:root[data-ui="garden"] .pj-trail{display:none}
+@media(min-width:412px) and (max-width:649px){
+ :root[data-ui="garden"] .pj-trail{display:block;position:absolute;right:100px;top:50%;transform:translateY(-50%);font-size:11px;color:var(--muted);text-align:center;line-height:1.7}
+ :root[data-ui="garden"] .pj-trail>span{display:flex;align-items:flex-end;gap:3px;height:36px}
+ :root[data-ui="garden"] .pj-trail i{width:6px;border-radius:4px;background:var(--chart);opacity:.4}
+ :root[data-ui="garden"] .pj-trail i:last-child{opacity:1}
+ :root[data-ui="garden"] .t-water .tile{padding-right:166px;padding-left:83px}
+ :root[data-ui="garden"] .t-water .wglass{left:4px}
+}
+@media(min-width:650px){
+ :root[data-ui="garden"] .t-water .pj-trail{display:none}
+ :root[data-ui="garden"] .t-water .tile{padding-right:94px;padding-left:80px}
+}
+@media(max-width:355px){
+ :root[data-ui="garden"] .metric .ti-h .lb{font-size:13px}
+ :root[data-ui="garden"] .metric .ti-v{font-size:20px}
+ :root[data-ui="garden"] #planBox .row-h{flex-wrap:wrap}
+ :root[data-ui="garden"] .h2-main .h2-wk{flex-wrap:wrap}
+}
+:root[data-ui="garden"][data-anim=off] *,:root[data-ui="garden"][data-anim=off] *:before,:root[data-ui="garden"][data-anim=off] *:after{transition:none!important}
+
+:root[data-ui="garden"] .t-water .ti-s{white-space:normal}
+:root[data-ui="garden"] .t-water .ti-v{font-variant-numeric:tabular-nums}
+@media(min-width:412px) and (max-width:434px){
+ :root[data-ui="garden"] .t-water .ti-v{font-size:calc(21px * var(--tf,1))}
+ :root[data-ui="garden"] .pj-trail{right:95px}
+ :root[data-ui="garden"] .pj-trail i{width:5px}
+ :root[data-ui="garden"] .t-water .tile{padding-right:155px}
+}
+:root[data-ui="garden"] .metric .tile .ti-h{flex-shrink:0}
+
 </style>
 </head>
 <body>
@@ -2883,9 +3127,10 @@ window._day=fmtYMD(bjToday());
    App 外壳 v1.0.1：分页视图 / 今日概览与记录 / 小冰 / 小冰推荐菜 / 我的统计 / PWA
    发布新版本：改 APP_VERSION + CHANGELOG 顶部加一行 + sw.js 的 VERSION 改成同一个号
    ══════════════════════════════════════════════════════════ */
-const APP_VERSION="1.8.0";
+const APP_VERSION="1.9.0";
 $("editGest").onclick=()=>journalPrivacy.open(true);
 const CHANGELOG=[
+  ["1.9.0","2026-12-29","水彩插画与图表。点图表查记录，点＋记一笔。右上角「…」可切回经典版。"],
   ["1.8.0","2026-12-27","支持修改历史记录。「护航」新增宝宝发育路线、医学插图和真实超声，点查看更多可联网阅读。"],
   ["1.7.1","2026-12-17","档案改为本机设置。可在头像菜单调整孕周日期，在小冰的记忆中管理资料分享。"],
   ["1.7.0","2026-12-15","护航新增三页：「贫血」——血红蛋白记录和走势图、化验项目对照、补铁吃法（和钙、奶、茶隔开 2 小时）、饮食补铁、复查节点和就医信号；「便秘」——每天点一下记录排便、连续没排会提醒，7 个减轻便秘的做法，哪些药可以问医生、哪些别自己用；「提醒」——按你吃的药和作息自动排好铁剂、钙片、叶酸、喝水、如厕、散步和满 2 周复查的时间，铁和钙自动错开 2 小时，时间可以手动改、可以关掉某项或自己加，App 开着时到点会弹出，也能加到手机日历。首页孕周卡下面多了一条「下一个提醒」。小冰也会参考这些情况回答。"],
@@ -2970,7 +3215,7 @@ function show(v,top){
 }
 function buildTabs(){
   $("tabbar").innerHTML=TABS.map(([k,l,i])=>
-    `<button class="tab${k==="ai"?" tab-ai":""}" data-tab="${k}"><span class="tab-ic">${ico(i)}</span><span>${l}</span></button>`).join("");
+    `<button class="tab${k==="ai"?" tab-ai":""}" data-tab="${k}"><span class="tab-ic">${ico(isGarden()&&k==="ai"?"i-chat":i)}</span><span>${l}</span></button>`).join("");
   $("tabbar").querySelectorAll(".tab").forEach(b=>b.onclick=()=>{
     const k=b.dataset.tab;
     if(k===curView){window.scrollTo({top:0,behavior:"smooth"});return}
@@ -2994,15 +3239,107 @@ const _drawWater0=drawWater;
 drawWater=function(){_drawWater0();drawTop();if(curView==="home")drawTiles()};
 
 /* 右上角「…」菜单 */
+/* 水彩界面只读原有记录。开关独立保存，不改主题、档案或备份。 */
+const isGarden=()=>root.dataset.ui==="garden";
+const fruitArt=[0,0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,24,29,27,24,29,29,29];
+function painted(n){
+  return '<span aria-hidden="true" class="pj-art" style="background-position:'+(n%6)*20+'% '+Math.floor(n/6)*20+'%"></span>';
+}
+function setJournalUI(){
+  const mode=isGarden()?"classic":"garden";
+  let saved=true;
+  try{localStorage.setItem("pj-interface",mode)}catch{saved=false}
+  root.dataset.ui=mode;
+  closeMenu();
+  applyTheme();
+  $("tabbar").querySelector(".tab-ai .tab-ic").innerHTML=ico(isGarden()?"i-chat":"av-doc");
+  drawHome();
+  $("apMore").focus({preventScroll:true});
+  toast((isGarden()?"已切换到水彩版":"已切换到经典版")+(saved?"":" · 本次有效，存储空间不足"));
+}
+function gardenMetric(k,c,label,body,cls){
+  const icon={meal:32,ex:33,sleep:31};
+  const head=icon[k]!==undefined?painted(icon[k]):ico({weight:"i-scale",portion:"i-plate",water:"i-water"}[k]);
+  return '<div class="metric '+(cls||'')+'" style="--c:var(--'+c+')" data-kind="'+k+'">'+
+    '<button type="button" class="tile metric-main" data-history="'+k+'" title="查看'+label+'历史记录">'+
+    '<span class="ti-h">'+head+'<span class="lb">'+label+'</span><span class="metric-arrow" aria-hidden="true">›</span><span class="pj-sr">查看历史记录</span></span>'+body+'</button>'+
+    '<button type="button" data-log="'+k+'" class="metric-add" aria-label="记录'+label+'"><span>＋'+(k==='water'?' 饮水':'')+'</span></button></div>';
+}
+// Slide across the dock to preview a tab. Commit only on release inside the dock.
+(()=>{
+  const dock=$("tabbar");
+  let drag=null,blockUntil=0;
+  function reset(){
+    drag=null;dock.style.removeProperty("--peek");
+    dock.removeAttribute("data-sliding");
+  }
+  dock.addEventListener("pointerdown",e=>{
+    if(!isGarden()||!e.isPrimary||e.button!==0||!e.target.closest(".tab"))return;
+    blockUntil=0;
+    drag={id:e.pointerId,x:e.clientX,y:e.clientY,moved:false};
+  });
+  dock.addEventListener("pointermove",e=>{
+    if(!drag||e.pointerId!==drag.id)return;
+    const x=Math.abs(e.clientX-drag.x),y=Math.abs(e.clientY-drag.y);
+    if(!drag.moved){
+      if(y>10&&y>x){reset();return}
+      if(x<9)return;
+      drag.moved=true;dock.setPointerCapture(e.pointerId);dock.dataset.sliding="";
+    }
+    const b=dock.getBoundingClientRect();
+    dock.style.setProperty("--peek",Math.min(4,Math.max(0,(e.clientX-b.left-7)/(b.width-14)*5-.5)));
+  });
+  document.addEventListener("pointerup",e=>{
+    if(!drag||e.pointerId!==drag.id)return;
+    const moved=drag.moved;reset();
+    if(!moved)return;
+    blockUntil=performance.now()+350;
+    const b=document.elementFromPoint(e.clientX,e.clientY)?.closest("#tabbar .tab");
+    if(b&&b.dataset.tab!==curView)show(b.dataset.tab);
+  });
+  dock.addEventListener("click",e=>{
+    if(e.detail&&performance.now()<blockUntil){e.preventDefault();e.stopImmediatePropagation()}
+  },true);
+  dock.addEventListener("pointercancel",reset);
+  window.addEventListener("blur",reset);
+})();
+// Keep the active section within reach after switching in a long panel.
+for(const id of ["careSeg","foodSeg"]){
+  $(id).addEventListener("click",e=>{
+    if(!isGarden()||!e.target.closest("button"))return;
+    const panel=$(id).parentElement.querySelector(".panel.on");
+    if(!panel)return;
+    const delta=panel.getBoundingClientRect().top-$(id).getBoundingClientRect().bottom;
+    if(delta<0)window.scrollBy(0,delta-10);
+  });
+}
+function paintStats(){
+  for(const [id,k] of [["meWater","water"],["meWeight","weight"],["meSleep","sleep"],["meEx","ex"],["meFood","meal"]]){
+    const heading=$(id).querySelector(".stat-h b");
+    if(!heading)continue;
+    const b=document.createElement("button");
+    b.className="pj-trend";b.type="button";b.dataset.history=k;
+    b.setAttribute("aria-label","查看和修改"+heading.textContent.split(" · ")[0]+"记录");
+    b.textContent="记录 ›";heading.append(b);
+  }
+}
+function hydrationTrail(){
+  const values=lastDays(7).map(waterOf),scale=Math.max(WT,...values);
+  return '<span class="pj-trail" role="img" aria-label="近七天饮水记录，单位毫升：'+values.join('、')+'"><span>'+
+    values.map((v,i)=>'<i style="height:'+Math.max(2,Math.round(100*v/scale))+'%"></i>').join("")+
+    '</span>近 7 天</span>';
+}
 function drawMenu(){
   const anim=root.dataset.anim!=="off";
   $("moreMenu").innerHTML=[["clock","孕周与产检时间轴","i-clock"],["week","本周重点","i-veg"],["kb","孕期知识库","i-book"],["quiz","身体自评问卷","i-mix"]]
     .map(([k,t,i])=>`<button data-mv="${k}">${ico(i)}${t}</button>`).join("")+
     `<hr><div class="mm-fs"><span>${ico("i-book")}文字大小</span><span class="seg">${FS.map(([l,v])=>`<button data-fz="${v}" aria-pressed="${+getComputedStyle(root).getPropertyValue("--fz")===v}" class="${+getComputedStyle(root).getPropertyValue("--fz")===v?"on-pink":""}">${l}</button>`).join("")}</span></div>`+
+    `<button data-mact="skin">${ico("i-palette")}${isGarden()?"切回经典版":"切换水彩版"}</button>`+
     `<button data-mact="anim">${ico("i-fire")}动画效果<span class="mm-r">${anim?"开":"关"}</span></button>`+
     `<button data-mact="look">${ico("i-palette")}主题与头像<span class="mm-r">${esc(palOf(root.dataset.pal).n)}</span></button>`+
     `<button data-mact="upd">${ico("i-refresh")}检查更新<span class="mm-r">v${APP_VERSION}</span></button>`+
     `<button data-mact="set">${ico("i-gear")}设置与备份</button>`;
+  $("moreMenu").querySelector('[data-mact="skin"]').onclick=setJournalUI;
   $("moreMenu").querySelectorAll("[data-mv]").forEach(b=>b.onclick=()=>show(b.dataset.mv,true));
   $("moreMenu").querySelector('[data-mact="anim"]').onclick=()=>{$("animBtn").click();$("animSw").checked=root.dataset.anim!=="off";drawMenu()};
   $("moreMenu").querySelectorAll("[data-fz]").forEach(b=>b.onclick=()=>{applyFs(+b.dataset.fz);drawMenu()});
@@ -3041,7 +3378,7 @@ $("animSw").onchange=()=>{if($("animSw").checked===(root.dataset.anim==="off"))$
 const PALS={"day": [{"id": "candy", "n": "樱花糖果", "d": "默认 · 粉嫩温柔", "c": ["#FFF6FA", "#FF8FB8", "#FFFFFF", "#4B3A54", "#FFE3EE", "#F0DFEA"]}, {"id": "mint", "n": "薄荷清晨", "d": "清爽 · 早上醒脑", "c": ["#F2FAF7", "#1C9A81", "#FFFFFF", "#22413A", "#D3F2EA", "#D7EBE4"]}, {"id": "peach", "n": "杏桃奶油", "d": "暖橘 · 胃口好", "c": ["#FFF7F0", "#DD703E", "#FFFFFF", "#4C392F", "#FDE1D0", "#F2DFD1"]}, {"id": "sky", "n": "晴空雾蓝", "d": "冷静 · 看得清楚", "c": ["#F4F8FD", "#3A8BDA", "#FFFFFF", "#273A51", "#D8E9FB", "#DAE5F1"]}, {"id": "lilac", "n": "薰衣草", "d": "淡紫 · 安静放松", "c": ["#F9F6FF", "#8A6BDE", "#FFFFFF", "#3E3457", "#E7DFFC", "#E6DFF4"]}, {"id": "oat", "n": "燕麦奶茶", "d": "米咖 · 低调耐看", "c": ["#FAF6F0", "#B3824F", "#FFFFFF", "#45382E", "#EEE1D0", "#E9DED0"]}], "night": [{"id": "candyN", "n": "糖果夜", "d": "默认深色 · 柔和粉紫", "c": ["#1A1420", "#FF9FC4", "#241C2D", "#F2E9F6", "#3D2330", "#352A40"]}, {"id": "star", "n": "星空深蓝", "d": "深蓝 · 夜里不刺眼", "c": ["#0E1424", "#8FB6FF", "#172036", "#E6EDFF", "#1A2647", "#25304A"]}, {"id": "amber", "n": "暖夜琥珀", "d": "暖光 · 少蓝光助眠", "c": ["#16110D", "#F0B068", "#231B15", "#F4E6D4", "#3A2716", "#362A20"]}, {"id": "forest", "n": "墨绿森林", "d": "深绿 · 护眼沉静", "c": ["#0D1613", "#6FD1A4", "#15221D", "#E2F2EA", "#16382A", "#22352D"]}, {"id": "oled", "n": "极夜纯黑", "d": "纯黑 · OLED 省电", "c": ["#000000", "#FF9FC4", "#121014", "#F1ECF3", "#000000", "#252128"]}]};
 const isIOSApp=!!navigator.standalone;
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):{matches:false};
-const themeCfg=()=>Object.assign({mode:"auto",day:"candy",night:"candyN"},ls.get("theme",{}));
+const themeCfg=()=>Object.assign({mode:"auto",day:isGarden()?"mint":"candy",night:isGarden()?"forest":"candyN"},ls.get("theme",{}));
 const palOf=id=>PALS.day.concat(PALS.night).find(x=>x.id===id)||PALS.day[0];
 function themeDark(t){t=t||themeCfg();return t.mode==="night"||(t.mode==="auto"&&!!mqDark.matches)}
 function applyTheme(){
@@ -3226,7 +3563,7 @@ function drawHero(){
         <div class="h2-baby">宝宝现在像${g.w<4?"<b>一颗小种子</b>":`<b>${esc(B[2])}</b>`}</div>
         <div class="h2-meta"><span><em>身长</em>约 ${cm}</span><span><em>体重</em>约 ${gr}</span></div>
       </div>
-      <div class="h2-orb" aria-hidden="true"><svg viewBox="0 0 128 128">${r}</svg><div class="h2-fruit"><span>${B[1]}</span></div><span class="h2-pct">已走 ${tk("hp",prog*100)}%</span></div>
+      <div class="h2-orb" aria-hidden="true"><svg viewBox="0 0 128 128">${r}</svg><div class="h2-fruit">${isGarden()?painted(fruitArt[B[0]-4]):`<span>${B[1]}</span>`}</div><span class="h2-pct">已走 ${tk("hp",prog*100)}%</span></div>
     </div>
     <div class="h2-tri">${[0,1,2].map(i=>`<i><b style="width:${segW(i).toFixed(1)}%"></b></i>`).join("")}</div>
     <div class="h2-tl">${TN.map((n,i)=>`<span class="${i===tri?"on":""}">${n}</span>`).join("")}</div>
@@ -3260,22 +3597,22 @@ function drawTiles(){
   const days7=lastDays(7),exs=days7.map(x=>dayGet(x).ex.reduce((s,e)=>s+(+e[1]||0),0)),wk=exs.reduce((a,b)=>a+b,0);
   const lm=d.meals.length?d.meals[d.meals.length-1]:null;
   const TI_IC={water:"i-water",meal:"i-bowl",ex:"i-run",weight:"i-scale",portion:"i-plate",sleep:"i-moon"};
-  const tile=(k,c,emo,lbl,body,cls)=>`<button class="tile ${cls||""}" data-log="${k}" style="--c:var(--${c})"><span class="ti-h"><span class="ic2">${ico(TI_IC[k])}</span><span class="lb">${lbl}</span><span class="plus">＋</span></span>${body}</button>`;
+  const tile=(k,c,emo,lbl,body,cls)=>isGarden()?gardenMetric(k,c,lbl,body,cls):`<button class="tile ${cls||""}" data-log="${k}" style="--c:var(--${c})"><span class="ti-h"><span class="ic2">${ico(TI_IC[k])}</span><span class="lb">${lbl}</span><span class="plus">＋</span></span>${body}</button>`;
   /* 喝水：波浪水位 */
   const water=tile("water","sky","💧","饮水",`<span class="ti-v">${tk("w",w)}<small>/ ${WT} mL</small></span>
     <span class="ti-s">${w>=WT?"今天达标了":"还差 "+(WT-w)+" mL"}</span>
-    <span class="wglass"><span class="wg-box"></span><b>${tk("wp",wp)}%</b></span>`,"t-water");
+    <span class="wglass"><span class="wg-box"></span><b>${tk("wp",wp)}%</b></span>${isGarden()?hydrationTrail():""}`,"t-water");
   /* 饮食：四餐小灯 */
   const got=new Set(d.meals.map(m=>m[0]));
   const meal=tile("meal","mint","🍽️","饮食",`<span class="ti-v">${tk("m",d.meals.length)}<small>餐已记</small></span>
     <span class="meal-slots">${SLOT_E.map(([n,e,a])=>`<span class="${got.has(n)?"on":""}">${a}</span>`).join("")}</span>
-    <span class="ti-s">${lm?esc(lm[0]+"："+lm[1]):"点我记今天吃了什么"}</span>`);
+    <span class="ti-s">${lm?esc(lm[0]+"："+lm[1]):isGarden()?"点＋记录今天吃了什么":"点我记今天吃了什么"}</span>`);
   /* 运动：近 7 天小柱 */
   const mx=Math.max(30,...exs),bw=100/7;
   const bars=exs.map((v,i)=>{const h=Math.max(v?3:1.5,v/mx*30);return `<rect x="${(i*bw+bw*.18).toFixed(1)}" y="${(32-h).toFixed(1)}" width="${(bw*.64).toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="var(--butter)" fill-opacity="${i===6?1:.4}"/>`}).join("");
   const ex=tile("ex","butter","🏃‍♀️","运动",`<span class="ti-v">${tk("ex",exMin)}<small>/ 30 分钟</small></span>
     <svg class="mini" viewBox="0 0 100 34" preserveAspectRatio="none"><line x1="0" x2="100" y1="${(32-30/mx*30).toFixed(1)}" y2="${(32-30/mx*30).toFixed(1)}" stroke="var(--line2)" stroke-dasharray="2 2" stroke-width=".6"/>${bars}</svg>
-    <span class="ti-s">本周 ${wk} / 150 分钟</span>`);
+    <span class="ti-s">${isGarden()?"近 7 天":"本周"} ${wk} / 150 分钟</span>`);
   /* 睡眠：近 7 晚月亮 */
   const qn={"好":"q1","一般":"q2","差":"q3"},sl=d.sleep;
   const moons=days7.map((x,i)=>{const s=dayGet(x).sleep;return `<span class="${i===6?"today":""}"><i class="${s?qn[s.q]||"q1":""}"></i>${i===6?"今天":"周"+WD[new Date(x).getUTCDay()]}</span>`}).join("");
@@ -4541,6 +4878,7 @@ function drawMe(){
     row("pl","coral","i-shield","胎盘距离记录",pl.length?`最近：${esc(pl[0].wk)} ${pl[0].mm} mm`:"还没有记录")+
     row("mem","pink","i-book","小冰的记忆",`${memGet().length} 条 · 可查看和删除`)+
     row("data","mint","i-download","数据备份","导出 / 导入本机记录");
+  paintStats();
   document.querySelectorAll("#vMe [data-me]").forEach(b=>b.onclick=()=>{const k=b.dataset.me;
     if(k==="set")openDrawer();else if(k==="sleep"||k==="meal")openLog(k);else if(k==="quiz")show("quiz",true);
     else if(k==="pl"){show("care");careTab("pl");setTimeout(()=>$("s4c").scrollIntoView({behavior:"smooth"}),60)}
@@ -4696,7 +5034,7 @@ function wtSummaryHtml(info,compact){
   const S=WT_ST[info.st]||WT_ST.ok,b=info.band;
   const age=Math.round((bjToday()-ymdTs(info.last[0]))/86400000);
   return head+wtChart(info,compact)+
-    `<div class="wt-st"><span class="pill ${S[0]}">${S[1]}</span><span>孕 ${Math.floor(info.w)} 周时推荐增重 ${r1(b[0])}–${r1(b[1])} kg${info.rate!=null?` · 近 ${info.rateSpan} 周平均 ${info.rate>=0?"+":""}${info.rate} kg/周（推荐 ${info.G.wk[0]}–${info.G.wk[1]}）`:""}${age>7?` · 最近一次是 ${age} 天前`:""}</span></div>`+
+    `<div class="wt-st"><span class="pill ${S[0]}">${S[1]}</span><span>孕 ${Math.floor(info.w)} 周时推荐增重 ${r1(b[0])}–${r1(b[1])} kg${info.rate!=null?` · 近 ${info.rateSpan} 周平均 ${info.rate>=0?"+":""}${Number(info.rate.toFixed(2))} kg/周（推荐 ${info.G.wk[0]}–${info.G.wk[1]}）`:""}${age>7?` · 最近一次是 ${age} 天前`:""}</span></div>`+
     (compact?"":`<div class="wt-adv">${S[2]}</div>
     <div class="wt-mini"><span>按现在的速度，到 40 周约增重 <b>${info.proj>=0?"+":""}${info.proj} kg</b>（推荐 ${info.G.tot[0]}–${info.G.tot[1]}）</span>
     ${w>=10&&w<=40?`<span>宝宝本周体重中位数约 <b>${efw(w)} g</b>，下周约 ${efw(Math.min(40,w+1))} g</span>`:""}</div>`);
