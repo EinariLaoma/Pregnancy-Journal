@@ -697,7 +697,7 @@ details.dr-sec[open]>summary::after{transform:rotate(90deg)}
 .dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
 @keyframes dot{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
 .ai-input{display:flex;gap:8px;align-items:flex-end;background:var(--surface);border:1px solid var(--line2);border-radius:22px;padding:5px 5px 5px 14px;box-shadow:var(--shadow)}
-.ai-input textarea{flex:1;resize:none;border:0;background:none;padding:7px 0;max-height:132px;line-height:1.5;outline:none}
+.ai-input textarea{flex:1;resize:none;border:0;background:none;padding:7px 0;line-height:1.5;outline:none}
 .ai-send{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--pink);color:#fff}
 .ai-send svg{width:18px;height:18px}
 
@@ -1105,7 +1105,15 @@ input,textarea,select{font-size:max(16px,calc(16px*var(--tf,1)))!important}
 #vAi .ai-input{display:block;padding:10px 10px 8px 16px;border-radius:26px;background:var(--surface);border:1px solid var(--line);
   box-shadow:var(--hl),0 10px 30px -12px rgba(40,20,60,.22)}
 :root[data-theme="dark"] #vAi .ai-input{box-shadow:var(--hl),0 10px 30px -10px rgba(0,0,0,.6)}
-#vAi .ai-input textarea{display:block;width:100%;padding:4px 0 6px;min-height:28px;color:var(--ink)}
+/* Two to six lines at 1.5em, including the 10px vertical padding. */
+#vAi .ai-input #aiText{
+  display:block;width:100%;box-sizing:border-box;padding:4px 0 6px;margin:0;
+  min-height:calc(3em + 10px);max-height:calc(9em + 10px);
+  color:var(--ink);border:0;border-radius:0;outline:none;box-shadow:none;
+  background:transparent;overflow-y:auto;overflow-x:hidden;overflow-wrap:anywhere;
+}
+#vAi .ai-input:focus-within{border-color:var(--pink)}
+:root[data-ui="garden"] #vAi .ai-input:focus-within{border-color:color-mix(in srgb,var(--action) 45%,var(--line2))}
 #vAi .ai-input textarea::placeholder{color:var(--ink3)}
 .ai-tools{display:flex;align-items:center;gap:8px;margin-left:-6px}
 #vAi .ai-att{width:34px;height:34px;margin:0;border-radius:50%;border:1px solid var(--line2);color:var(--ink2)}
@@ -1977,7 +1985,7 @@ button[data-history].je-all{min-height:44px;width:100%;margin-top:12px;border-ra
   <div class="chat-bar">
     <div class="att-row" id="attRow" hidden></div>
     <div class="ai-input">
-      <textarea id="aiText" rows="1" placeholder="问问小冰…" aria-label="输入问题"></textarea>
+      <textarea id="aiText" rows="2" placeholder="问问小冰…" aria-label="输入问题"></textarea>
       <div class="ai-tools">
         <button class="ai-att" id="aiAtt" aria-label="发图片或文件" title="发图片或文件"><svg><use href="#i-add"/></svg></button>
         <span class="ai-tip">可发照片、检查单</span>
@@ -3128,9 +3136,10 @@ window._day=fmtYMD(bjToday());
    App 外壳 v1.0.1：分页视图 / 今日概览与记录 / 小冰 / 小冰推荐菜 / 我的统计 / PWA
    发布新版本：改 APP_VERSION + CHANGELOG 顶部加一行 + sw.js 的 VERSION 改成同一个号
    ══════════════════════════════════════════════════════════ */
-const APP_VERSION="1.9.2";
+const APP_VERSION="1.9.3";
 $("editGest").onclick=()=>journalPrivacy.open(true);
 const CHANGELOG=[
+  ["1.9.3","2026-12-29","小冰输入区去掉内框，默认两行，输入时自动增高到六行。"],
   ["1.9.2","2026-12-29","修复小冰输入框点按后闪动、键盘随即收起的问题。"],
   ["1.9.1","2026-12-29","滑动浏览时不再触发按压变色或缩放，轻点松手后才反馈。"],
   ["1.9.0","2026-12-29","水彩插画与图表。点图表查记录，点＋记一笔。右上角「…」可切回经典版。"],
@@ -3213,7 +3222,7 @@ function show(v,top){
   try{
     if(v==="home")drawHome();
     if(v==="me")drawMe();
-    if(v==="ai"){drawChat();setTimeout(()=>chatBottom(true),40);setTimeout(aiSelfCheck,450)}
+    if(v==="ai"){drawChat();grow();setTimeout(()=>chatBottom(true),40);setTimeout(aiSelfCheck,450)}
   }catch(e){showErr(e)}
 }
 function buildTabs(){
@@ -4647,8 +4656,28 @@ async function aiSend(text,keepPrivate=false){
     aiSaveHist(h2);
   }finally{aiLive=null;aiCtrl=null;aiSetBusy(false);drawChat();chatBottom()}
 }
-function grow(){const t=$("aiText");t.style.height="auto";t.style.height=Math.min(132,t.scrollHeight)+"px"}
+function grow(){
+  const t=$("aiText");
+  if(!t.clientWidth)return;
+  const prior=t.scrollTop,end=t.selectionEnd===t.value.length;
+  t.style.height="auto";
+  const css=getComputedStyle(t),line=parseFloat(css.lineHeight);
+  const pad=parseFloat(css.paddingTop)+parseFloat(css.paddingBottom);
+  const measured=t.scrollHeight,rows=Math.round((measured-pad)/line);
+  const height=Math.max(measured,Math.ceil(rows*line+pad));
+  t.style.height=Math.min(height,parseFloat(css.maxHeight))+"px";
+  t.scrollTop=end?t.scrollHeight:prior;
+}
 $("aiSend").onclick=()=>aiSend($("aiText").value);
+// Reflow a draft when returning to chat or switching screen widths.
+if(typeof ResizeObserver!=="undefined"){
+  let width=0;
+  new ResizeObserver(([entry])=>{
+    const next=entry.contentRect.width;
+    if(next!==width){width=next;if(width)grow()}
+  }).observe($("aiText"));
+}else window.addEventListener("resize",grow);
+$("aiText").addEventListener("compositionend",grow);
 $("apNew").onclick=newChat;
 $("aiText").addEventListener("input",grow);
 function sendState(){const has=$("aiText").value.trim()||($("attRow")&&!$("attRow").hidden&&$("attRow").children.length);$("aiSend").classList.toggle("ready",!!has||aiBusy)}
@@ -4737,7 +4766,7 @@ document.addEventListener("click",e=>{
 ["gesturestart","gesturechange","gestureend"].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
 document.addEventListener("touchmove",e=>{if(e.touches.length>1||(e.scale&&e.scale!==1))e.preventDefault()},{passive:false});
 const FS=[["小",.9],["标准",1],["大",1.1],["特大",1.2]];
-function applyFs(v){if(!FS.some(f=>f[1]===v))v=1;root.style.setProperty("--fz",v);ls.set("fz",v)}
+function applyFs(v){if(!FS.some(f=>f[1]===v))v=1;root.style.setProperty("--fz",v);ls.set("fz",v);if(curView==="ai")grow()}
 applyFs(ls.get("fz",1));
 
 /* 左侧栏：小冰设置 / 记忆 / 历史对话 / 备份 / 版本 */
