@@ -3128,9 +3128,10 @@ window._day=fmtYMD(bjToday());
    App 外壳 v1.0.1：分页视图 / 今日概览与记录 / 小冰 / 小冰推荐菜 / 我的统计 / PWA
    发布新版本：改 APP_VERSION + CHANGELOG 顶部加一行 + sw.js 的 VERSION 改成同一个号
    ══════════════════════════════════════════════════════════ */
-const APP_VERSION="1.9.1";
+const APP_VERSION="1.9.2";
 $("editGest").onclick=()=>journalPrivacy.open(true);
 const CHANGELOG=[
+  ["1.9.2","2026-12-29","修复小冰输入框点按后闪动、键盘随即收起的问题。"],
   ["1.9.1","2026-12-29","滑动浏览时不再触发按压变色或缩放，轻点松手后才反馈。"],
   ["1.9.0","2026-12-29","水彩插画与图表。点图表查记录，点＋记一笔。右上角「…」可切回经典版。"],
   ["1.8.0","2026-12-27","支持修改历史记录。「护航」新增宝宝发育路线、医学插图和真实超声，点查看更多可联网阅读。"],
@@ -4657,6 +4658,37 @@ $("aiText").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.i
 $("aiText").addEventListener("focus",()=>setTimeout(chatBottom,300));
 
 /* ═════════ 键盘：编辑时底部栏原地不动（被键盘盖住），对话框贴着键盘 ═════════ */
+/* 小冰：只有按下时输入框已经聚焦、且起点在输入区外的轻点，才主动收键盘。
+   不能按聚焦后重新排版的 click 落点判断，也不在触摸开始时抢焦点。 */
+const chatField=$("aiText"),composer=chatField.closest(".ai-input");
+let chatRestHeight=0,chatOutside=null;
+function resetChatGesture(){chatOutside=null}
+document.addEventListener("pointerdown",e=>{
+  resetChatGesture();
+  if(curView!=="ai"||!e.isPrimary)return;
+  if(document.activeElement!==chatField){
+    chatRestHeight=innerHeight;
+    return;
+  }
+  if(!composer.contains(e.target))chatOutside={id:e.pointerId,x:e.clientX,y:e.clientY};
+},{capture:true,passive:true});
+function trackChatGesture(e){
+  if(chatOutside&&(chatOutside.id!==e.pointerId||
+    Math.hypot(e.clientX-chatOutside.x,e.clientY-chatOutside.y)>8))resetChatGesture();
+}
+for(const name of ["pointermove","pointerup"])
+  document.addEventListener(name,trackChatGesture,{capture:true,passive:true});
+document.addEventListener("pointercancel",resetChatGesture,true);
+chatField.addEventListener("focus",()=>{
+  resetChatGesture();
+  if(!chatRestHeight)chatRestHeight=innerHeight;
+});
+chatField.addEventListener("blur",()=>{resetChatGesture();chatRestHeight=0});
+// 直接点文字区仍由系统放置光标。点输入框留白时，在用户手势内同步聚焦。
+composer.addEventListener("click",e=>{
+  if(e.target.closest("button,input,a,[role=button]"))return;
+  if(document.activeElement!==chatField)chatField.focus({preventScroll:true});
+});
 const isEditable=el=>!!el&&((/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)&&!/^(checkbox|radio|button|submit|file|range|color)$/.test(el.type||""))||el.isContentEditable);
 function vvSync(){
   const vv=window.visualViewport,H=innerHeight;
@@ -4673,8 +4705,11 @@ function vvSync(){
    高度 = 可视区高度 − 顶栏；无论 iOS 是滚动整页还是平移可视区，输入栏都正好贴在键盘上沿 */
 function aiKbLayout(){
   const v=$("vAi");if(!v)return;
-  if(curView==="ai"&&root.classList.contains("typing")){
-    const vv=window.visualViewport,pageTop=vv?(vv.pageTop!=null?vv.pageTop:scrollY+vv.offsetTop):scrollY,vh=vv?vv.height:innerHeight;
+  // 键盘开始占用可视空间后再移走底栏的占位，防止首次点击期间输入框先向下跳。
+  const visibleHeight=Math.min(innerHeight,window.visualViewport?.height||innerHeight);
+  const keyboardOpen=Math.max(innerHeight,chatRestHeight)-visibleHeight>48;
+  if(curView==="ai"&&root.classList.contains("typing")&&document.activeElement===chatField&&keyboardOpen){
+    const vv=window.visualViewport,pageTop=vv?(vv.pageTop!=null?vv.pageTop:scrollY+vv.offsetTop):scrollY,vh=visibleHeight;
     const hh=Math.round($("apptop").getBoundingClientRect().height)||56;
     v.style.position="absolute";v.style.top=Math.round(pageTop+hh)+"px";v.style.bottom="auto";v.style.height=Math.max(160,Math.round(vh-hh))+"px";
   }else if(v.style.position){v.style.position=v.style.top=v.style.bottom=v.style.height=""}
@@ -4690,7 +4725,9 @@ if(window.visualViewport){visualViewport.addEventListener("resize",vvSync);visua
 addEventListener("scroll",()=>{if(root.classList.contains("typing")&&curView==="ai")aiKbLayout()},{passive:true});
 /* iPhone 点输入框以外的地方不会自动收键盘：这里帮她收起（聊天输入栏内的发送/附件按钮除外，方便连续发） */
 document.addEventListener("click",e=>{
-  const a=document.activeElement;
+  const a=document.activeElement,startedOutside=chatOutside;
+  resetChatGesture();
+  if(a===chatField&&(!startedOutside||!e.detail))return;
   if(!root.classList.contains("typing")||!isEditable(a))return;
   const t=e.target;if(isEditable(t)||(t.closest&&t.closest(".ai-input,.key-row,.tb-add,.pl-form")))return;
   a.blur();
